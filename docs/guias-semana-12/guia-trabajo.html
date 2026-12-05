@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Guía de Trabajo – Semana 12 (llenada)</title>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+<p class="universidad">UNIVERSIDAD AUTÓNOMA DEL PERÚ</p>
+<h1>GUÍA DE TRABAJO – SEMANA 12</h1>
+<p class="subtitulo">Desarrollo Web Full Stack Frontend</p>
+<p class="subtitulo">Next.js App Router: rutas, layouts y Server/Client Components</p>
+
+<table class="ficha">
+  <tr><th colspan="2">Datos de la entrega</th></tr>
+  <tr><td><b>Proyecto</b></td><td>Plataforma Web de Experiencias Interactivas — Wayra Academy</td></tr>
+  <tr><td><b>Repositorio</b></td><td>github.com/jtesen00/DesarrolloWebFullStack</td></tr>
+  <tr><td><b>Rama / commit</b></td><td><code>semana-12-nextjs</code> · commit <code>38a5ddb</code> «Semana 12: migrar Wayra Academy a Next.js 15 App Router»</td></tr>
+  <tr><td><b>Fecha</b></td><td>5 de diciembre de 2026</td></tr>
+  <tr><td><b>Documentación</b></td><td><code>README.md</code> (instalación y ejecución) y <code>docs/SEMANA-12-NEXTJS.md</code> (ficha de arquitectura)</td></tr>
+</table>
+
+<h2>1. Contexto</h2>
+<p>La Plataforma Web de Experiencias Interactivas, desarrollada durante las semanas previas, evoluciona hacia Next.js. Esta guía se centra en la estructura y arquitectura de páginas. La guía de laboratorio complementaria se ocupa de medir y diagnosticar el rendimiento.</p>
+<div class="respuesta"><p><span class="etiqueta">Lo realizado:</span> se migró la aplicación <b>completa</b> de Wayra Academy. Antes era una SPA con React 19, Vite 8 y React Router 7; ahora usa <b>Next.js 15.5 con App Router</b>. Se conservaron el diseño, el tema claro/oscuro, el catálogo con TanStack Query, el store Zustand y las notificaciones por WebSocket de semanas anteriores. Se agregó la página <code>/about</code>, que no existía.</p></div>
+
+<h2>2. Resultado de aprendizaje</h2>
+<p>Organiza una aplicación web con App Router, rutas y layouts; distingue Server y Client Components y obtiene datos para presentar contenido, justificando las decisiones.</p>
+
+<h2>3. Acuerdos de trabajo</h2>
+<table>
+  <tr><th style="width:52%">Acuerdo</th><th>Cumplimiento</th></tr>
+  <tr><td>Trabajar sobre el proyecto común de la Plataforma Web de Experiencias.</td><td>Se trabajó sobre Wayra Academy, el mismo producto de las semanas 1 a 11.</td></tr>
+  <tr><td>Actualizar repositorio, crear rama <code>semana-12-nextjs</code> y registrar un commit al finalizar.</td><td>Rama creada sobre <code>main</code> (merge de la semana 11, <code>49a98ac</code>); commit <code>38a5ddb</code> subido a GitHub.</td></tr>
+  <tr><td>Usar TypeScript, nombres consistentes y componentes claros.</td><td>Todos los archivos de <code>src/app</code> y los componentes nuevos son <code>.tsx</code>; nombres en español, como en el resto del proyecto.</td></tr>
+  <tr><td>La auditoría Lighthouse se reserva para la guía de laboratorio.</td><td>Respetado: aquí no se mide rendimiento.</td></tr>
+  <tr><td>Cada integrante debe comprender y explicar el código que presenta.</td><td>Cada archivo nuevo lleva comentarios en español que explican el porqué de cada decisión.</td></tr>
+</table>
+
+<h2>4. Actividades</h2>
+
+<h3>Actividad 1. Preparación</h3>
+<table>
+  <tr><th style="width:38%">Paso</th><th>Resultado</th></tr>
+  <tr><td>1. Verificar Node.js y npm; anotar versiones.</td><td><b>Node.js v24.14.0</b> · <b>npm 11.21.3</b></td></tr>
+  <tr><td>2. Crear o reutilizar proyecto Next.js 15 con TypeScript, ESLint y App Router.</td><td>Se <b>reutilizó</b> el proyecto. Se instaló <code>next@15.5.29</code> y se quitaron <code>vite</code>, <code>@vitejs/plugin-react</code> y <code>react-router-dom</code>. TypeScript 5.9.3, que Next necesita para comprobar tipos en el build. ESLint 9 con <code>next/core-web-vitals</code> y <code>next/typescript</code>.</td></tr>
+  <tr><td>3. Ejecutar <code>npm run dev</code> y confirmar localhost:3000.</td><td><code>npm run dev</code> → <code>http://localhost:3000</code> carga Inicio.</td></tr>
+  <tr><td>4. Reconocer <code>app/</code>, <code>public/</code>, <code>package.json</code> y <code>tsconfig.json</code>.</td><td><code>src/app/</code>: rutas, layout y estilos globales (Next admite la carpeta <code>src/</code>). <code>public/</code>: imágenes, video y <code>robots.txt</code>. <code>package.json</code>: scripts <code>dev</code>, <code>build</code>, <code>start</code>, <code>lint</code> y <code>typecheck</code>. <code>tsconfig.json</code>: modo estricto, <code>"jsx": "preserve"</code> y el plugin <code>next</code>.</td></tr>
+</table>
+
+<h3>Actividad 2. Crear páginas</h3>
+<table>
+  <tr><th style="width:26%">Archivo</th><th style="width:34%">Contenido mínimo</th><th>Contenido implementado</th></tr>
+  <tr><td><code>app/page.tsx</code></td><td>Inicio: título, bienvenida, descripción y tarjeta de experiencia.</td><td>Hero con título «Domina lo digital con quienes lo hacen», sección «Te damos la bienvenida a Wayra», descripción de la plataforma y <b>tarjeta de experiencia</b> con dato de la API y botón Favorito. Además: cifras, mosaico de cursos, carrusel, agenda y llamada a la acción.</td></tr>
+  <tr><td><code>app/about/page.tsx</code></td><td>About: propósito, equipo o descripción de la plataforma.</td><td>«Acerca de Wayra»: descripción, <b>propósito</b>, «Cómo trabajamos» (3 principios), <b>equipo</b> (docente, producto y diseño, desarrollo web, comunidad) y datos de la plataforma.</td></tr>
+</table>
+<pre><code>// src/app/about/page.tsx — la carpeta «about» con page.tsx crea la ruta /about
+export const metadata: Metadata = { title: "Acerca de Wayra", description: "Propósito, equipo y …" };
+
+export default function Acerca() {
+  return (
+    &lt;div className="contenedor disposicion"&gt;
+      &lt;main id="contenido" className="pagina pagina--en-rejilla"&gt;
+        &lt;CabeceraPagina titulo="Acerca de Wayra" miga="Acerca"&gt;…&lt;/CabeceraPagina&gt;
+        …
+      &lt;/main&gt;
+      &lt;aside className="lateral"&gt;…equipo y datos…&lt;/aside&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<div class="respuesta"><p>Las dos páginas exportan una función <code>default</code>, tienen contenido propio y responden <b>HTTP 200</b> al entrar directo a su URL. Las demás rutas también se migraron: <code>/explorador-cursos</code>, <code>/experiencias</code>, <code>/clase-muestra</code> y <code>/asesor-virtual</code>, además de <code>not-found.tsx</code>, que responde 404.</p></div>
+<figure><img src="../evidencias-semana-12/01-inicio-escritorio.png" alt=""><figcaption>Figura 1. Ruta <code>/</code> (Inicio) en escritorio, con el enlace «Inicio» activo en el menú.</figcaption></figure>
+<figure><img src="../evidencias-semana-12/02-about-escritorio.png" alt=""><figcaption>Figura 2. Ruta <code>/about</code> cargada directamente desde la URL.</figcaption></figure>
+
+<h3>Actividad 3. Layout compartido</h3>
+<pre><code>// src/app/layout.tsx (Server Component)
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;html lang="es-PE" suppressHydrationWarning&gt;
+      &lt;head&gt;&lt;script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} /&gt;&lt;/head&gt;
+      &lt;body&gt;
+        &lt;Proveedores&gt;
+          &lt;a className="salto-contenido" href="#contenido"&gt;Saltar al contenido principal&lt;/a&gt;
+          &lt;Encabezado /&gt;      {/* header con identidad + nav: Inicio … Acerca */}
+          {children}           {/* página activa (envuelta por template.tsx) */}
+          &lt;Pie /&gt;             {/* footer */}
+          &lt;NotificationToast /&gt;
+        &lt;/Proveedores&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+<table>
+  <tr><th style="width:38%">Paso</th><th>Cómo se cumplió</th></tr>
+  <tr><td>5. Conservar <code>html</code> y <code>body</code>.</td><td><code>&lt;html lang="es-PE"&gt;</code> y <code>&lt;body&gt;</code> en <code>src/app/layout.tsx</code>.</td></tr>
+  <tr><td>6. Header con identidad, nav con Inicio y Acerca, y footer.</td><td>Marca «wayra» con la chakana. El nav tiene <b>Inicio</b>, Cursos, Experiencias, Clase gratis, Asesor virtual y <b>Acerca</b>; el pie también enlaza a «Acerca de Wayra».</td></tr>
+  <tr><td>7. Insertar <code>{children}</code>.</td><td>Entre el encabezado y el pie. <code>app/template.tsx</code> lo envuelve para repetir la animación de entrada y mover el foco al <code>&lt;h1&gt;</code> en cada navegación.</td></tr>
+  <tr><td>8. No duplicar header/footer en <code>page.tsx</code>.</td><td>Ninguna página los incluye.</td></tr>
+  <tr><td>9. CSS, espaciado y diseño adaptable.</td><td>Se reutilizó el sistema de diseño v3 (<code>src/app/globals.css</code>): tokens, tema oscuro, menú hamburguesa en móvil.</td></tr>
+</table>
+<figure><img src="../evidencias-semana-12/03-navegacion-about-enlace-activo.png" alt=""><figcaption>Figura 3. Tras hacer clic en «Acerca» desde Inicio: cambia el contenido y el enlace activo, y el &lt;header&gt; es el <b>mismo nodo del DOM</b> (comprobado por código: el layout no se vuelve a crear).</figcaption></figure>
+
+<h3>Actividad 4. Server y Client Components</h3>
+<pre><code>// src/componentes/BotonFavorito.tsx
+"use client";
+
+export default function BotonFavorito({ id, titulo }: { id: string; titulo: string }) {
+  const { esFavorito, alternarFavorito } = useFavoritos();   // estado + localStorage
+  const activo = esFavorito(id);
+  return (
+    &lt;Boton variante={activo ? "primario" : "secundario"} aria-pressed={activo}
+           onClick={() =&gt; alternarFavorito(id)}&gt;               {/* evento */}
+      {activo ? "★ Quitar de favoritos" : "☆ Agregar a favoritos"}
+    &lt;/Boton&gt;
+  );
+}</code></pre>
+<p>Se integra dentro de <code>ExperienciaDestacada</code>, que es un <b>Server Component</b>, sin convertir el layout ni la página a cliente. Recibe del servidor solo dos <i>strings</i> serializables.</p>
+<table>
+  <tr><th style="width:50%">Se queda en el servidor (sin «use client»)</th><th>Necesita el cliente y por qué</th></tr>
+  <tr><td><code>layout.tsx</code>, <code>page.tsx</code> de Inicio, About y Clase muestra, <code>Pie</code>, <code>CabeceraPagina</code>, <code>BloqueLateral</code>, <code>ListaLateral</code>, <code>CursoMosaico</code>, <code>ExperienciaDestacada</code>. Muestran contenido sin interacción y llegan como HTML listo, sin sumar JavaScript.</td>
+      <td><b>BotonFavorito</b>: <code>onClick</code>, estado y <code>localStorage</code>.<br><b>Encabezado</b>: estado del menú y del modal, tema del store y <code>usePathname()</code>.<br><b>Proveedores</b>: contexto de TanStack Query, Motion y WebSocket.<br><b>Explorador, Catálogo, Asesor</b>: filtros, paginación y formulario con estado.</td></tr>
+</table>
+<figure class="dos">
+  <div><img src="../evidencias-semana-12/04-experiencia-destacada-api.png" alt=""><figcaption>Figura 4. Antes del clic: «Agregar a favoritos».</figcaption></div>
+  <div><img src="../evidencias-semana-12/05-favorito-activo.png" alt=""><figcaption>Figura 5. Después del clic: «★ Quitar de favoritos», <code>aria-pressed="true"</code>.</figcaption></div>
+</figure>
+
+<h3>Actividad 5. Data fetching</h3>
+<pre><code>// src/features/catalog/servidor.ts — se ejecuta solo en el servidor
+export const REVALIDAR_SEGUNDOS = 3600;
+
+async function pedirJson(ruta: string) {
+  const respuesta = await fetch(`${API_URL}${ruta}`, { next: { revalidate: REVALIDAR_SEGUNDOS } });
+  if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status} en ${ruta}`);
+  return respuesta.json();
+}
+
+export async function getExperienciaDestacada(id = 3): Promise&lt;ResultadoDestacada&gt; {
+  try {
+    const experiencia = await pedirJson(`/posts/${id}`);           // JSONPlaceholder
+    …autor: /users/{userId} (opcional)…
+    return { ok: true, experiencia, autor };
+  } catch (error) {
+    return { ok: false, mensaje: "No pudimos cargar la experiencia destacada de la comunidad." };
+  }
+}
+
+// src/componentes/ExperienciaDestacada.tsx — Server Component asíncrono
+export default async function ExperienciaDestacada() {
+  const resultado = await getExperienciaDestacada();
+  if (!resultado.ok) return &lt;div className="curso destacada__error" role="status"&gt;…&lt;/div&gt;;
+  …
+}
+// En app/page.tsx: &lt;Suspense fallback={&lt;ExperienciaDestacadaCargando /&gt;}&gt;&lt;ExperienciaDestacada /&gt;&lt;/Suspense&gt;</code></pre>
+<div class="respuesta">
+<p><span class="etiqueta">Dato mostrado:</span> la experiencia n.º 3 («Ea molestias quasi exercitationem…») y su autora, Leanne Graham (Romaguera-Crona), en la Figura 4.</p>
+<p><span class="etiqueta">Error contemplado:</span> se valida <code>response.ok</code> y el formato del JSON. Si falla, la tarjeta muestra «No pudimos cargar la experiencia destacada de la comunidad» y el resto de la página sigue funcionando. Se probó apuntando <code>NEXT_PUBLIC_API_URL</code> a un dominio inexistente. Si solo falla el autor, se muestra la experiencia igual. <code>app/error.tsx</code> cubre errores inesperados.</p>
+<p><span class="etiqueta">Estrategia de caché (Next.js 15):</span> en Next 15 <code>fetch</code> ya no guarda en caché por defecto, por eso se declara <code>next: { revalidate: 3600 }</code> y <code>export const revalidate = 3600</code>. Las publicaciones de la comunidad no cambian minuto a minuto: pedirlas en cada visita (<code>no-store</code>) sería un gasto inútil, y congelarlas (<code>force-cache</code>) dejaría contenido viejo. Con ISR la portada es estática y se regenera como máximo cada hora. <code>next build</code> la reporta como <code>○ /  Revalidate 1h</code>.</p>
+</div>
+
+<h3>Actividad 6. Metadata</h3>
+<pre><code>// layout.tsx
+export const metadata: Metadata = {
+  title: { default: "Wayra Academy — Cursos y talleres…", template: "%s — Wayra Academy" },
+  description: "Plataforma peruana de cursos y talleres en vivo…",
+  openGraph: { … }, icons: { icon: "/img/logo-wayra.svg" },
+};
+// app/page.tsx (Inicio)
+export const metadata: Metadata = { title: { absolute: "Wayra Academy — Cursos y talleres…" }, description: "…" };
+// app/about/page.tsx
+export const metadata: Metadata = { title: "Acerca de Wayra", description: "Propósito, equipo…" };
+//   → pestaña: «Acerca de Wayra — Wayra Academy»</code></pre>
+<div class="respuesta"><p><span class="etiqueta">¿Por qué Metadata API y no etiquetas &lt;head&gt; a mano?</span> Next.js genera las etiquetas <b>en el servidor</b>, así que el título y la descripción llegan en el HTML: buscadores y vistas previas los leen sin ejecutar JavaScript. Antes se cambiaban con <code>document.title</code> en un <code>useEffect</code>. Además combina sin duplicados la metadata del layout con la de cada página, gracias a la plantilla <code>%s — Wayra Academy</code>, y está tipada con <code>Metadata</code>.</p></div>
+
+<h2>5. Pruebas de aceptación</h2>
+<table>
+  <tr><th style="width:15%">Prueba</th><th style="width:30%">Criterio</th><th>Resultado obtenido</th></tr>
+  <tr><td>Ruta /</td><td>Carga Inicio</td><td><span class="ok">Pasa.</span> HTTP 200; título «Wayra Academy — Cursos y talleres en línea…» (Fig. 1).</td></tr>
+  <tr><td>Ruta /about</td><td>Carga About directamente</td><td><span class="ok">Pasa.</span> HTTP 200 al entrar desde la URL; título «Acerca de Wayra — Wayra Academy» (Fig. 2).</td></tr>
+  <tr><td>Navegación</td><td>Enlaces llevan a ambas páginas</td><td><span class="ok">Pasa.</span> «Inicio» y «Acerca» en el menú y en el pie; <code>aria-current="page"</code> en la actual (Fig. 3).</td></tr>
+  <tr><td>Layout</td><td>Header/footer permanecen y contenido cambia</td><td><span class="ok">Pasa.</span> El &lt;header&gt; es el mismo nodo antes y después de navegar; el foco pasa al &lt;h1&gt; nuevo.</td></tr>
+  <tr><td>Interacción</td><td>Componente cliente responde</td><td><span class="ok">Pasa.</span> Favorito cambia de estado, <code>aria-pressed</code> y <code>localStorage</code> = <code>["comunidad-3"]</code> (Figs. 4-5).</td></tr>
+  <tr><td>API</td><td>Dato visible y error contemplado</td><td><span class="ok">Pasa.</span> Dato de JSONPlaceholder visible; con URL inválida, mensaje de error sin romper la página.</td></tr>
+  <tr><td>Metadata</td><td>Título de pestaña identificable</td><td><span class="ok">Pasa.</span> Cada ruta tiene su título; la 404 responde HTTP 404 «Página no encontrada» (Fig. 8).</td></tr>
+  <tr><td>Responsive</td><td>Usable en móvil y escritorio</td><td><span class="ok">Pasa.</span> 390 px sin desplazamiento horizontal y con menú hamburguesa; 1366 px con menú en una línea (Figs. 6-7).</td></tr>
+</table>
+<p class="nota">Además: <code>npm run build</code>, <code>npm run typecheck</code> y <code>npm run lint</code> terminan sin errores. El tema oscuro persiste al recargar sin errores de hidratación.</p>
+<figure class="dos">
+  <div><img src="../evidencias-semana-12/07-inicio-movil.png" alt=""><figcaption>Figura 6. Inicio en móvil (390 px).</figcaption></div>
+  <div><img src="../evidencias-semana-12/09-menu-movil.png" alt=""><figcaption>Figura 7. About en móvil con el menú abierto.</figcaption></div>
+</figure>
+<figure><img src="../evidencias-semana-12/06-pagina-404.png" alt=""><figcaption>Figura 8. Ruta inexistente: <code>not-found.tsx</code> con HTTP 404.</figcaption></figure>
+
+<h2>6. Entregable</h2>
+<table>
+  <tr><th style="width:45%">Entregable</th><th>Estado</th></tr>
+  <tr><td>Repositorio con mini-app Next.js 15 integrada (o rama acordada).</td><td><span class="ok">Listo.</span> Aplicación completa en Next.js 15.5, rama <code>semana-12-nextjs</code> en GitHub.</td></tr>
+  <tr><td>Capturas de / y /about y de navegación/layout.</td><td><span class="ok">Listo.</span> Figuras 1 a 8 (<code>docs/evidencias-semana-12/</code>).</td></tr>
+  <tr><td>README con instalación y ejecución.</td><td><span class="ok">Listo.</span> <code>README.md</code>: versiones, <code>npm install</code>, <code>npm run dev</code>, <code>build</code>, <code>start</code>, <code>lint</code> y la tabla de rutas.</td></tr>
+  <tr><td>Ficha de arquitectura (máx. una página).</td><td><span class="ok">Listo.</span> <code>docs/SEMANA-12-NEXTJS.md</code>: archivos y rutas, Server frente a Client y su justificación, origen del dato.</td></tr>
+  <tr><td>Commit identificable semana-12-nextjs.</td><td><span class="ok">Listo.</span> <code>38a5ddb</code> en la rama <code>semana-12-nextjs</code>.</td></tr>
+</table>
+
+<h2>7. Preguntas de reflexión</h2>
+<p><b>10. ¿Qué convención crea la ruta /about?</b></p>
+<div class="respuesta"><p>La convención de archivos del App Router: una carpeta <code>app/about</code> que contiene un <code>page.tsx</code> con <code>export default</code>. La carpeta define el segmento de la URL y <code>page.tsx</code> lo hace público. En nuestro caso, <code>src/app/about/page.tsx</code>.</p></div>
+<p><b>11. ¿Por qué header y footer se implementan en layout?</b></p>
+<div class="respuesta"><p>Porque son comunes a todas las rutas: se escriben una sola vez y Next.js <b>no los vuelve a crear al navegar</b>. Conservan su estado (menú, tema, modal de acceso, conexión WebSocket) y no se duplican en cada <code>page.tsx</code>. Lo comprobamos: el &lt;header&gt; es el mismo nodo del DOM antes y después de ir a /about.</p></div>
+<p><b>12. ¿Qué representa children?</b></p>
+<div class="respuesta"><p>El contenido del segmento activo: la página de la ruta actual, envuelta en nuestro caso por <code>template.tsx</code>. El layout decide dónde va; es el equivalente al <code>&lt;Outlet /&gt;</code> de React Router que usábamos antes.</p></div>
+<p><b>13. ¿Qué funcionalidades justifican 'use client'?</b></p>
+<div class="respuesta"><p>Estado (<code>useState</code>, store Zustand), eventos (<code>onClick</code>, <code>onChange</code>), efectos y APIs del navegador (<code>localStorage</code>, <code>window</code>, <code>document</code>, <code>IntersectionObserver</code>, <code>WebSocket</code>, <code>BroadcastChannel</code>) y hooks de navegación del cliente (<code>usePathname</code>, <code>useSearchParams</code>). Mostrar texto o datos no lo justifica: por eso About, el pie y la tarjeta de experiencia siguen en el servidor.</p></div>
+<p><b>14. ¿Qué ventajas y riesgos tiene obtener datos en servidor?</b></p>
+<div class="respuesta"><ul>
+<li><b>Ventajas:</b> el HTML llega con el dato, lo que favorece el SEO y la primera pintura. El código del <code>fetch</code> no se envía al navegador. Se pueden usar secretos sin exponerlos. La caché (<code>revalidate</code>) se comparte entre todos los visitantes.</li>
+<li><b>Riesgos:</b> una API lenta retrasa la respuesta si no se usa <code>&lt;Suspense&gt;</code>. Un error no controlado rompería la página, por eso devolvemos <code>{ ok: false }</code>. Con caché se pueden mostrar datos de hasta una hora. Hay que cuidar qué se pasa al cliente: solo datos serializables y nada sensible.</li>
+</ul></div>
+<p><b>15. ¿Qué cambió respecto a la aplicación React previa?</b></p>
+<div class="respuesta"><ul>
+<li><code>index.html</code>, <code>main.jsx</code> y <code>App.jsx</code> con <code>&lt;BrowserRouter&gt;</code> y <code>&lt;Routes&gt;</code> → carpetas de <code>src/app</code> con <code>page.tsx</code>.</li>
+<li><code>Layout.jsx</code> con <code>&lt;Outlet /&gt;</code> → <code>layout.tsx</code> con <code>{children}</code> y <code>template.tsx</code>.</li>
+<li><code>&lt;Link to&gt;</code> y <code>&lt;NavLink&gt;</code> → <code>next/link</code> (<code>href</code>) y <code>usePathname()</code> con <code>aria-current</code>.</li>
+<li><code>document.title</code> en efectos → <code>export const metadata</code>.</li>
+<li>Todo se dibujaba en el navegador → páginas en el servidor; solo se hidratan las islas interactivas.</li>
+<li><code>import.meta.env.VITE_*</code> → <code>process.env.NEXT_PUBLIC_*</code>.</li>
+<li>Se corrigieron diferencias entre servidor y navegador (favoritos, cuenta regresiva y tema) que antes no existían.</li>
+</ul></div>
+
+<h2>8. Referencias</h2>
+<ul>
+  <li>Next.js App Router: https://nextjs.org/docs/app</li>
+  <li>Layouts &amp; Pages: https://nextjs.org/docs/app/getting-started/layouts-and-pages</li>
+  <li>Server &amp; Client: https://nextjs.org/docs/app/getting-started/server-and-client-components</li>
+  <li>Metadata: https://nextjs.org/docs/app/api-reference/functions/generate-metadata</li>
+</ul>
+
+</body>
+</html>

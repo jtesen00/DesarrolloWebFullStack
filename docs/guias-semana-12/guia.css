@@ -1,0 +1,68 @@
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Segoe UI", Calibri, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.universidad { text-align: center; color: #1b8a9c; font-weight: 700; font-size: 10pt; letter-spacing: .02em; margin: 0 0 6mm; }
+h1 { text-align: center; color: #1f3864; font-size: 22pt; margin: 0 0 4mm; }
+.subtitulo { text-align: center; font-style: italic; font-weight: 600; font-size: 12.5pt; margin: 0 0 2mm; }
+
+.ficha { margin: 6mm 0 4mm; width: 100%; }
+.ficha td:first-child { width: 32%; }
+
+h2 { color: #1f3864; font-size: 14pt; margin: 7mm 0 2.5mm; break-after: avoid; }
+h3 { color: #1b8a9c; font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; text-align: justify; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3.5mm; font-size: 9.5pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid #000; padding: 1.4mm 2mm; vertical-align: top; text-align: left; }
+th { background: #ffff00; color: #e00000; text-align: center; font-weight: 700; }
+td.c { text-align: center; }
+td b, td strong { font-weight: 700; }
+
+.respuesta {
+  background: #eef4fb;
+  border-left: 3px solid #2f5597;
+  padding: 2.5mm 3.5mm;
+  margin: 2mm 0 3.5mm;
+  break-inside: avoid-page;
+}
+.respuesta p:last-child, .respuesta ul:last-child { margin-bottom: 0; }
+.etiqueta { color: #2f5597; font-weight: 700; }
+
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d8dee4;
+  padding: 2.5mm 3mm;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 8.3pt;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  margin: 2mm 0 3mm;
+  break-inside: avoid;
+}
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #f2f2f2; padding: 0 .6mm; }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+figure { margin: 3mm 0 4mm; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #c8c8c8; }
+figure.mitad img { max-width: 48%; }
+figure.dos { display: flex; gap: 4mm; justify-content: center; align-items: flex-start; }
+figure.dos > div { flex: 1; }
+figure.dos img { max-height: 120mm; width: auto; max-width: 100%; }
+figcaption { font-size: 8.8pt; color: #555; font-style: italic; margin-top: 1.2mm; }
+
+.ok { color: #0a7a2f; font-weight: 700; }
+.no { color: #c00000; font-weight: 700; }
+.salto { break-before: page; }
+.nota { font-size: 9pt; color: #444; }

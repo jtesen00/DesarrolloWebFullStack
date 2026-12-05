@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Guía de Laboratorio – Semana 12 (llenada)</title>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+<p class="universidad">UNIVERSIDAD AUTÓNOMA DEL PERÚ</p>
+<h1>GUÍA DE LABORATORIO – SEMANA 12</h1>
+<p class="subtitulo">Laboratorio de Experiencias Web Inmersivas</p>
+<p class="subtitulo">Core Web Vitals, Lighthouse y React DevTools</p>
+
+<table class="ficha">
+  <tr><th colspan="2">Datos de la entrega</th></tr>
+  <tr><td><b>Producto auditado</b></td><td>Wayra Academy en Next.js 15 App Router (app de la Guía de Trabajo, rama <code>semana-12-nextjs</code>)</td></tr>
+  <tr><td><b>Repositorio</b></td><td>github.com/jtesen00/DesarrolloWebFullStack</td></tr>
+  <tr><td><b>Rama de mejora</b></td><td><code>mejora-performance</code> · commits <code>4b46a27</code> (línea base), <code>7c16cbe</code> (mejora 1), <code>e83ab02</code> (mejora 2) y <code>0f33301</code> (informe)</td></tr>
+  <tr><td><b>Fecha</b></td><td>5 de diciembre de 2026</td></tr>
+  <tr><td><b>Evidencias</b></td><td><code>docs/LABORATORIO-SEMANA-12.md</code> (informe) y <code>docs/lighthouse-semana-12/</code> (18 informes HTML y <code>resumen.json</code>)</td></tr>
+</table>
+
+<h2>1. Propósito</h2>
+<p>La app creada en la Guía de Trabajo debe ofrecer una experiencia fluida. Aquí se miden sus tiempos, se identifican problemas y se recomiendan mejoras respaldadas por evidencia. No se reconstruyen páginas ni layouts: se audita el producto integrado.</p>
+
+<h2>2. Resultados</h2>
+<table>
+  <tr><th style="width:45%">Resultado esperado</th><th>Dónde se evidencia</th></tr>
+  <tr><td>Explicar LCP, INP y CLS en términos de experiencia de usuario.</td><td>Sección 4 (tabla con lo que significa cada uno para el usuario de Wayra).</td></tr>
+  <tr><td>Ejecutar Lighthouse con un protocolo reproducible.</td><td>Sección 5: <code>npm run medir</code>, 3 corridas por página y escenario.</td></tr>
+  <tr><td>Interpretar hallazgos y relacionarlos con causas posibles.</td><td>Fase B y matriz de diagnóstico (sección 8).</td></tr>
+  <tr><td>Usar React DevTools para observar componentes y renderizados.</td><td>Fase C: Profiler del botón Favorito y de la cuenta regresiva.</td></tr>
+  <tr><td>Priorizar una mejora y comparar resultados.</td><td>Fase D y sección 7: dos mejoras aplicadas y medidas por separado.</td></tr>
+</table>
+
+<h2>3. Complementariedad entre guías</h2>
+<table>
+  <tr><th>Guía de Trabajo / Desarrollo Web</th><th>Guía de Laboratorio</th></tr>
+  <tr><td>Construye rutas, layout, componentes y datos.</td><td>Mide carga, interacción y estabilidad visual.</td></tr>
+  <tr><td>Entrega repo y ficha arquitectónica.</td><td>Entrega auditoría, diagnóstico y comparación.</td></tr>
+  <tr><td>No hace Lighthouse.</td><td>No reconstruye rutas/layout; trabaja con evidencia de rendimiento.</td></tr>
+</table>
+
+<h2>4. Métricas de referencia</h2>
+<table>
+  <tr><th style="width:8%">Métrica</th><th style="width:30%">Qué significa</th><th style="width:13%">Buena experiencia</th><th>En Wayra (antes → después)</th></tr>
+  <tr><td class="c"><b>LCP</b></td><td>Tiempo hasta mostrar el principal contenido visible.</td><td class="c">≤ 2,5 s</td><td>Cuánto espera alguien en un celular para ver el título o el texto principal. Inicio <span class="no">2,88 s</span> → <span class="ok">0,76 s</span>; About <span class="no">2,78 s</span> → <span class="ok">0,76 s</span>.</td></tr>
+  <tr><td class="c"><b>INP</b></td><td>Respuesta visual tras una interacción.</td><td class="c">≤ 200 ms</td><td>Lo rápido que reacciona, por ejemplo, el botón Favorito. No aparece en Lighthouse de navegación, así que se registra el <b>TBT</b> como pista: Inicio 66 → 27 ms; About 35 → 11 ms.</td></tr>
+  <tr><td class="c"><b>CLS</b></td><td>Desplazamientos inesperados de elementos.</td><td class="c">≤ 0,1</td><td>Que nada salte mientras se lee o se toca. <span class="ok">0</span> en las 18 corridas: el esqueleto de la tarjeta reserva su alto y la fuente de respaldo está ajustada.</td></tr>
+</table>
+<p class="nota">Lighthouse es una prueba de laboratorio: no equivale a datos reales del percentil 75. El TBT se usa solo como indicador diagnóstico y no se confunde con el INP.</p>
+
+<h2>5. Preparación</h2>
+<table>
+  <tr><th style="width:30%">Dato</th><th>Valor registrado</th></tr>
+  <tr><td>App sin errores</td><td><code>npm run build</code>, <code>typecheck</code> y <code>lint</code> sin errores; <code>npm start</code> en <code>http://localhost:3000</code>.</td></tr>
+  <tr><td>URLs auditadas</td><td><code>http://localhost:3000/</code> (Inicio) y <code>http://localhost:3000/about</code> (About).</td></tr>
+  <tr><td>Fecha</td><td>5 de diciembre de 2026.</td></tr>
+  <tr><td>Chrome</td><td>Google Chrome 158.0.8127.108, headless, perfil limpio en cada corrida (sin extensiones ni caché).</td></tr>
+  <tr><td>Herramienta</td><td>Lighthouse 13.7.0, el mismo motor del panel de DevTools, ejecutado con <code>scripts/lighthouse.mjs</code> (<code>npm run medir -- &lt;etiqueta&gt;</code>).</td></tr>
+  <tr><td>Dispositivo simulado</td><td><b>Mobile</b>: Moto G Power, Slow 4G (150 ms RTT, 1,6 Mbps), CPU 4× más lenta (throttling simulado).</td></tr>
+  <tr><td>Modo</td><td>Navegación, solo la categoría Performance, sobre el <b>build de producción</b> (<code>next build &amp;&amp; next start</code>), no el servidor de desarrollo.</td></tr>
+  <tr><td>Equipo</td><td>Windows 10 Pro, Intel Core i7-13700. Nada más compilaba ni medía al mismo tiempo.</td></tr>
+</table>
+
+<h2>6. Procedimiento</h2>
+
+<h3>Fase A – Línea base</h3>
+<div class="respuesta">
+<p>1-2. Performance en modo Mobile; se guardó el informe completo de cada corrida (score, LCP, CLS, TBT, FCP y oportunidades).</p>
+<p>3. Tres corridas en Inicio: LCP 2927, 2929 y 2780 ms → <b>promedio 2879 ms</b>; CLS 0; score 95, 94 y 95.</p>
+<p>4. Mismo protocolo en About: LCP 2778, 2779 y 2780 ms → <b>promedio 2779 ms</b>; CLS 0; score 95. No se midió Desktop, para no mezclar perfiles.</p>
+<p>5. Variación: el LCP varió menos de 150 ms entre corridas (el throttling es simulado). El TBT varió más (4 a 79 ms), según cómo coinciden las tareas largas. Cada corrida usa un perfil nuevo de Chrome, así que la caché no influye.</p>
+</div>
+<figure class="dos">
+  <div><img src="../evidencias-semana-12/10-lighthouse-inicio-antes.png" alt=""><figcaption>Figura 1. Inicio antes (corrida 1): score 95, LCP 2,9 s.</figcaption></div>
+  <div><img src="../evidencias-semana-12/12-lighthouse-about-antes.png" alt=""><figcaption>Figura 2. About antes (corrida 1): LCP 2,8 s.</figcaption></div>
+</figure>
+
+<h3>Fase B – Diagnóstico de oportunidades</h3>
+<table>
+  <tr><th style="width:15%">Señal</th><th style="width:32%">Qué investigar</th><th>Qué encontramos</th></tr>
+  <tr><td><b>LCP alto</b></td><td>Elemento principal; imagen o recurso pesado; prioridad y tiempo de carga.</td><td>El LCP es <b>texto</b>: el <code>&lt;h1&gt;</code> o el párrafo del hero en Inicio, y la introducción en About. No hay imagen pesada. Lo retrasaban (1) la hoja de Google Fonts y (2) la animación de entrada que parte de <code>opacity: 0</code>.</td></tr>
+  <tr><td><b>CLS alto</b></td><td>Dimensiones reservadas, fuentes, imágenes o contenido tardío.</td><td>No hay: CLS = 0. La tarjeta que llega de la API tiene un esqueleto del mismo alto (<code>min-height</code>).</td></tr>
+  <tr><td><b>Interacción lenta</b></td><td>JavaScript pesado, tareas largas, eventos y renders; TBT como pista.</td><td>TBT bajo (4 a 79 ms). En el Profiler, el clic en Favorito solo vuelve a dibujar el botón (0,4 ms).</td></tr>
+  <tr><td><b>Recursos</b></td><td>Imágenes, CSS/JS no usado, fuentes y solicitudes de red.</td><td>render-blocking: <code>fonts.googleapis.com/css2?family=Geist…</code> unos 786 ms (ahorro estimado de 650–800 ms). JS no usado: unos 32 KiB (<code>984-*.js</code>). JS heredado: unos 12 KiB de polyfills (<code>255-*.js</code>). Peso total: 259 KiB.</td></tr>
+</table>
+
+<h3>Fase C – React DevTools</h3>
+<div class="respuesta">
+<p>6-8. Se registraron los <i>commits</i> de React con la API <code>&lt;Profiler&gt;</code>, que es la que alimenta la pestaña Profiler de React DevTools, envolviendo de forma temporal el encabezado, la página, el carrusel, la cuenta regresiva y el botón Favorito en <code>npm run dev</code>. La interacción grabada fue el clic real en «Quitar/Agregar a favoritos». En Components, <code>BotonFavorito</code> recibe las props <code>id="comunidad-3"</code> y <code>titulo</code>, y su estado sale de <code>useFavoritos</code>.</p>
+</div>
+<table>
+  <tr><th style="width:30%">Situación grabada</th><th style="width:45%">Componentes que se vuelven a dibujar</th><th>Tiempo</th></tr>
+  <tr><td>Carga (hidratación)</td><td>Montaje de cada uno; <code>Encabezado</code> 2 actualizaciones (tema guardado y <code>useMontado</code>)</td><td>—</td></tr>
+  <tr><td>Reposo durante 5 s</td><td>Solo <code>CuentaRegresiva</code>, 5 veces (una por segundo)</td><td>~1,5 ms cada una</td></tr>
+  <tr><td>Clic en Favorito</td><td><b>Solo <code>BotonFavorito</code></b> (ni el encabezado, ni la tarjeta, ni la página)</td><td>0,4 ms</td></tr>
+</table>
+<div class="respuesta">
+<p><span class="etiqueta">9-10. Hallazgo documentado:</span> no hay renders innecesarios. El botón es la única «isla» de cliente dentro de una tarjeta de servidor, y la cuenta regresiva se actualiza una vez por segundo porque esa es su función, de forma aislada y barata. <b>No se añadió memoización</b>, porque no hay un problema que la justifique.</p>
+<p class="nota">Para la captura del panel: abrir <code>npm run dev</code> en Chrome con React Developer Tools → Profiler → grabar → clic en Favorito → detener. En el <i>flamegraph</i> solo debe aparecer resaltado <code>BotonFavorito</code>.</p>
+</div>
+
+<h3>Fase D – Mejora y comparación</h3>
+<p><b>Mejora 1 — Fuentes Geist con <code>next/font</code></b> (commit <code>7c16cbe</code>)</p>
+<div class="respuesta">
+<p><span class="etiqueta">Problema:</span> la hoja CSS de Google Fonts, de otro dominio, bloqueaba la primera pintura. <span class="etiqueta">Evidencia:</span> render-blocking de unos 786 ms; FCP 1,39 s. <span class="etiqueta">Hipótesis:</span> servir la fuente desde el mismo dominio, sin CSS externo, adelanta FCP y LCP.</p>
+<p><span class="etiqueta">Cambio:</span> <code>Geist</code> y <code>Geist_Mono</code> de <code>next/font/google</code> en <code>layout.tsx</code>, con variables CSS usadas por <code>globals.css</code>. Se quitaron los <code>&lt;link&gt;</code> a Google.</p>
+<p><span class="etiqueta">Resultado:</span> FCP <b>1,39 s → 0,76 s (−46 %)</b>, pero el LCP solo bajó de 2,88 s a 2,71 s en Inicio. <b>Mejoró una métrica y casi nada la otra.</b></p>
+</div>
+<p><b>Mejora 2 — Entrada de página y hero sin <code>opacity: 0</code></b> (commit <code>e83ab02</code>)</p>
+<div class="respuesta">
+<p><span class="etiqueta">Problema:</span> el texto ya estaba pintado a los 0,76 s, pero el LCP se registraba a los 2,71 s. <span class="etiqueta">Evidencia:</span> en la única corrida en que el LCP fue el logo del encabezado, que está fuera del contenedor animado, el LCP fue igual al FCP (0,756 s). <span class="etiqueta">Hipótesis:</span> las animaciones <code>entrada-pagina</code> y <code>entrada-hero</code> parten de <code>opacity: 0</code>. Chrome no cuenta como LCP un elemento invisible en su primera pintura, y los cuadros siguientes no registran pintura nueva.</p>
+<p><span class="etiqueta">Cambio:</span> las dos animaciones conservan solo el desplazamiento (<code>transform</code>). <span class="etiqueta">Resultado:</span> LCP = FCP en las 6 corridas: <b>Inicio 0,757 s y About 0,755 s (−74 %)</b>; CLS 0; score 100.</p>
+</div>
+<p>11-15. Ambas son mejoras reales y de bajo riesgo, aplicadas en la rama <code>mejora-performance</code> y medidas con el mismo protocolo, una por una. La mejora 1 muestra que una intervención puede mover una métrica y no la otra.</p>
+<figure class="dos">
+  <div><img src="../evidencias-semana-12/11-lighthouse-inicio-despues.png" alt=""><figcaption>Figura 3. Inicio después de la mejora 2: score 100, LCP 0,8 s.</figcaption></div>
+  <div><img src="../evidencias-semana-12/13-lighthouse-about-despues.png" alt=""><figcaption>Figura 4. About después de la mejora 2: score 100, LCP 0,8 s.</figcaption></div>
+</figure>
+
+<h2>7. Registro de resultados</h2>
+<table>
+  <tr><th style="width:18%">Escenario</th><th>LCP 1</th><th>LCP 2</th><th>LCP 3</th><th>Promedio</th><th>CLS</th><th>Score</th><th style="width:24%">Notas</th></tr>
+  <tr><td><b>Inicio antes</b></td><td class="c">2,93 s</td><td class="c">2,93 s</td><td class="c">2,78 s</td><td class="c"><b>2,88 s</b></td><td class="c">0</td><td class="c">95 / 94 / 95</td><td>FCP 1,39 s; TBT 58/79/61 ms</td></tr>
+  <tr><td><b>About antes</b></td><td class="c">2,78 s</td><td class="c">2,78 s</td><td class="c">2,78 s</td><td class="c"><b>2,78 s</b></td><td class="c">0</td><td class="c">95 / 95 / 95</td><td>FCP 1,39 s; TBT 51/51/4 ms</td></tr>
+  <tr><td>Inicio tras mejora 1</td><td class="c">2,72 s</td><td class="c">2,71 s</td><td class="c">2,71 s</td><td class="c">2,71 s</td><td class="c">0</td><td class="c">96 / 96 / 96</td><td>Solo next/font: FCP 0,76 s</td></tr>
+  <tr><td>About tras mejora 1</td><td class="c">0,76 s*</td><td class="c">2,71 s</td><td class="c">2,71 s</td><td class="c">2,06 s</td><td class="c">0</td><td class="c">100 / 96 / 96</td><td>*El LCP fue el logo (variación)</td></tr>
+  <tr><td><b>Inicio después</b></td><td class="c">0,76 s</td><td class="c">0,76 s</td><td class="c">0,76 s</td><td class="c"><b>0,76 s</b></td><td class="c">0</td><td class="c">100 / 100 / 100</td><td>Mejoras 1 + 2; TBT 11/61/8 ms</td></tr>
+  <tr><td><b>About después</b></td><td class="c">0,76 s</td><td class="c">0,76 s</td><td class="c">0,76 s</td><td class="c"><b>0,76 s</b></td><td class="c">0</td><td class="c">100 / 100 / 100</td><td>Mejoras 1 + 2; TBT 9/13/11 ms</td></tr>
+</table>
+<p class="nota">Se muestran las 18 corridas sin ocultar ninguna. Los valores exactos en milisegundos están en <code>docs/lighthouse-semana-12/*/resumen.json</code>.</p>
+
+<h2>8. Matriz de diagnóstico</h2>
+<table>
+  <tr><th style="width:23%">Evidencia</th><th style="width:16%">Problema</th><th style="width:21%">Causa hipotética</th><th style="width:24%">Mejora</th><th>Prioridad</th></tr>
+  <tr><td>render-blocking de unos 786 ms; FCP 1,39 s</td><td>Primera pintura tardía</td><td>Hoja de Google Fonts cargada con <code>&lt;link&gt;</code> desde otro dominio</td><td><code>next/font/google</code>: mismo dominio y fallback <code>size-adjust</code></td><td><b>Alta</b> — aplicada (mejora 1)</td></tr>
+  <tr><td>FCP 0,76 s pero LCP 2,71 s; LCP = FCP solo cuando el elemento estaba fuera de la animación</td><td>LCP alto con el contenido ya visible</td><td>Keyframes de entrada desde <code>opacity: 0</code></td><td>Conservar solo el desplazamiento (<code>transform</code>)</td><td><b>Alta</b> — aplicada (mejora 2)</td></tr>
+  <tr><td>unused-javascript de unos 32 KiB; legacy-javascript de unos 12 KiB</td><td>JavaScript de más</td><td>Dependencias compartidas por todas las rutas y polyfills por defecto</td><td>Analizar el bundle y ajustar <code>browserslist</code></td><td>Baja — propuesta</td></tr>
+  <tr><td>Profiler: <code>CuentaRegresiva</code> se vuelve a dibujar 1 vez por segundo (~1,5 ms)</td><td>Renders periódicos</td><td><code>setInterval</code> del contador</td><td>Ninguna: es su función y está aislado</td><td>Ninguna — documentado</td></tr>
+</table>
+
+<h2>9. Entregable</h2>
+<table>
+  <tr><th style="width:45%">Entregable</th><th>Estado</th></tr>
+  <tr><td>Informe de 2-4 páginas: objetivo, entorno y protocolo reproducible.</td><td><span class="ok">Listo.</span> <code>docs/LABORATORIO-SEMANA-12.md</code> y esta guía.</td></tr>
+  <tr><td>Capturas de Lighthouse antes y después.</td><td><span class="ok">Listo.</span> Figuras 1 a 4 y los 18 informes HTML.</td></tr>
+  <tr><td>Tabla de mediciones sin ocultar variación.</td><td><span class="ok">Listo.</span> Sección 7, con la corrida atípica marcada.</td></tr>
+  <tr><td>Diagnóstico de al menos dos hallazgos y una mejora aplicada o propuesta.</td><td><span class="ok">Listo.</span> Cuatro hallazgos: dos mejoras aplicadas y una propuesta.</td></tr>
+  <tr><td>Captura/registro de Profiler y explicación.</td><td><span class="ok">Registro listo</span> (Fase C). Falta la captura del panel de React DevTools, siguiendo los pasos indicados.</td></tr>
+  <tr><td>Video de 3-5 minutos: app, métricas y razonamiento.</td><td>Pendiente del equipo.</td></tr>
+  <tr><td>Repositorio actualizado y commit de mejora/reporte.</td><td><span class="ok">Listo.</span> Rama <code>mejora-performance</code> en GitHub (<code>7c16cbe</code>, <code>e83ab02</code> y <code>0f33301</code>).</td></tr>
+</table>
+
+<h2>10. Cierre</h2>
+<p><b>16. ¿Lighthouse alto garantiza rapidez percibida por todos?</b></p>
+<div class="respuesta"><p>No. Es una prueba de laboratorio con un dispositivo y una red simulados. Los usuarios reales tienen otros equipos, redes, cachés y extensiones, e interactúan con la página. Los umbrales se evalúan en el percentil 75 de datos de campo. Además, el score pondera varias métricas: con <b>95 de score, nuestro LCP estaba fuera del umbral</b> (2,88 s).</p></div>
+<p><b>17. ¿Por qué repetir pruebas?</b></p>
+<div class="respuesta"><p>Porque cada corrida varía: tareas largas, red, CPU e incluso qué elemento elige Lighthouse como LCP. Con una sola corrida no se distingue una mejora real de la variación. La corrida atípica de About (0,76 s tras la mejora 1) habría hecho creer que esa mejora sola ya resolvía el LCP.</p></div>
+<p><b>18. ¿Cuál es la diferencia entre INP y TBT?</b></p>
+<div class="respuesta"><p>El <b>INP</b> es una métrica de campo: la latencia entre una interacción real (clic, tecla, toque) y la siguiente pintura, a lo largo de toda la visita. El <b>TBT</b> es de laboratorio: la suma del tiempo que las tareas de más de 50 ms bloquean el hilo principal durante la carga. Un TBT bajo sugiere un buen INP, pero no lo garantiza.</p></div>
+<p><b>19. ¿Qué hallazgo impacta más al usuario y qué evidencia lo respalda?</b></p>
+<div class="respuesta"><p>La animación de entrada desde <code>opacity: 0</code>. Con el texto ya pintado a 0,76 s, el LCP seguía en 2,71 s. Al quitar solo la opacidad, el LCP bajó a 0,76 s en las 6 corridas (−74 % frente a la línea base). Como el FCP no cambió, el efecto se atribuye a ese cambio.</p></div>
+<p><b>20. ¿La arquitectura Next.js por sí sola garantiza rendimiento?</b></p>
+<div class="respuesta"><p>No. Next.js ayuda con Server Components, HTML prerenderizado, <code>next/font</code>, <code>next/image</code> y división del código. Pero nuestra línea base ya era Next.js y tenía un LCP de 2,9 s, por decisiones propias: una hoja de fuentes externa y una animación CSS. Además, en Windows Next 15.5 no generó los <code>preload</code> de <code>next/font</code> (error de rutas del framework). El rendimiento hay que medirlo y corregirlo.</p></div>
+
+<h2>11. Referencias</h2>
+<ul>
+  <li>Web Vitals: https://web.dev/articles/vitals</li>
+  <li>Lighthouse: https://developer.chrome.com/docs/lighthouse</li>
+  <li>React Developer Tools: https://react.dev/learn/react-developer-tools</li>
+  <li>Next.js: https://nextjs.org/docs/app</li>
+</ul>
+
+</body>
+</html>
