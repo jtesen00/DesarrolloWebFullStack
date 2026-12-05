@@ -1,7 +1,9 @@
+"use client";
+
 import { m, useReducedMotion } from "motion/react";
-import { hoverTarjeta, variantesTarjeta } from "../../animaciones/tarjeta.ts";
-import Chakana from "../../componentes/Chakana.tsx";
-import type { Experience } from "./api.ts";
+import { hoverTarjeta, variantesTarjeta } from "../../animaciones/tarjeta";
+import Chakana from "../../componentes/Chakana";
+import type { Experience } from "./api";
 
 interface TarjetaExperienciaProps {
   item: Experience;

@@ -1,6 +1,6 @@
-import { CURSOS } from "../datos/cursos.ts";
-import { NOTIFICATION_TYPES } from "../types/notification.ts";
-import type { AppNotification, ExperienceNotificationEvent, NotificationType } from "../types/notification.ts";
+import { CURSOS } from "../datos/cursos";
+import { NOTIFICATION_TYPES } from "../types/notification";
+import type { AppNotification, ExperienceNotificationEvent, NotificationType } from "../types/notification";
 
 /* Adaptador de eventos: lo que llega por el WebSocket es texto que cualquiera
    pudo escribir. TypeScript no lo revisa al ejecutar, así que aquí se

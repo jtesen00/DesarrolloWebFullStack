@@ -1,4 +1,6 @@
-import { useExperienceSocket } from "../hooks/useExperienceSocket.ts";
+"use client";
+
+import { useExperienceSocket } from "../hooks/useExperienceSocket";
 
 /* Monta el cliente WebSocket una sola vez, cerca de la raíz (App). No dibuja
    nada: los eventos van al store Zustand y la campana, el panel y el aviso

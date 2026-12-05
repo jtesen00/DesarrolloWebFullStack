@@ -1,8 +1,8 @@
-import BloqueLateral from "../componentes/BloqueLateral.jsx";
-import Boton from "../componentes/Boton.tsx";
-import CabeceraPagina from "../componentes/CabeceraPagina.tsx";
-import ListaLateral from "../componentes/ListaLateral.jsx";
-import Monitor from "../componentes/Monitor.jsx";
+import BloqueLateral from "../componentes/BloqueLateral";
+import Boton from "../componentes/Boton";
+import CabeceraPagina from "../componentes/CabeceraPagina";
+import ListaLateral from "../componentes/ListaLateral";
+import Monitor from "../componentes/Monitor";
 
 const CONTENIDO = [
   { dato: "Qué significa «semántica»", apunte: "Por qué el navegador y el lector de pantalla no leen lo mismo." },

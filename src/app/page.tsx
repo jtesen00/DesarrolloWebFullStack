@@ -1,16 +1,31 @@
-import { useEffect } from "react";
-import Boton from "../componentes/Boton.tsx";
-import CifraAnimada from "../componentes/CifraAnimada.jsx";
-import Carrusel from "../componentes/Carrusel.jsx";
-import CuentaRegresiva from "../componentes/CuentaRegresiva.jsx";
-import CursoMosaico from "../componentes/CursoMosaico.jsx";
-import ReproductorMuestra from "../componentes/ReproductorMuestra.jsx";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Boton from "../componentes/Boton";
+import CifraAnimada from "../componentes/CifraAnimada";
+import Carrusel from "../componentes/Carrusel";
+import CuentaRegresiva from "../componentes/CuentaRegresiva";
+import CursoMosaico from "../componentes/CursoMosaico";
+import ReproductorMuestra from "../componentes/ReproductorMuestra";
 import {
   CATEGORIAS, CURSOS, CURSOS_ADICIONALES, CURSOS_DESTACADOS, PROXIMOS_INICIOS, totalHoras,
-} from "../datos/cursos.ts";
+} from "../datos/cursos";
+import ExperienciaDestacada, { ExperienciaDestacadaCargando } from "../componentes/ExperienciaDestacada";
+
+/* Metadata de Inicio. Usa el título por defecto del layout (sin plantilla)
+   y una descripción propia. */
+export const metadata: Metadata = {
+  title: { absolute: "Wayra Academy — Cursos y talleres en línea con instructores peruanos" },
+  description:
+    "Cursos y talleres en vivo de desarrollo web, datos, diseño y negocios con instructores peruanos. Mira una clase gratis y descubre tu ruta.",
+};
+
+/* La página se genera en el servidor y se regenera como máximo cada hora,
+   igual que el dato de la API que muestra (REVALIDAR_SEGUNDOS en
+   features/catalog/servidor.ts). Next.js exige aquí un número literal. */
+export const revalidate = 3600;
 
 /* Color de cada tarjeta del mosaico, en el orden del catálogo destacado. */
-const TONOS = ["accion", "noche", "claro", "suave", "claro"];
+const TONOS = ["accion", "noche", "claro", "suave", "claro"] as const;
 
 const CIFRAS = [
   { valor: totalHoras(), etiqueta: "horas de clases en vivo" },
@@ -25,11 +40,11 @@ const PASOS = [
   { titulo: "Haz el test del asesor", texto: "Seis preguntas sobre tus intereses y tu tiempo; recibes el curso o la ruta que te conviene." },
 ];
 
+/* Inicio (ruta /). Server Component: todo lo que es texto fijo se dibuja en
+   el servidor y llega como HTML. Solo se hidratan las piezas con estado o
+   eventos (cifras animadas, carrusel, cuenta regresiva, botones y el botón
+   Favorito de la experiencia destacada). */
 export default function Inicio() {
-  useEffect(() => {
-    document.title = "Wayra Academy — Cursos y talleres en línea con instructores peruanos";
-  }, []);
-
   return (
     <main id="contenido">
 
@@ -64,11 +79,30 @@ export default function Inicio() {
         </ul>
       </section>
 
+      <section className="seccion destacada" aria-labelledby="titulo-comunidad">
+        <div className="contenedor destacada__interior">
+          <div data-aparece>
+            <p className="sobretitulo">{"// Bienvenida"}</p>
+            <h2 className="seccion__titulo" id="titulo-comunidad">Te damos la bienvenida a Wayra.</h2>
+            <p className="destacada__texto">
+              Wayra es una plataforma de experiencias de aprendizaje: cursos en vivo, clases muestra,
+              un asesor que te recomienda una ruta y una comunidad que comparte lo que construye.
+              Esta es una de las experiencias que publicó la comunidad. Guárdala en favoritos para
+              encontrarla después.
+            </p>
+            <Boton to="/experiencias" variante="secundario" flecha>Ver todas las experiencias</Boton>
+          </div>
+          <Suspense fallback={<ExperienciaDestacadaCargando />}>
+            <ExperienciaDestacada />
+          </Suspense>
+        </div>
+      </section>
+
       <section id="catalogo" className="seccion" aria-labelledby="titulo-catalogo">
         <div className="contenedor">
           <div className="seccion__cabecera" data-aparece>
             <div>
-              <p className="sobretitulo">// Catálogo</p>
+              <p className="sobretitulo">{"// Catálogo"}</p>
               <h2 className="seccion__titulo" id="titulo-catalogo">Cursos para empezar esta semana</h2>
             </div>
             <Boton to="/explorador-cursos" variante="oscuro" flecha>Ver los {CURSOS.length} cursos</Boton>
@@ -93,7 +127,7 @@ export default function Inicio() {
         <div className="contenedor">
           <div className="seccion__cabecera" data-aparece>
             <div>
-              <p className="sobretitulo">// Cómo empezar</p>
+              <p className="sobretitulo">{"// Cómo empezar"}</p>
               <h2 className="seccion__titulo" id="titulo-pasos">Prueba antes de inscribirte.</h2>
             </div>
           </div>
@@ -112,7 +146,7 @@ export default function Inicio() {
       <section id="agenda" className="seccion" aria-labelledby="titulo-agenda">
         <div className="contenedor agenda" data-aparece>
           <div>
-            <p className="sobretitulo">// Agenda</p>
+            <p className="sobretitulo">{"// Agenda"}</p>
             <h2 className="seccion__titulo" id="titulo-agenda">Próximos inicios de clases.</h2>
             <CuentaRegresiva inicios={PROXIMOS_INICIOS} />
           </div>
@@ -144,7 +178,7 @@ export default function Inicio() {
       <section className="seccion--accion" aria-labelledby="titulo-cta">
         <div className="contenedor cta" data-aparece>
           <div>
-            <p className="sobretitulo">// Asesor virtual</p>
+            <p className="sobretitulo">{"// Asesor virtual"}</p>
             <h2 className="cta__titulo" id="titulo-cta">¿No sabes por dónde empezar?</h2>
             <p className="cta__texto">
               Responde seis preguntas y te recomendamos el curso o la ruta ideal para ti.

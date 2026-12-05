@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import Boton from "./Boton.tsx";
+import Link from "next/link";
+import Boton from "./Boton";
 
 const ENTRADA = [
   { opacity: 0, transform: "translateY(1.5rem) scale(0.96)" },
@@ -63,7 +65,7 @@ export default function ModalAcceso({ abierto, onCerrar }) {
           puedes dejar lista tu inscripción de dos maneras:
         </p>
         <ul className="modal__lista">
-          <li>Haz el <Link to="/asesor-virtual" onClick={onCerrar}>test del asesor virtual</Link> y llega con tu ruta elegida.</li>
+          <li>Haz el <Link href="/asesor-virtual" onClick={onCerrar}>test del asesor virtual</Link> y llega con tu ruta elegida.</li>
           <li>Escríbenos a <a href="mailto:hola@wayraacademy.pe">hola@wayraacademy.pe</a> y te reservamos un lugar.</li>
         </ul>
         <Boton onClick={onCerrar}>Entendido</Boton>

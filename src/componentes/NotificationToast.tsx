@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { useAppStore } from "../store/appStore.ts";
-import { ETIQUETAS_TIPO } from "../servicios/adaptadorNotificaciones.ts";
+import { useAppStore } from "../store/appStore";
+import { ETIQUETAS_TIPO } from "../servicios/adaptadorNotificaciones";
 
 const DURACION_MS = 6000;
 

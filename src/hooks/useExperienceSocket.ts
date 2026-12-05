@@ -1,12 +1,12 @@
 import { useEffect } from "react";
-import { useAppStore } from "../store/appStore.ts";
-import { aNotificacion, esEventoDeNotificacion } from "../servicios/adaptadorNotificaciones.ts";
-import { getSalaPedida, liberarSocket, registrarSocket } from "../servicios/socketExperiencias.ts";
-import type { ClientAction, ServerMessage } from "../types/notification.ts";
+import { useAppStore } from "../store/appStore";
+import { aNotificacion, esEventoDeNotificacion } from "../servicios/adaptadorNotificaciones";
+import { getSalaPedida, liberarSocket, registrarSocket } from "../servicios/socketExperiencias";
+import type { ClientAction, ServerMessage } from "../types/notification";
 
 /* Cliente WebSocket de la plataforma (semana 10), conectado ahora al store
    Zustand (semana 11). Abre UNA conexión con el servidor del equipo
-   (VITE_WS_URL), se une a una sala, valida cada evento y llama a la acción
+   (NEXT_PUBLIC_WS_URL), se une a una sala, valida cada evento y llama a la acción
    addNotification del store. El estado de la conexión también va al store.
 
    Se usa una sola vez, desde LiveNotificationFeed. Las acciones del store
@@ -52,12 +52,12 @@ function alRecibir(mensaje: ServerMessage): void {
 }
 
 export function useExperienceSocket(): void {
-  const url = import.meta.env.VITE_WS_URL;
+  const url = process.env.NEXT_PUBLIC_WS_URL;
 
   useEffect(() => {
     const { setConexion } = useAppStore.getState();
     if (!url) {
-      console.error("Falta configurar VITE_WS_URL en .env.local");
+      console.error("Falta configurar NEXT_PUBLIC_WS_URL en .env.local");
       setConexion({ estado: "sin-configurar" });
       return;
     }

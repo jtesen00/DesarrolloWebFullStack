@@ -1,4 +1,4 @@
-import type { Experience, ExperienceCategory, ExperienceLevel } from "../types/experience.ts";
+import type { Experience, ExperienceCategory, ExperienceLevel } from "../types/experience";
 
 /* Catálogo de Wayra Academy. Todo lo que se muestra de un curso sale de este
    archivo: para agregar uno basta con sumar un objeto a CURSOS. */

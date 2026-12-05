@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { useAppStore } from "../store/appStore.ts";
-import type { Theme } from "../store/appStore.ts";
+import { useAppStore } from "../store/appStore";
+import type { Theme } from "../store/appStore";
 
 /* Sincroniza el tema entre pestañas del mismo navegador con BroadcastChannel.
    localStorage guarda la preferencia, pero las otras pestañas abiertas no se

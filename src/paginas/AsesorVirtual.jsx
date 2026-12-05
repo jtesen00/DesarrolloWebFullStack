@@ -1,9 +1,11 @@
+"use client";
+
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import CabeceraPagina from "../componentes/CabeceraPagina.tsx";
-import BloqueLateral from "../componentes/BloqueLateral.jsx";
-import Saludo from "../componentes/Saludo.jsx";
-import { CURSOS } from "../datos/cursos.ts";
+import Link from "next/link";
+import CabeceraPagina from "../componentes/CabeceraPagina";
+import BloqueLateral from "../componentes/BloqueLateral";
+import Saludo from "../componentes/Saludo";
+import { CURSOS } from "../datos/cursos";
 
 /* Título de un curso del catálogo a partir de su id: así la recomendación
    nunca queda desfasada si el catálogo cambia el nombre de un curso. */
@@ -498,7 +500,7 @@ export default function AsesorVirtual() {
               <strong>Frontend con HTML5, CSS3 y JavaScript</strong> para poder construir tu propia página.
             </p>
             <p className="test__resultado" id="resultado-curiosidad">
-              Tu ruta: sin apuro, empieza por una <Link to="/clase-muestra">clase muestra gratis</Link>{" "}
+              Tu ruta: sin apuro, empieza por una <Link href="/clase-muestra">clase muestra gratis</Link>{" "}
               y decide desde ahí qué curso completo te interesa más.
             </p>
           </div>

@@ -1,12 +1,14 @@
+"use client";
+
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { selectUnreadCount, useAppStore } from "../store/appStore.ts";
-import type { EstadoConexion } from "../store/appStore.ts";
-import { ETIQUETAS_TIPO } from "../servicios/adaptadorNotificaciones.ts";
-import { cambiarSala, getSalaPedida, publicarIncompleta, publicarNotificacion } from "../servicios/socketExperiencias.ts";
-import { NOTIFICATION_TYPES } from "../types/notification.ts";
-import type { NotificationType } from "../types/notification.ts";
+import { selectUnreadCount, useAppStore } from "../store/appStore";
+import type { EstadoConexion } from "../store/appStore";
+import { ETIQUETAS_TIPO } from "../servicios/adaptadorNotificaciones";
+import { cambiarSala, getSalaPedida, publicarIncompleta, publicarNotificacion } from "../servicios/socketExperiencias";
+import { NOTIFICATION_TYPES } from "../types/notification";
+import type { NotificationType } from "../types/notification";
 
 const TEXTO_ESTADO: Record<EstadoConexion, string> = {
   "sin-configurar": "Avisos en vivo no disponibles",
@@ -17,9 +19,9 @@ const TEXTO_ESTADO: Record<EstadoConexion, string> = {
 
 /* Las herramientas de prueba (botón temporal de la guía de semana 10, salas
    y payload inválido) y los datos técnicos de la conexión solo existen con
-   npm run dev. Vite reemplaza import.meta.env.DEV por false al compilar y
+   npm run dev. Next.js reemplaza process.env.NODE_ENV al compilar y
    elimina ese código del sitio publicado. */
-const MODO_DESARROLLO = import.meta.env.DEV;
+const MODO_DESARROLLO = process.env.NODE_ENV === "development";
 
 const formatoHora = new Intl.DateTimeFormat("es-PE", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 

@@ -1,12 +1,14 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import CabeceraPagina from "../componentes/CabeceraPagina.tsx";
-import { ExperienceCard } from "../componentes/ExperienceCard.tsx";
-import Boton from "../componentes/Boton.tsx";
-import { CURSOS } from "../datos/cursos.ts";
-import { useCargaSimulada } from "../hooks/useCargaSimulada.ts";
-import { useFavoritos } from "../hooks/useFavoritos.ts";
-import type { Experience, ExperienceCategory, ExperienceLevel } from "../types/experience.ts";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import CabeceraPagina from "../componentes/CabeceraPagina";
+import { ExperienceCard } from "../componentes/ExperienceCard";
+import Boton from "../componentes/Boton";
+import { CURSOS } from "../datos/cursos";
+import { useCargaSimulada } from "../hooks/useCargaSimulada";
+import { useFavoritos } from "../hooks/useFavoritos";
+import type { Experience, ExperienceCategory, ExperienceLevel } from "../types/experience";
 
 type RangoDuracion = "corta" | "media" | "larga";
 type FiltroCategoria = ExperienceCategory | "todas";
@@ -66,8 +68,10 @@ export default function ExploradorCursos() {
 
   // Los enlaces de la portada llegan con ?curso=id: al cargar la lista se
   // abre y se muestra ese curso.
-  const [parametros, setParametros] = useSearchParams();
+  const parametros = useSearchParams();
   const cursoPedido = parametros.get("curso");
+  const router = useRouter();
+  const pathname = usePathname();
 
   // useRef guarda el <input> para devolverle el foco al limpiar: sin él, el foco se perdería
   // porque el botón "Limpiar filtros" desaparece al volver todo a su valor inicial.
@@ -104,7 +108,7 @@ export default function ExploradorCursos() {
   // Deja el curso en la URL para compartirlo y abre su temario aunque ya
   // estuviera seleccionado (en ese caso el efecto de arriba no se repite).
   function verExperiencia(id: string) {
-    setParametros({ curso: id }, { replace: true });
+    router.replace(`${pathname}?curso=${encodeURIComponent(id)}`, { scroll: false });
     abrirCurso(id);
   }
 

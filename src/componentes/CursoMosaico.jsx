@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import { CATEGORIAS, NIVELES } from "../datos/cursos.ts";
-import Chakana from "./Chakana.tsx";
+import Link from "next/link";
+import { CATEGORIAS, NIVELES } from "../datos/cursos";
+import Chakana from "./Chakana";
 
 /* Tarjeta del mosaico de la portada. Todo el rectángulo es clicable gracias a
    un ::after del enlace del título, sin anidar controles interactivos. */
@@ -13,7 +13,7 @@ export default function CursoMosaico({ curso, tono }) {
       </div>
       <div>
         <h3 className="curso-mosaico__titulo">
-          <Link to={`/explorador-cursos?curso=${curso.id}`}>{curso.titulo}</Link>
+          <Link href={`/explorador-cursos?curso=${curso.id}`}>{curso.titulo}</Link>
         </h3>
         <p className="curso-mosaico__datos">{NIVELES[curso.nivel]} · {curso.horas} h</p>
       </div>

@@ -1,13 +1,13 @@
-import { useEffect } from "react";
-import Boton from "../componentes/Boton.tsx";
+import type { Metadata } from "next";
+import Boton from "../componentes/Boton";
 
-/* Ruta desconocida: en vez de redirigir en silencio al inicio, se explica
-   qué pasó y se ofrecen caminos para seguir. */
+export const metadata: Metadata = { title: "Página no encontrada" };
+
+/* not-found.tsx: Next.js lo muestra para cualquier ruta que no existe y
+   responde con código HTTP 404 (antes era la ruta «*» de React Router).
+   En vez de redirigir en silencio al inicio, se explica qué pasó y se
+   ofrecen caminos para seguir. */
 export default function NoEncontrada() {
-  useEffect(() => {
-    document.title = "Página no encontrada — Wayra Academy";
-  }, []);
-
   return (
     <main id="contenido" className="contenedor no-encontrada">
       <p className="no-encontrada__codigo">Error 404</p>

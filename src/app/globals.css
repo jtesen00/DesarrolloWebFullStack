@@ -1945,3 +1945,28 @@ a.boton:active { transform: translateY(1px); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =================================================================
+   Semana 12 · Next.js: experiencia destacada (Inicio) y About
+   ================================================================= */
+
+.destacada__interior {
+  display: grid;
+  gap: var(--espacio-6);
+  align-items: start;
+}
+.destacada__texto { color: var(--color-texto-suave); margin-block: var(--espacio-3) var(--espacio-5); max-width: 60ch; }
+/* Altura mínima compartida por el esqueleto y la tarjeta: al llegar el dato
+   del servidor, la tarjeta ocupa el mismo lugar y no desplaza la página. */
+.destacada__tarjeta { min-height: 22rem; }
+.destacada__autor { font-size: var(--texto-200); color: var(--color-texto-suave); }
+.destacada__error { min-height: 22rem; justify-content: center; }
+
+@media (min-width: 56em) {
+  .destacada__interior { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--espacio-8); }
+}
+
+.acerca { display: grid; gap: var(--espacio-7); }
+.acerca__titulo { font-size: var(--texto-600); }
+.acerca__texto { color: var(--color-texto-suave); margin-top: var(--espacio-3); max-width: 65ch; }
+.acerca__principios { margin-top: var(--espacio-5); }

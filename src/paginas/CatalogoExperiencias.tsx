@@ -1,8 +1,10 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import CabeceraPagina from "../componentes/CabeceraPagina.tsx";
-import { TarjetaExperiencia } from "../features/catalog/TarjetaExperiencia.tsx";
-import { useExperiences } from "../features/catalog/useExperiences.ts";
-import { EXPERIENCES_PER_PAGE } from "../features/catalog/api.ts";
+import CabeceraPagina from "../componentes/CabeceraPagina";
+import { TarjetaExperiencia } from "../features/catalog/TarjetaExperiencia";
+import { useExperiences } from "../features/catalog/useExperiences";
+import { EXPERIENCES_PER_PAGE } from "../features/catalog/api";
 
 /* Catálogo de experiencias de la comunidad (semana 11, Desarrollo Web).
    Los datos vienen de la API con TanStack Query; aquí solo hay estado de

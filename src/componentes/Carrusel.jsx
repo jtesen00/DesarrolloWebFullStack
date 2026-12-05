@@ -1,7 +1,9 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { datosDelCurso } from "../datos/cursos.ts";
-import Chakana from "./Chakana.tsx";
+import Link from "next/link";
+import { datosDelCurso } from "../datos/cursos";
+import Chakana from "./Chakana";
 
 const TECLAS = {
   ArrowLeft: (actual) => actual - 1,
@@ -56,7 +58,7 @@ export default function Carrusel({ cursos, idTitulo }) {
                 <p className="diapositiva__datos">{datosDelCurso(curso)}</p>
                 <h3 className="diapositiva__titulo">{curso.titulo}</h3>
                 <p className="diapositiva__texto">{curso.texto}</p>
-                <Link className="boton boton--secundario boton--flecha" to={`/explorador-cursos?curso=${curso.id}`}>
+                <Link className="boton boton--secundario boton--flecha" href={`/explorador-cursos?curso=${curso.id}`}>
                   Ver en el catálogo
                 </Link>
               </div>

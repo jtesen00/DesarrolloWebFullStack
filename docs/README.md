@@ -30,6 +30,7 @@ ESTRUCTURA  →  ADAPTABILIDAD  →  INTERACCIÓN  →  INTEGRACIÓN
 | [`evidencias-semana-10/`](evidencias-semana-10/) | 10 capturas, resultados de dos clientes y de desconexión, y registro del servidor | Semana 10 |
 | [`SEMANA-11-TANSTACK-ZUSTAND.md`](SEMANA-11-TANSTACK-ZUSTAND.md) | Catálogo con TanStack Query y migración a Zustand: arquitectura, decisiones, 21 pruebas, reflexión | Semana 11 |
 | [`evidencias-semana-11/`](evidencias-semana-11/) | 10 capturas, `resultados.json` y ejemplo de respuesta de la API | Semana 11 |
+| [`SEMANA-12-NEXTJS.md`](SEMANA-12-NEXTJS.md) | Migración a Next.js 15 App Router: ficha de arquitectura (rutas, Server vs Client, origen del dato, caché, metadata), pruebas de aceptación y reflexión | Semana 12 |
 
 ---
 

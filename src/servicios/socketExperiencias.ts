@@ -1,6 +1,6 @@
-import { useAppStore } from "../store/appStore.ts";
-import { crearNotificacionDePrueba } from "./adaptadorNotificaciones.ts";
-import type { ClientAction, NotificationType } from "../types/notification.ts";
+import { useAppStore } from "../store/appStore";
+import { crearNotificacionDePrueba } from "./adaptadorNotificaciones";
+import type { ClientAction, NotificationType } from "../types/notification";
 
 /* Servicio de envío por el WebSocket de semana 10. Guarda la referencia a
    la única conexión (la abre useExperienceSocket) para que cualquier

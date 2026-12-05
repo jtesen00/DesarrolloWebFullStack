@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { AppNotification } from "../types/notification.ts";
+import type { AppNotification } from "../types/notification";
 
-/* Estado global del cliente (semana 11, Laboratorio). Reemplaza a
+/* Estado global del cliente (semana 11, Laboratorio; adaptado a Next.js en la semana 12). Reemplaza a
    NotificationContext y al hook useTema.
 
    Qué vive aquí y qué no:
@@ -39,10 +39,15 @@ export const STORE_KEY = "experiencias-app-store";
 export const MAXIMO_NOTIFICACIONES = 50;
 const CLASE_OSCURA = "tema-oscuro";
 
-/* Valor de partida: el que index.html ya aplicó antes del primer cuadro
-   (preferencia guardada o la del sistema). Si hay algo guardado, persist lo
-   reemplaza al hidratar. */
+/* El módulo también se evalúa en el servidor (Next.js prerenderiza los
+   Client Components), donde no hay document ni localStorage. */
+const EN_NAVEGADOR = typeof window !== "undefined";
+
+/* Valor de partida: el que el script del <head> (app/layout.tsx) ya aplicó
+   antes del primer cuadro (preferencia guardada o la del sistema). Si hay
+   algo guardado, persist lo reemplaza al hidratar. En el servidor, «claro». */
 function temaInicial(): Theme {
+  if (!EN_NAVEGADOR) return "light";
   return document.documentElement.classList.contains(CLASE_OSCURA) ? "dark" : "light";
 }
 
@@ -52,7 +57,7 @@ export const useAppStore = create<AppState>()(
       theme: temaInicial(),
       notifications: [],
       conexion: {
-        estado: import.meta.env.VITE_WS_URL ? "conectando" : "sin-configurar",
+        estado: process.env.NEXT_PUBLIC_WS_URL ? "conectando" : "sin-configurar",
         sala: null,
         miembros: null,
         ultimoError: null,
@@ -109,7 +114,7 @@ function aplicarTema(theme: Theme): void {
   document.documentElement.classList.toggle(CLASE_OSCURA, theme === "dark");
 }
 
-aplicarTema(useAppStore.getState().theme);
+if (EN_NAVEGADOR) aplicarTema(useAppStore.getState().theme);
 useAppStore.subscribe((estado, anterior) => {
   if (estado.theme !== anterior.theme) aplicarTema(estado.theme);
 });

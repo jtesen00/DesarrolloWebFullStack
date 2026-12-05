@@ -1,7 +1,9 @@
+"use client";
+
 import type { MouseEventHandler, ReactNode } from "react";
 import { m, useReducedMotion } from "motion/react";
-import { Link } from "react-router-dom";
-import { tapBoton } from "../animaciones/tarjeta.ts";
+import Link from "next/link";
+import { tapBoton } from "../animaciones/tarjeta";
 
 interface BotonBase {
   variante?: "primario" | "secundario" | "lima" | "oscuro";
@@ -35,7 +37,7 @@ interface BotonAccion extends BotonBase {
 type BotonProps = BotonRuta | BotonEnlace | BotonAccion;
 
 /* Componente reutilizable: el mismo aspecto (.boton) para tres casos.
-   · to      → navegación dentro de la aplicación (<Link>, sin recargar).
+   · to      → navegación dentro de la aplicación (<Link> de Next.js, sin recargar).
    · href    → ancla de la misma página o enlace externo (<a>).
    · onClick → acción en esta misma página (<button>).
    «variante»: primario | secundario | lima | oscuro. «flecha» añade →;
@@ -50,7 +52,7 @@ export default function Boton(props: BotonProps) {
     grande && "boton--grande",
   ].filter(Boolean).join(" ");
 
-  if (props.to !== undefined) return <Link className={clase} to={props.to} onClick={props.onClick}>{children}</Link>;
+  if (props.to !== undefined) return <Link className={clase} href={props.to} onClick={props.onClick}>{children}</Link>;
   if (props.href !== undefined) return <a className={clase} href={props.href} onClick={props.onClick}>{children}</a>;
   return (
     <m.button

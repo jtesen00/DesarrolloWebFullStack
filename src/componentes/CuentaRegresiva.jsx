@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 const UNIDADES = [
@@ -18,13 +20,24 @@ function desglosar(restante) {
 }
 
 /* Contador automático hasta el próximo inicio de clases. Se actualiza solo,
-   una vez por segundo, con setInterval. */
+   una vez por segundo, con setInterval.
+   Semana 12: el servidor dibuja la página en otro instante que el navegador,
+   así que la hora no puede formar parte del primer render (React vería dos
+   HTML distintos al hidratar). Hasta que el efecto lee la hora, el reloj
+   muestra guiones; el espacio es el mismo, así que nada se desplaza. */
 export default function CuentaRegresiva({ inicios }) {
-  const [ahora, setAhora] = useState(() => Date.now());
+  const [ahora, setAhora] = useState(null);
 
-  const proximo = inicios.find((inicio) => new Date(inicio.fecha).getTime() > ahora);
+  const proximo = ahora === null
+    ? inicios[0]
+    : inicios.find((inicio) => new Date(inicio.fecha).getTime() > ahora);
 
   useEffect(() => {
+    // Primera lectura de la hora, ya en el navegador.
+    if (ahora === null) {
+      setAhora(Date.now());
+      return;
+    }
     // Sin fechas futuras no hay nada que contar: no se crea el intervalo.
     if (!proximo) return;
 
@@ -33,13 +46,13 @@ export default function CuentaRegresiva({ inicios }) {
     // Limpieza: al salir de la página (o al cambiar de fecha objetivo) se
     // detiene el intervalo. Sin esto seguiría corriendo para siempre.
     return () => clearInterval(intervalo);
-  }, [proximo]);
+  }, [ahora === null, proximo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!proximo) {
     return <p className="cuenta__aviso">Pronto anunciaremos nuevas fechas de inicio.</p>;
   }
 
-  const partes = desglosar(new Date(proximo.fecha).getTime() - ahora);
+  const partes = ahora === null ? null : desglosar(new Date(proximo.fecha).getTime() - ahora);
 
   return (
     <div className="cuenta">
@@ -47,9 +60,9 @@ export default function CuentaRegresiva({ inicios }) {
       {/* aria-hidden en los números: un lector de pantalla no debe leer un
           cambio por segundo. La fecha accesible va en el texto de abajo. */}
       <div className="cuenta__reloj" aria-hidden="true">
-        {partes.map((parte) => (
+        {(partes ?? UNIDADES).map((parte) => (
           <span className="cuenta__parte" key={parte.nombre}>
-            <span className="cuenta__valor">{String(parte.valor).padStart(2, "0")}</span>
+            <span className="cuenta__valor">{partes ? String(parte.valor).padStart(2, "0") : "--"}</span>
             <span className="cuenta__unidad">{parte.nombre}</span>
           </span>
         ))}

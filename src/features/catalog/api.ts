@@ -16,7 +16,7 @@ export interface ExperiencesPage {
 
 export const EXPERIENCES_PER_PAGE = 6;
 
-const API_URL = import.meta.env.VITE_API_URL || "https://jsonplaceholder.typicode.com";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://jsonplaceholder.typicode.com";
 
 function esExperience(valor: unknown): valor is Experience {
   const v = valor as Partial<Experience> | null;
@@ -29,7 +29,7 @@ function esExperience(valor: unknown): valor is Experience {
 
 /* GET /posts?_page={page}&_limit=6. JSONPlaceholder devuelve el total en la
    cabecera X-Total-Count; con él se sabe cuál es la última página.
-   Para probar el error: VITE_API_URL con una dirección incorrecta, o
+   Para probar el error: NEXT_PUBLIC_API_URL con una dirección incorrecta, o
    DevTools → Network → Offline. */
 export async function getExperiences(page: number): Promise<ExperiencesPage> {
   let response: Response;

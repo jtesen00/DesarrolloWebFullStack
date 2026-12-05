@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getExperiences } from "./api.ts";
+import { getExperiences } from "./api";
 
 /* Consulta de una página del catálogo.
    · queryKey ['experiences', page]: la página forma parte de la clave, así

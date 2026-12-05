@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { selectUnreadCount, useAppStore } from "../store/appStore.ts";
-import NotificationPanel from "./NotificationPanel.tsx";
+import { selectUnreadCount, useAppStore } from "../store/appStore";
+import NotificationPanel from "./NotificationPanel";
 
 /* Campana del encabezado: muestra el contador de no leídas y abre el panel.
    Patrón de divulgación: aria-expanded en el botón y el panel justo después
