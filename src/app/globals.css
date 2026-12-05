@@ -1482,9 +1482,14 @@ h1:focus, main:focus, [tabindex="-1"]:focus { outline: none; }
 
 /* --- Entrada de página ----------------------------------------- */
 
+/* Laboratorio semana 12 (mejora 2): la entrada ya no parte de opacity: 0.
+   Chrome no cuenta como LCP un elemento invisible en su primera pintura, y
+   los cuadros siguientes de la animación no registran una pintura nueva: el
+   LCP quedaba ~2 s después del FCP aunque el texto ya estaba en pantalla.
+   Se conserva solo el desplazamiento, que no oculta el contenido. */
 @keyframes entrada-pagina {
-  from { opacity: 0; transform: translateY(0.75rem); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(0.75rem); }
+  to   { transform: none; }
 }
 
 .pagina-animada { animation: entrada-pagina 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -1501,9 +1506,11 @@ h1:focus, main:focus, [tabindex="-1"]:focus { outline: none; }
 
 /* --- Hero: entrada escalonada al cargar ------------------------ */
 
+/* Igual que la entrada de página: solo desplazamiento, sin opacity: 0, para
+   que el título del hero (elemento LCP de Inicio) cuente desde el primer cuadro. */
 @keyframes entrada-hero {
-  from { opacity: 0; transform: translateY(1rem); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(1rem); }
+  to   { transform: none; }
 }
 
 .hero__interior > div > * { animation: entrada-hero 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
