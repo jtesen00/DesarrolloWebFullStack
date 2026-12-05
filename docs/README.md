@@ -31,6 +31,8 @@ ESTRUCTURA  →  ADAPTABILIDAD  →  INTERACCIÓN  →  INTEGRACIÓN
 | [`SEMANA-11-TANSTACK-ZUSTAND.md`](SEMANA-11-TANSTACK-ZUSTAND.md) | Catálogo con TanStack Query y migración a Zustand: arquitectura, decisiones, 21 pruebas, reflexión | Semana 11 |
 | [`evidencias-semana-11/`](evidencias-semana-11/) | 10 capturas, `resultados.json` y ejemplo de respuesta de la API | Semana 11 |
 | [`SEMANA-12-NEXTJS.md`](SEMANA-12-NEXTJS.md) | Migración a Next.js 15 App Router: ficha de arquitectura (rutas, Server vs Client, origen del dato, caché, metadata), pruebas de aceptación y reflexión | Semana 12 |
+| [`LABORATORIO-SEMANA-12.md`](LABORATORIO-SEMANA-12.md) | Laboratorio Core Web Vitals: protocolo Lighthouse reproducible, 18 mediciones, matriz de diagnóstico, Profiler, dos mejoras (next/font y animación de entrada) y cierre | Semana 12 |
+| [`lighthouse-semana-12/`](lighthouse-semana-12/) | Informes Lighthouse Mobile antes y después (3 corridas por página) con `resumen.json` | Semana 12 |
 
 ---
 
