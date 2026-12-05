@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Proveedores from "../componentes/Proveedores";
@@ -32,6 +33,28 @@ export const viewport: Viewport = {
   themeColor: "#0A1226",
 };
 
+/* Fuentes con next/font (laboratorio semana 12, mejora de rendimiento).
+   Antes se cargaban con <link> a fonts.googleapis.com: una hoja CSS de otro
+   dominio que bloqueaba el renderizado (~786 ms en Lighthouse Mobile) y
+   retrasaba el LCP, que en Inicio es el <h1> del hero (texto). Ahora Next.js
+   descarga las fuentes al compilar, las sirve desde el mismo dominio con
+   <link rel="preload"> y genera una fuente de respaldo ajustada (size-adjust)
+   para que el cambio de fuente no desplace el texto (CLS).
+   Cada una expone una variable CSS que usa globals.css (--fuente-texto…). */
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--fuente-geist",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: "500",
+  display: "swap",
+  variable: "--fuente-geist-mono",
+});
+
 /* Aplica el tema oscuro antes del primer cuadro para evitar parpadeos. Lee la
    preferencia que guarda el store Zustand (experiencias-app-store); «wayra-tema»
    es la clave anterior a la semana 11 y solo se usa si no hay otra. Tiene que
@@ -58,16 +81,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // suppressHydrationWarning: el script de arriba añade la clase del tema a
     // <html> antes de que React hidrate; es una diferencia buscada.
-    <html lang="es-PE" suppressHydrationWarning>
+    <html lang="es-PE" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- se mantiene igual que en la versión Vite; candidato a next/font en el laboratorio */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body>
         <Proveedores>

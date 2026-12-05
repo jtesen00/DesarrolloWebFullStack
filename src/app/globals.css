@@ -48,9 +48,11 @@
   --sombra-panel:  0 1.75rem 3.5rem -0.875rem rgb(10 18 38 / 0.28);
 
   /* --- Tipografía --------------------------------------------- */
-  --fuente-titulo: "Geist", "Segoe UI", system-ui, sans-serif;
-  --fuente-texto:  "Geist", "Segoe UI", system-ui, sans-serif;
-  --fuente-codigo: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* --fuente-geist y --fuente-geist-mono las define next/font en <html>
+     (app/layout.tsx); incluyen la fuente de respaldo ajustada. */
+  --fuente-titulo: var(--fuente-geist), "Segoe UI", system-ui, sans-serif;
+  --fuente-texto:  var(--fuente-geist), "Segoe UI", system-ui, sans-serif;
+  --fuente-codigo: var(--fuente-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --texto-100: 0.75rem;     /* 12px — etiquetas mono */
   --texto-200: 0.9375rem;   /* 15px — texto de tarjeta, botones */

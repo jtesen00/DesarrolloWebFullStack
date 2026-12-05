@@ -1,0 +1,251 @@
+{
+  "etiqueta": "despues",
+  "perfil": "mobile",
+  "fecha": "2026-12-05T20:56:59.750Z",
+  "base": "http://localhost:3000",
+  "lighthouse": "13.7.0",
+  "chrome": "Chrome/158.0.0.0",
+  "modo": "Build de producción (next build && next start)",
+  "paginas": {
+    "inicio": {
+      "url": "http://localhost:3000/",
+      "corridas": [
+        {
+          "corrida": 1,
+          "score": 96,
+          "fcp_ms": 757,
+          "lcp_ms": 2716,
+          "tbt_ms": 63,
+          "cls": 0,
+          "si_ms": 1145,
+          "lcp_elemento": "CLASES EN VIVO · PERÚ (section.hero > div.contenedor > div > p.hero__etiqueta)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 6,
+            "elementRenderDelay": 180
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 150 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 31 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        },
+        {
+          "corrida": 2,
+          "score": 96,
+          "fcp_ms": 757,
+          "lcp_ms": 2713,
+          "tbt_ms": 64,
+          "cls": 0,
+          "si_ms": 1164,
+          "lcp_elemento": "CLASES EN VIVO · PERÚ (section.hero > div.contenedor > div > p.hero__etiqueta)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 9,
+            "elementRenderDelay": 170
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 40 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 31 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        },
+        {
+          "corrida": 3,
+          "score": 96,
+          "fcp_ms": 755,
+          "lcp_ms": 2707,
+          "tbt_ms": 17,
+          "cls": 0,
+          "si_ms": 1146,
+          "lcp_elemento": "CLASES EN VIVO · PERÚ (section.hero > div.contenedor > div > p.hero__etiqueta)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 6,
+            "elementRenderDelay": 178
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 150 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 31 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        }
+      ],
+      "promedio": {
+        "score": 96,
+        "lcp_ms": 2712,
+        "cls": 0,
+        "tbt_ms": 48,
+        "fcp_ms": 756
+      }
+    },
+    "about": {
+      "url": "http://localhost:3000/about",
+      "corridas": [
+        {
+          "corrida": 1,
+          "score": 100,
+          "fcp_ms": 756,
+          "lcp_ms": 756,
+          "tbt_ms": 7,
+          "cls": 0,
+          "si_ms": 756,
+          "lcp_elemento": "wayra (header.encabezado > div.encabezado__interior > a.marca > span.marca__nombre)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 120
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 110 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 32 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        },
+        {
+          "corrida": 2,
+          "score": 96,
+          "fcp_ms": 755,
+          "lcp_ms": 2708,
+          "tbt_ms": 36,
+          "cls": 0,
+          "si_ms": 755,
+          "lcp_elemento": "Wayra Academy es una plataforma peruana de experiencias de aprendizaje interact… (div.contenedor > main#contenido > header.cabecera-pagina > p.cabecera-pagina__intro)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 155
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 90 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 32 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        },
+        {
+          "corrida": 3,
+          "score": 96,
+          "fcp_ms": 755,
+          "lcp_ms": 2708,
+          "tbt_ms": 15,
+          "cls": 0,
+          "si_ms": 755,
+          "lcp_elemento": "Wayra Academy es una plataforma peruana de experiencias de aprendizaje interact… (div.contenedor > main#contenido > header.cabecera-pagina > p.cabecera-pagina__intro)",
+          "lcp_fases_ms": {
+            "timeToFirstByte": 4,
+            "elementRenderDelay": 144
+          },
+          "oportunidades": [
+            {
+              "id": "render-blocking-insight",
+              "titulo": "Render-blocking requests",
+              "valor": "Est savings of 110 ms"
+            },
+            {
+              "id": "unused-javascript",
+              "titulo": "Reduce unused JavaScript",
+              "valor": "Est savings of 32 KiB"
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "titulo": "Legacy JavaScript",
+              "valor": "Est savings of 12 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "titulo": "Network dependency tree",
+              "valor": ""
+            }
+          ]
+        }
+      ],
+      "promedio": {
+        "score": 97.3,
+        "lcp_ms": 2057,
+        "cls": 0,
+        "tbt_ms": 19,
+        "fcp_ms": 755
+      }
+    }
+  }
+}
