@@ -53,9 +53,9 @@
   <table>
     <tr><th>Dato</th><th>Información del equipo</th></tr>
     <tr><td>Título del proyecto</td><td>Wayra Academy — Plataforma Web de Experiencias Interactivas de aprendizaje</td></tr>
-    <tr><td>Docente</td><td><span class="pend">[Completar]</span></td></tr>
-    <tr><td>Sección</td><td><span class="pend">[Completar]</span></td></tr>
-    <tr><td>Equipo</td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>Docente</td><td>Carlos Daniel Rodríguez Vilcarromero</td></tr>
+    <tr><td>Sección</td><td>Ciclo 5 – Sección 8 – 202602</td></tr>
+    <tr><td>Equipo</td><td>Wayra Academy</td></tr>
     <tr><td>Fecha de entrega</td><td><span class="pend">[DD/MM/AAAA]</span></td></tr>
     <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
     <tr><td>Aplicación publicada</td><td><span class="pend">[URL de Vercel]</span></td></tr>
@@ -63,11 +63,11 @@
 
   <table>
     <tr><th>N.º</th><th>Apellidos y nombres</th><th>Código</th><th>Responsabilidad principal</th></tr>
-    <tr><td>1</td><td>Chauca Machuca, Jhordi Fabián</td><td><span class="pend">[Completar]</span></td><td>Migración a Next.js, rendimiento (Lighthouse) y documentación</td></tr>
-    <tr><td>2</td><td>Tesen Tantachuco, José Antonio</td><td><span class="pend">[Completar]</span></td><td>Rediseño v3, tiempo real (WebSocket), TanStack Query y Zustand</td></tr>
-    <tr><td>3</td><td><span class="pend">[Integrante con usuario Git «azrahel98»]</span></td><td><span class="pend">[Completar]</span></td><td>Migración a React + Vite y laboratorio de efectos</td></tr>
-    <tr><td>4</td><td><span class="pend">[Completar o eliminar fila]</span></td><td><span class="pend">[Completar]</span></td><td><span class="pend">[Completar]</span></td></tr>
-    <tr><td>5</td><td><span class="pend">[Completar o eliminar fila]</span></td><td><span class="pend">[Completar]</span></td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>1</td><td>Chauca Machuca, Jhordi Fabián</td><td><span class="pend">[Completar]</span></td><td>Coordinación y despliegue</td></tr>
+    <tr><td>2</td><td>Patiño Ramos, Jorge Luis</td><td><span class="pend">[Completar]</span></td><td>Desarrollo React: flujo principal</td></tr>
+    <tr><td>3</td><td>Tesen Tantachuco, José Antonio</td><td><span class="pend">[Completar]</span></td><td>Arquitectura, modal y rediseño</td></tr>
+    <tr><td>4</td><td>Malpartida Sánchez, Yvette Batsheba</td><td><span class="pend">[Completar]</span></td><td>Accesibilidad y pruebas</td></tr>
+    <tr><td>5</td><td>Chercca López, Raúl</td><td><span class="pend">[Completar]</span></td><td>Auditoría Lighthouse y documentación</td></tr>
   </table>
   <p style="text-align:center"><b>Semestre Académico 2026-2</b></p>
 </section>
@@ -277,7 +277,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <li><span class="ok">✔</span> El workflow usa <code>permissions: contents: read</code>.</li>
   <li><span class="pend">[Verificar]</span> La aplicación publicada utiliza HTTPS (Vercel lo da por defecto).</li>
   <li><span class="ok">✔</span> No se exponen datos personales: cursos, instructores y fechas son de muestra. Las variables <code>NEXT_PUBLIC_*</code> solo contienen direcciones públicas.</li>
-  <li><span class="ok">✔</span> Build, lint y tipos se comprueban antes de publicar (CI). <code>npm audit</code> informa 2 vulnerabilidades en dependencias de desarrollo <span class="pend">[revisar y declarar]</span>.</li>
+  <li><span class="ok">✔</span> Build, lint y tipos se comprueban antes de publicar (CI). <code>npm audit</code> informa avisos en dependencias que no llegan al navegador: Vitest 3 (solo pruebas) y PostCSS interno de Next.js 15, cuya corrección exige Next 16. Se declaran como riesgo conocido.</li>
 </ul>
 
 <h2>8. Pruebas y validación</h2>
@@ -307,16 +307,18 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>LCP alto con el contenido ya visible</td><td>La animación desde <code>opacity: 0</code> retrasaba el registro del LCP</td><td>Animar solo <code>transform</code></td><td>Medir varias veces y leer los casos atípicos; el framework no garantiza rendimiento</td></tr>
   <tr><td>Tiempo real en un hosting sin servidor</td><td>Vercel no mantiene WebSocket persistentes</td><td>Servidor separado y variable <code>NEXT_PUBLIC_WS_URL</code>; la app degrada con aviso</td><td>Diseñar cada integración para que su ausencia no rompa la aplicación</td></tr>
 </table>
-<p>Riesgos conocidos: dependencia de JSONPlaceholder (API pública de pruebas); 2 vulnerabilidades reportadas por <code>npm audit</code> en dependencias de desarrollo <span class="pend">[revisar]</span>.</p>
+<p>Riesgos conocidos: dependencia de JSONPlaceholder (API pública de pruebas); avisos de <code>npm audit</code> en Vitest 3 (dependencia de pruebas) y en el PostCSS interno de Next.js 15; se corrigen al migrar a Vitest 4 y Next 16.</p>
 
 <h2>10. Aportes individuales y coordinación</h2>
 <table>
   <tr><th>Integrante</th><th>Responsabilidad</th><th>Aportes verificables (PR/commits/tareas)</th><th>Sección sustentada</th></tr>
-  <tr><td>Jhordi Chauca</td><td>Next.js, rendimiento y documentación</td><td>Semanas 2–4 (<code>f22f5c9</code>, <code>f83494a</code>, <code>ea1871a</code>), laboratorio semana 9, migración a Next.js (<code>38a5ddb</code>), Lighthouse y mejoras (<code>4b46a27</code>, <code>7c16cbe</code>, <code>e83ab02</code>)</td><td><span class="pend">[Sección]</span></td></tr>
-  <tr><td>José Antonio Tesen</td><td>Diseño, tiempo real y datos</td><td>Rediseño v3 (<code>b5d25a9</code>, PR #1), WebSocket (<code>21fa9e2</code>, PR #2), TanStack Query y Zustand (<code>24b1d27</code>, PR #3)</td><td><span class="pend">[Sección]</span></td></tr>
-  <tr><td><span class="pend">[azrahel98]</span></td><td>React y laboratorio de efectos</td><td>Migración a React + Vite (<code>93dd62e</code>), monitor de estudio y búsqueda sin tildes (<code>7e044bb</code>)</td><td><span class="pend">[Sección]</span></td></tr>
-  <tr><td><span class="pend">[Nombre]</span></td><td><span class="pend">[Rol]</span></td><td>Entrega final: ruta de detalle, orden, TypeScript completo, Vitest y GitHub Actions (rama <code>entrega-final</code>) <span class="pend">[asignar]</span></td><td><span class="pend">[Sección]</span></td></tr>
+  <tr><td>Chauca Machuca, Jhordi Fabián</td><td>Coordinación y despliegue</td><td>Semanas 2–4 (<code>f22f5c9</code>, <code>f83494a</code>, <code>ea1871a</code>), laboratorio semana 9 (<code>04ae289</code>), migración a Next.js (<code>38a5ddb</code>), mejoras de rendimiento (<code>7c16cbe</code>, <code>e83ab02</code>), despliegue en Vercel <span class="pend">[completar]</span></td><td>1, 7 y 11</td></tr>
+  <tr><td>Patiño Ramos, Jorge Luis</td><td>Desarrollo React: flujo principal</td><td><span class="pend">[Commits o tareas verificables]</span></td><td>2 y 5</td></tr>
+  <tr><td>Tesen Tantachuco, José Antonio</td><td>Arquitectura, modal y rediseño</td><td>Rediseño v3 (<code>b5d25a9</code>, PR #1), WebSocket (<code>21fa9e2</code>, PR #2), TanStack Query y Zustand (<code>24b1d27</code>, PR #3), revisión y fusión de los PR</td><td>3 y 4.4</td></tr>
+  <tr><td>Malpartida Sánchez, Yvette Batsheba</td><td>Accesibilidad y pruebas</td><td><span class="pend">[Commits o tareas verificables]</span></td><td>4 y 8</td></tr>
+  <tr><td>Chercca López, Raúl</td><td>Auditoría Lighthouse y documentación</td><td><span class="pend">[Commits o tareas verificables]</span></td><td>6 y 9</td></tr>
 </table>
+<p>Otros aportes del repositorio sin integrante asignado: la cuenta Git <code>azrahel98</code> hizo la migración a React + Vite (<code>93dd62e</code>) y el laboratorio del monitor de estudio (<code>7e044bb</code>) <span class="pend">[indicar a qué integrante corresponde]</span>; la rama <code>entrega-final</code> (ruta de detalle, orden, TypeScript completo, Vitest y GitHub Actions) <span class="pend">[indicar responsable]</span>.</p>
 <p><i>La distribución de roles no limita que cada integrante conozca arquitectura, flujos y decisiones principales.</i></p>
 
 <h2>11. Conclusiones y recomendaciones</h2>
@@ -329,9 +331,9 @@ src/paginas/      contenido de las páginas interactivas</pre>
 </ol>
 <table>
   <tr><th>Recomendación</th><th>Prioridad</th><th>Responsable / continuidad</th></tr>
-  <tr><td>Desplegar el servidor WebSocket con <code>wss://</code> y configurarlo en producción</td><td>Alta</td><td><span class="pend">[Completar]</span></td></tr>
-  <tr><td>Añadir pruebas E2E (Playwright) de los flujos F-01 a F-03 en la CI</td><td>Media</td><td><span class="pend">[Completar]</span></td></tr>
-  <tr><td>Medir Lighthouse completo (4 categorías) sobre la URL publicada y revisar <code>npm audit</code></td><td>Media</td><td><span class="pend">[Completar]</span></td></tr>
+  <tr><td>Desplegar el servidor WebSocket con <code>wss://</code> y configurarlo en producción</td><td>Alta</td><td>Chauca Machuca, Jhordi Fabián (coordinación y despliegue)</td></tr>
+  <tr><td>Añadir pruebas E2E (Playwright) de los flujos F-01 a F-03 en la CI</td><td>Media</td><td>Malpartida Sánchez, Yvette Batsheba (accesibilidad y pruebas)</td></tr>
+  <tr><td>Medir Lighthouse completo (4 categorías) sobre la URL publicada y actualizar Next.js cuando se pueda (aviso de PostCSS)</td><td>Media</td><td>Chercca López, Raúl (auditoría Lighthouse)</td></tr>
 </table>
 
 <h2>12. Referencias y recursos</h2>
