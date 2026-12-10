@@ -26,8 +26,11 @@
   figure img.movil { max-height: 120mm; }
   figcaption { font-size: 9pt; margin-top: 3pt; }
   figcaption b { display: block; }
-  .par { display: flex; gap: 8pt; align-items: flex-start; }
-  .par figure { flex: 1; margin: 0; }
+  /* Grid y no flex: Chrome imprime mal las imágenes dentro de flex con max-height. */
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; align-items: start; break-inside: avoid; }
+  .par figure { margin: 0; }
+  .par figure img { width: auto; max-width: 100%; height: auto; max-height: 115mm; }
+  figure.lighthouse img { width: 100%; height: auto; max-height: none; }
   .salto { break-before: page; }
   .portada { text-align: center; padding-top: 4mm; }
   .portada .inst { font-size: 13pt; font-weight: 700; }
@@ -224,10 +227,14 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>SEO</td><td colspan="2">No medido</td><td>Cada ruta declara título y descripción con la Metadata API.</td></tr>
   <tr><td>LCP / INP / CLS</td><td>2879 ms / — / 0</td><td>757 ms / — / 0</td><td>INP no existe en una prueba de navegación sin interacción; se registró TBT (66 → 27 ms) como indicador diagnóstico.</td></tr>
 </table>
-<div class="par">
-<figure><img src="../evidencias-semana-12/10-lighthouse-inicio-antes.png" alt="Lighthouse Inicio antes" style="max-height:70mm"><figcaption><b>Figura 5. Lighthouse Inicio, antes</b></figcaption></figure>
-<figure><img src="../evidencias-semana-12/11-lighthouse-inicio-despues.png" alt="Lighthouse Inicio después" style="max-height:70mm"><figcaption><b>Figura 6. Lighthouse Inicio, después</b></figcaption></figure>
-</div>
+<figure class="lighthouse"><img src="../evidencias-semana-12/10-lighthouse-inicio-antes.png" alt="Lighthouse Inicio antes: Performance 95, LCP 2,9 s">
+<figcaption><b>Figura 5. Lighthouse Inicio (/), antes</b>Performance 95, FCP 1,4 s, LCP 2,9 s, TBT 60 ms, CLS 0 (Mobile).</figcaption></figure>
+<figure class="lighthouse"><img src="../evidencias-semana-12/11-lighthouse-inicio-despues.png" alt="Lighthouse Inicio después: Performance 100">
+<figcaption><b>Figura 6. Lighthouse Inicio (/), después de las mejoras 1 y 2</b>Mismo protocolo y build de producción.</figcaption></figure>
+<figure class="lighthouse"><img src="../evidencias-semana-12/12-lighthouse-about-antes.png" alt="Lighthouse About antes">
+<figcaption><b>Figura 7. Lighthouse About (/about), antes</b></figcaption></figure>
+<figure class="lighthouse"><img src="../evidencias-semana-12/13-lighthouse-about-despues.png" alt="Lighthouse About después">
+<figcaption><b>Figura 8. Lighthouse About (/about), después de las mejoras 1 y 2</b></figcaption></figure>
 <p>Informes completos: <code>docs/lighthouse-semana-12/</code> (3 HTML por página y escenario, y <code>resumen.json</code>). Limitaciones: laboratorio con red y dispositivo simulados; no son datos de campo.</p>
 
 <h3>6.2 Mejoras de rendimiento</h3>
