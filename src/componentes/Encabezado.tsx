@@ -12,6 +12,14 @@ import { selectEsOscuro, useAppStore } from "../store/appStore";
 import { cambiarTema } from "../servicios/sincronizacionTema";
 import { useMontado } from "../hooks/useMontado";
 
+/* «page» en la página exacta; «true» dentro de su sección (por ejemplo el
+   detalle /explorador-cursos/react sigue marcando «Cursos»). */
+function enlaceActual(pathname: string, destino: string): "page" | "true" | undefined {
+  if (pathname === destino) return "page";
+  if (destino !== "/" && pathname.startsWith(`${destino}/`)) return "true";
+  return undefined;
+}
+
 const ENLACES = [
   { texto: "Inicio", destino: "/" },
   { texto: "Cursos", destino: "/explorador-cursos" },
@@ -74,7 +82,7 @@ export default function Encabezado() {
                     página actual y el CSS la resalta. */}
                 <Link
                   href={enlace.destino}
-                  aria-current={pathname === enlace.destino ? "page" : undefined}
+                  aria-current={enlaceActual(pathname, enlace.destino)}
                   onClick={cerrarMenu}
                 >
                   {enlace.texto}

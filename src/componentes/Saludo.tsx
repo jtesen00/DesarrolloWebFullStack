@@ -1,13 +1,18 @@
 /* Recibe por props a quién saludar y, opcionalmente, un mensaje.
    El saludo cambia según la hora del día de quien visita la página. */
 
-function saludoSegunHora(hora) {
+function saludoSegunHora(hora: number): string {
   if (hora < 12) return "Buenos días";
   if (hora < 19) return "Buenas tardes";
   return "Buenas noches";
 }
 
-export default function Saludo({ nombre, mensaje }) {
+interface SaludoProps {
+  nombre: string;
+  mensaje?: string;
+}
+
+export default function Saludo({ nombre, mensaje }: SaludoProps) {
   const saludo = saludoSegunHora(new Date().getHours());
 
   return (

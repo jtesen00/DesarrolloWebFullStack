@@ -243,3 +243,13 @@ export function datosDelCurso(curso: Experience): string {
 export function totalHoras(): number {
   return CURSOS.reduce((suma, curso) => suma + curso.horas, 0);
 }
+
+/* Curso por su id, o undefined si no existe (la ruta de detalle responde 404). */
+export function buscarCurso(id: string): Experience | undefined {
+  return CURSOS.find((curso) => curso.id === id);
+}
+
+/* Otros cursos de la misma categoría, para seguir explorando desde el detalle. */
+export function cursosRelacionados(curso: Experience, maximo = 3): Experience[] {
+  return CURSOS.filter((otro) => otro.categoria === curso.categoria && otro.id !== curso.id).slice(0, maximo);
+}

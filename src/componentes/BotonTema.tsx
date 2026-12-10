@@ -1,6 +1,11 @@
 /* Interruptor del tema. aria-pressed dice si el modo oscuro está activo; el
    nombre no cambia, lo que cambia es el estado. */
-export default function BotonTema({ oscuro, onAlternar }) {
+interface BotonTemaProps {
+  oscuro: boolean;
+  onAlternar: () => void;
+}
+
+export default function BotonTema({ oscuro, onAlternar }: BotonTemaProps) {
   return (
     <button type="button" className="tema" aria-pressed={oscuro} aria-label="Modo oscuro" onClick={onAlternar}>
       <svg className="tema__luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">

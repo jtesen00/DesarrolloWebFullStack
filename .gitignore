@@ -1,6 +1,17 @@
 node_modules/
 .next/
 out/
+coverage/
 next-env.d.ts
 *.tsbuildinfo
-.env.local
+
+# Variables de entorno: solo se versiona .env.example (valores ficticios).
+.env
+.env.*
+!.env.example
+.vercel
+
+# Archivos temporales de Office y del sistema.
+~$*
+.DS_Store
+Thumbs.db

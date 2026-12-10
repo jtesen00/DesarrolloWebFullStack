@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import Boton from "./Boton";
 
@@ -14,14 +14,20 @@ const TIEMPO = { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
    nativo: showModal() deja inerte el resto de la página, cierra con Esc y
    devuelve el foco al botón que lo abrió. React decide CUÁNDO está
    abierto (prop «abierto»); el efecto lo sincroniza con el <dialog>. */
-export default function ModalAcceso({ abierto, onCerrar }) {
-  const dialogo = useRef(null);
+interface ModalAccesoProps {
+  abierto: boolean;
+  onCerrar: () => void;
+}
+
+export default function ModalAcceso({ abierto, onCerrar }: ModalAccesoProps) {
+  const dialogo = useRef<HTMLDialogElement>(null);
   // pointerdown y click deben ocurrir los dos sobre el velo: si alguien
   // selecciona texto del panel y suelta fuera, no se cierra.
   const presionadoEnVelo = useRef(false);
 
   useEffect(() => {
     const modal = dialogo.current;
+    if (!modal) return;
     if (abierto && !modal.open) {
       modal.showModal();
       // La media query del CSS no frena las animaciones de element.animate().
@@ -37,13 +43,13 @@ export default function ModalAcceso({ abierto, onCerrar }) {
     }
   }, [abierto]);
 
-  function alPresionar(evento) {
+  function alPresionar(evento: PointerEvent<HTMLDialogElement>) {
     presionadoEnVelo.current = evento.target === dialogo.current;
   }
 
   // El relleno está en .modal__caja: el <dialog> solo es el destino del
   // clic cuando se pulsa fuera del panel, sobre el velo.
-  function alHacerClic(evento) {
+  function alHacerClic(evento: MouseEvent<HTMLDialogElement>) {
     if (evento.target === dialogo.current && presionadoEnVelo.current) onCerrar();
     presionadoEnVelo.current = false;
   }

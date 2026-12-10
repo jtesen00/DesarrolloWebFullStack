@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico – Examen Final Integrado – Wayra Academy</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; margin: 0; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #1f5f8b; color: #1f5f8b; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #1f5f8b; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 0.75pt solid #9aa3b5; padding: 4pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #fff200; color: #c00000; }
+  tr { break-inside: avoid; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 8.6pt; background: #f1f3f8; padding: 0 2pt; }
+  pre { font-family: Consolas, Menlo, monospace; font-size: 8.2pt; background: #f4f6fb; border: 0.75pt solid #d5dae6; padding: 6pt 8pt; white-space: pre-wrap; break-inside: avoid; margin: 4pt 0 8pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .pend { background: #fff176; padding: 0 2pt; font-weight: 600; }
+  .ok { color: #0a7a32; font-weight: 700; }
+  .warn { color: #a15c00; font-weight: 700; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 105mm; border: 0.75pt solid #c8cede; display: block; margin: 0 auto; }
+  figure img.movil { max-height: 120mm; }
+  figcaption { font-size: 9pt; margin-top: 3pt; }
+  figcaption b { display: block; }
+  .par { display: flex; gap: 8pt; align-items: flex-start; }
+  .par figure { flex: 1; margin: 0; }
+  .salto { break-before: page; }
+  .portada { text-align: center; padding-top: 4mm; }
+  .portada .inst { font-size: 13pt; font-weight: 700; }
+  .portada .esc { font-size: 10.5pt; font-weight: 700; margin-bottom: 14mm; }
+  .portada .tit { font-size: 20pt; font-weight: 800; color: #1f5f8b; line-height: 1.25; margin-bottom: 6mm; }
+  .portada .cursos { font-size: 12pt; font-weight: 700; margin-bottom: 12mm; }
+  .portada table { width: 80%; margin: 0 auto 8mm; text-align: left; }
+  .portada td:first-child { width: 36%; font-weight: 700; }
+  .aviso { border: 1pt solid #d9a400; background: #fffbe0; padding: 6pt 8pt; font-size: 9.5pt; margin: 8pt 0; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="inst">UNIVERSIDAD AUTÓNOMA DEL PERÚ</div>
+  <div class="esc">ESCUELA PROFESIONAL DE INGENIERÍA DE SOFTWARE</div>
+  <div class="tit">PLANTILLA DE ENTREGA<br>EXAMEN FINAL INTEGRADO – PROYECTO INTEGRADOR</div>
+  <div class="cursos">Desarrollo Web Full Stack FrontEnd<br>Laboratorio de Experiencias Web Inmersivas</div>
+
+  <table>
+    <tr><th>Dato</th><th>Información del equipo</th></tr>
+    <tr><td>Título del proyecto</td><td>Wayra Academy — Plataforma Web de Experiencias Interactivas de aprendizaje</td></tr>
+    <tr><td>Docente</td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>Sección</td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>Equipo</td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>Fecha de entrega</td><td><span class="pend">[DD/MM/AAAA]</span></td></tr>
+    <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
+    <tr><td>Aplicación publicada</td><td><span class="pend">[URL de Vercel]</span></td></tr>
+  </table>
+
+  <table>
+    <tr><th>N.º</th><th>Apellidos y nombres</th><th>Código</th><th>Responsabilidad principal</th></tr>
+    <tr><td>1</td><td>Chauca Machuca, Jhordi Fabián</td><td><span class="pend">[Completar]</span></td><td>Migración a Next.js, rendimiento (Lighthouse) y documentación</td></tr>
+    <tr><td>2</td><td>Tesen Tantachuco, José Antonio</td><td><span class="pend">[Completar]</span></td><td>Rediseño v3, tiempo real (WebSocket), TanStack Query y Zustand</td></tr>
+    <tr><td>3</td><td><span class="pend">[Integrante con usuario Git «azrahel98»]</span></td><td><span class="pend">[Completar]</span></td><td>Migración a React + Vite y laboratorio de efectos</td></tr>
+    <tr><td>4</td><td><span class="pend">[Completar o eliminar fila]</span></td><td><span class="pend">[Completar]</span></td><td><span class="pend">[Completar]</span></td></tr>
+    <tr><td>5</td><td><span class="pend">[Completar o eliminar fila]</span></td><td><span class="pend">[Completar]</span></td><td><span class="pend">[Completar]</span></td></tr>
+  </table>
+  <p style="text-align:center"><b>Semestre Académico 2026-2</b></p>
+</section>
+
+<section class="salto">
+<div class="aviso">Antes de entregar: completar los campos resaltados en amarillo, reemplazar las capturas locales por capturas de la versión publicada y eliminar este recuadro. Todo lo demás describe el estado real del repositorio en la rama <code>entrega-final</code>.</div>
+
+<h2>Resumen ejecutivo</h2>
+<p>Muchas personas en el Perú quieren aprender tecnología, diseño o negocios digitales, pero no saben por qué curso empezar ni cómo se enseña antes de pagar. <b>Wayra Academy</b> es una plataforma web que ayuda a estudiantes, egresados y personas que buscan reconvertirse a descubrir y comparar 16 cursos, consultar el detalle y el temario de cada uno, guardar favoritos, probar una clase muestra y recibir una ruta personalizada con un asesor virtual.</p>
+<p>La versión final consolida la evolución del semestre (HTML/CSS/JS, React + Vite, TypeScript, WebSocket, TanStack Query, Zustand) sobre <b>Next.js 15 con App Router, React 19 y TypeScript estricto</b>. Las páginas de contenido son Server Components prerenderizados; solo las piezas interactivas se hidratan. El catálogo remoto se gestiona con TanStack Query (caché, paginación, reintento), el estado global con Zustand y los avisos llegan en tiempo real desde un servidor WebSocket propio.</p>
+<p>En la entrega final se añadió la ruta de detalle <code>/explorador-cursos/[id]</code> (16 páginas estáticas), el ordenamiento del catálogo, la migración a TypeScript de los 14 archivos JavaScript restantes, 33 pruebas unitarias con Vitest y un workflow de GitHub Actions que ejecuta lint, comprobación de tipos, pruebas y build. Las dos optimizaciones medidas con Lighthouse (fuentes con <code>next/font</code> y animación sin <code>opacity: 0</code>) bajaron el LCP móvil de Inicio de 2879 ms a 757 ms y el puntaje de Performance de 95 a 100, con CLS 0. Estado de publicación: <span class="pend">[completar cuando se despliegue en Vercel]</span>.</p>
+
+<h2>1. Descripción del proyecto</h2>
+<table>
+  <tr><th style="width:28%">Elemento</th><th>Descripción del equipo</th></tr>
+  <tr><td>Nombre</td><td>Wayra Academy</td></tr>
+  <tr><td>Problema / necesidad</td><td>Quien quiere empezar a formarse en tecnología, diseño o negocios digitales no tiene una forma simple de comparar cursos por nivel y duración, ni de saber cómo se enseña antes de inscribirse.</td></tr>
+  <tr><td>Público objetivo y contexto</td><td>Estudiantes, egresados y trabajadores peruanos que buscan reconvertirse; usan sobre todo el celular y redes móviles lentas.</td></tr>
+  <tr><td>Objetivo general</td><td>Ofrecer una plataforma web accesible y rápida para descubrir, comparar y elegir cursos, con una recomendación personalizada.</td></tr>
+  <tr><td>Propuesta de valor</td><td>Catálogo filtrable con detalle de cada curso, favoritos que se recuerdan, clase muestra gratuita y un asesor virtual que propone curso y ritmo de estudio (funcionalidad diferenciadora), con avisos en tiempo real de nuevas fechas.</td></tr>
+  <tr><td>Flujos principales</td><td>(1) Buscar, filtrar y ordenar cursos → abrir el detalle → guardar como favorito. (2) Responder el test del asesor → recibir la ruta. (3) Consultar el catálogo remoto de experiencias con paginación. (4) Recibir un aviso en tiempo real.</td></tr>
+</table>
+
+<h2>2. Alcance funcional de la versión final</h2>
+<h3>2.1 Funcionalidades implementadas</h3>
+<table>
+  <tr><th>N.º</th><th>Funcionalidad / flujo</th><th>Estado</th><th>Cómo se valida</th><th>Evidencia / ruta</th></tr>
+  <tr><td>1</td><td>Navegación con rutas reales, acceso directo y recarga (RF-01)</td><td class="ok">Completa</td><td>Abrir cualquier URL directamente y recargar; una URL inexistente muestra 404 con HTTP 404</td><td><code>src/app/</code>, Fig. 4</td></tr>
+  <tr><td>2</td><td>Explorador: búsqueda sin tildes, filtros por categoría, nivel y duración, y orden (RF-02, RF-03)</td><td class="ok">Completa</td><td>Buscar «diseno», combinar filtros, ordenar «Más cortos primero»; pruebas en <code>filtros.test.ts</code></td><td><code>/explorador-cursos</code>, Fig. 3</td></tr>
+  <tr><td>3</td><td>Detalle de curso: ficha, temario, favorito y relacionados (RF-04)</td><td class="ok">Completa</td><td>Abrir <code>/explorador-cursos/react</code> directamente; un id inexistente responde 404</td><td><code>src/app/explorador-cursos/[id]/page.tsx</code>, Fig. 1–2</td></tr>
+  <tr><td>4</td><td>Favoritos persistentes (RF-05, RF-09)</td><td class="ok">Completa</td><td>Marcar favorito, recargar y comprobar que sigue marcado; se sincroniza entre pestañas</td><td><code>src/hooks/useFavoritos.ts</code></td></tr>
+  <tr><td>5</td><td>Catálogo remoto con TanStack Query: carga, error con reintento, vacío y paginación (RF-06, RF-10)</td><td class="ok">Completa</td><td>Navegar páginas; con <code>NEXT_PUBLIC_API_URL</code> incorrecta aparece el error y el botón «Reintentar»</td><td><code>/experiencias</code></td></tr>
+  <tr><td>6</td><td>Asesor virtual con validación de formulario (funcionalidad diferenciadora)</td><td class="ok">Completa</td><td>Enviar vacío → mensajes y foco en el primer campo inválido; completar → ruta personalizada</td><td><code>/asesor-virtual</code>, <code>features/asesor/</code></td></tr>
+  <tr><td>7</td><td>Estado global: tema persistido, notificaciones y conexión (RF-07)</td><td class="ok">Completa</td><td>Cambiar tema y recargar; pruebas en <code>appStore.test.ts</code></td><td><code>src/store/appStore.ts</code></td></tr>
+  <tr><td>8</td><td>Avisos en tiempo real por WebSocket (RF-08)</td><td class="warn">Parcial en producción</td><td>En local: <code>cd server &amp;&amp; npm start</code> y publicar un aviso desde el panel; 12 pruebas de aceptación del servidor</td><td><code>server/</code>, <code>useExperienceSocket.ts</code></td></tr>
+</table>
+
+<h3>2.2 Flujos críticos de extremo a extremo</h3>
+<table>
+  <tr><th>Flujo</th><th>Pasos</th><th>Resultado esperado</th><th>Resultado observado / evidencia</th></tr>
+  <tr><td>F-01</td><td>Abrir <code>/explorador-cursos</code> → esperar la carga → buscar «diseno» → elegir nivel «Intermedio» → «Ver detalle»</td><td>Esqueleto de carga, aviso «Mostrando N de 16», luego la página de detalle del curso</td><td>Se muestra «Diseño UX/UI para producto digital» y su detalle; la URL <code>/explorador-cursos/ux-ui</code> funciona también al recargar (Fig. 1–3)</td></tr>
+  <tr><td>F-02</td><td>En el detalle pulsar «Agregar a favoritos» → recargar la página</td><td>El botón cambia a «Quitar de favoritos» (<code>aria-pressed=true</code>) y se conserva tras recargar</td><td>Verificado en la build local con el navegador del IDE; el estado se guarda en <code>localStorage</code></td></tr>
+  <tr><td>F-03</td><td>Asesor virtual: enviar sin responder → corregir → enviar con nombre válido</td><td>Aviso «Te falta completar…», foco en el primer campo inválido; luego la ruta con curso y ritmo</td><td>Lógica cubierta por 9 pruebas en <code>logica.test.ts</code>; flujo manual <span class="pend">[captura en producción]</span></td></tr>
+</table>
+
+<h3>2.3 Funcionalidades no concluidas y limitaciones</h3>
+<ul>
+  <li><b>Tiempo real en producción:</b> Vercel no mantiene conexiones WebSocket de larga duración. El servidor <code>server/</code> debe alojarse aparte (Render, Railway u otro) con <code>wss://</code> y configurarse en <code>NEXT_PUBLIC_WS_URL</code>. Sin él, la aplicación funciona y la campana indica «Avisos en vivo no disponibles». <span class="pend">[Indicar si se desplegó y dónde]</span></li>
+  <li><b>Reserva o inscripción:</b> no hay registro ni pagos; el modal «Ingresar» explica cómo reservar. Es una acción simulada.</li>
+  <li><b>Catálogo local:</b> los 16 cursos y sus fechas son datos de muestra en <code>src/datos/cursos.ts</code>; el catálogo remoto usa JSONPlaceholder.</li>
+  <li><b>Pruebas E2E:</b> no se automatizaron pruebas de navegador; los flujos se verificaron de forma manual (sección 8).</li>
+</ul>
+
+<h2>3. Arquitectura y calidad del FrontEnd</h2>
+<h3>3.1 Arquitectura general y organización</h3>
+<p>Next.js 15 con App Router. Cada carpeta de <code>src/app</code> con <code>page.tsx</code> es una ruta; <code>layout.tsx</code> monta encabezado, pie y proveedores una sola vez. Las páginas de contenido (Inicio, About, detalle de curso) son <b>Server Components</b> prerenderizados en el build; las páginas interactivas (explorador, catálogo remoto, asesor) son <b>Client Components</b>, y en páginas de servidor solo se hidratan islas como <code>BotonFavorito</code>.</p>
+<pre>Navegador ──▶ Next.js (Vercel)          ──▶ API JSONPlaceholder (catálogo y destacada)
+   │           Server Components: /, /about, /explorador-cursos/[id] (SSG ×16)
+   │           Client Components: explorador, catálogo (TanStack Query), asesor
+   │           Estado global: Zustand (tema persistido, avisos, conexión)
+   └── WebSocket ──▶ server/ (Node.js + ws): salas y notificaciones validadas
+
+src/app/          rutas, layout, 404, error, estilos
+src/componentes/  componentes reutilizables (Boton, ExperienceCard, Carrusel…)
+src/features/     asesor/ (lógica pura), catalog/ (API y useQuery), cursos/ (filtros)
+src/hooks/        useFavoritos, useExperienceSocket, useCargaSimulada, useMontado
+src/store/        appStore.ts (Zustand)      src/types/  contratos de datos
+src/servicios/    adaptador y socket de notificaciones
+src/paginas/      contenido de las páginas interactivas</pre>
+
+<h3>3.2 Componentes, tipado y reutilización</h3>
+<table>
+  <tr><th>Elemento</th><th>Uso en el proyecto</th><th>Archivo / evidencia</th></tr>
+  <tr><td>Componentes / composición</td><td><code>Boton</code> es un único componente para enlace interno, externo o acción (unión discriminada de props). <code>ExperienceCard</code> recibe el curso completo y acciones opcionales. <code>CabeceraPagina</code> sirve en servidor y cliente.</td><td><code>src/componentes/</code></td></tr>
+  <tr><td>TypeScript</td><td>Modo estricto, sin <code>any</code> y sin archivos JavaScript en <code>src</code> (<code>allowJs: false</code>). Contratos <code>Experience</code> y <code>AppNotification</code>; props tipadas en todos los componentes.</td><td><code>tsconfig.json</code>, <code>src/types/</code></td></tr>
+  <tr><td>Hooks propios</td><td><code>useFavoritos</code> (localStorage con <code>useSyncExternalStore</code>, sin errores de hidratación), <code>useExperienceSocket</code> (conexión con reconexión exponencial), <code>useCargaSimulada</code>, <code>useMontado</code>.</td><td><code>src/hooks/</code></td></tr>
+  <tr><td>Estado local/global</td><td>Local: filtros, orden y formulario (solo los usa una página). Global con Zustand: tema, notificaciones y estado de la conexión (los usan encabezado, panel y toasts). Datos remotos: TanStack Query, no Zustand.</td><td><code>src/store/appStore.ts</code></td></tr>
+  <tr><td>Gestión API / datos</td><td><code>useQuery</code> con clave <code>['experiences', page]</code>, <code>staleTime</code> 60 s, <code>retry</code> 1, error con reintento. La experiencia destacada se pide en el servidor con revalidación cada hora y tiene mensaje de respaldo.</td><td><code>src/features/catalog/</code></td></tr>
+  <tr><td>Rutas / layouts</td><td>Layout raíz, <code>template.tsx</code> para la entrada animada, <code>not-found.tsx</code>, <code>error.tsx</code> y ruta dinámica con <code>generateStaticParams</code> y <code>dynamicParams = false</code>.</td><td><code>src/app/</code></td></tr>
+</table>
+
+<h3>3.3 Decisiones técnicas</h3>
+<table>
+  <tr><th>Decisión</th><th>Alternativas</th><th>Justificación / trade-off</th><th>Evidencia</th></tr>
+  <tr><td>Next.js App Router con Server Components</td><td>Mantener la SPA con Vite y React Router</td><td>HTML prerenderizado, rutas que funcionan al recargar sin configurar el servidor, metadata por página y menos JavaScript. A cambio, hay que separar con cuidado lo que necesita el navegador (<code>"use client"</code>).</td><td><code>docs/SEMANA-12-NEXTJS.md</code>, commit <code>38a5ddb</code></td></tr>
+  <tr><td>TanStack Query para datos remotos y Zustand para estado del cliente</td><td>Context + <code>useEffect</code>; Redux</td><td>Query resuelve caché, reintento y paginación sin código propio; Zustand es mínimo y permite persistir solo el tema con <code>partialize</code>. Trade-off: dos librerías y una regla clara de qué va en cada una.</td><td><code>docs/SEMANA-11-TANSTACK-ZUSTAND.md</code></td></tr>
+  <tr><td>Ruta de detalle estática (<code>generateStaticParams</code>)</td><td>Modal en el explorador; ruta dinámica renderizada en cada petición</td><td>Cada curso tiene una URL compartible que carga sin JavaScript y responde 404 si no existe. Trade-off: agregar un curso exige un nuevo build.</td><td><code>src/app/explorador-cursos/[id]/page.tsx</code></td></tr>
+  <tr><td>Lógica pura separada de los componentes</td><td>Mantener filtros y validación dentro de la página</td><td>Permite probar filtros, orden, validación y cálculo de ruta con Vitest en Node, sin navegador.</td><td><code>src/features/cursos/</code>, <code>src/features/asesor/</code></td></tr>
+</table>
+
+<h2>4. Experiencia de usuario, responsive y accesibilidad</h2>
+<h3>4.1 Vistas principales</h3>
+<figure><img src="../evidencias-entrega-final/01-detalle-curso-escritorio.png" alt="Detalle del curso React desde cero en escritorio">
+<figcaption><b>Figura 1. Detalle de curso (escritorio)</b>Descripción / comportamiento: ficha con categoría, nivel, duración y valoración; botón de favorito (única isla de cliente), temario y cursos de la misma categoría. Captura de la build local <span class="pend">[reemplazar por la versión publicada]</span>.</figcaption></figure>
+<div class="par">
+<figure><img class="movil" src="../evidencias-entrega-final/02-detalle-curso-movil.png" alt="Detalle de curso en móvil">
+<figcaption><b>Figura 2. Detalle de curso (móvil, 390 px)</b>Descripción / comportamiento: la ficha pasa a una columna sin desbordamiento horizontal.</figcaption></figure>
+<figure><img class="movil" src="../evidencias-entrega-final/05-explorador-movil.png" alt="Explorador de cursos en móvil">
+<figcaption><b>Figura 3b. Explorador (móvil)</b>Descripción / comportamiento: buscador y filtros apilados con etiquetas visibles.</figcaption></figure>
+</div>
+<figure><img src="../evidencias-entrega-final/03-explorador-filtros-orden.png" alt="Explorador con filtros y orden">
+<figcaption><b>Figura 3. Explorador de cursos con búsqueda, filtros y orden</b>Descripción / comportamiento: la lista se recalcula al cambiar cualquier control; el aviso <code>role="status"</code> anuncia el número de resultados y el estado vacío.</figcaption></figure>
+<figure><img src="../evidencias-entrega-final/04-detalle-404.png" alt="Página 404 para un curso inexistente" style="max-height:70mm">
+<figcaption><b>Figura 4. Curso inexistente</b>Descripción / comportamiento: <code>/explorador-cursos/no-existe</code> responde HTTP 404 con enlaces de salida.</figcaption></figure>
+
+<h3>4.2 Diseño adaptable</h3>
+<table>
+  <tr><th>Dispositivo / viewport</th><th>Flujo probado</th><th>Resultado</th><th>Ajustes / evidencia</th></tr>
+  <tr><td>Móvil (375–390 px)</td><td>Explorador → detalle → favorito; menú de navegación</td><td class="ok">Sin desbordamiento (<code>scrollWidth</code> = 375)</td><td>Fig. 2 y 3b; menú hamburguesa accesible</td></tr>
+  <tr><td>Tableta (768 px)</td><td>Explorador</td><td>Filtros en dos columnas</td><td>Media query <code>48em</code> <span class="pend">[captura]</span></td></tr>
+  <tr><td>Escritorio (1280 px)</td><td>Explorador y detalle</td><td class="ok">Correcto tras ajuste</td><td>Con el quinto control (orden) los textos de los selectores chocaban con la flecha: la búsqueda pasó a su propia fila y el selector reserva espacio para la flecha (Fig. 3)</td></tr>
+</table>
+
+<h3>4.3 Accesibilidad</h3>
+<table>
+  <tr><th>Verificación</th><th>Método / evidencia</th><th>Resultado</th><th>Corrección o pendiente</th></tr>
+  <tr><td>Semántica y jerarquía</td><td>Árbol de accesibilidad del navegador: <code>main</code>, <code>nav</code>, un <code>h1</code> por página, <code>dl</code> en la ficha</td><td class="ok">Correcto</td><td>La ruta activa se marca con <code>aria-current</code> también en el detalle</td></tr>
+  <tr><td>Contraste / legibilidad</td><td>Auditoría axe-core (WCAG 2.2 AA) del rediseño v3</td><td class="ok">0 violaciones en 5 rutas × 2 temas</td><td>Repetir sobre la versión publicada <span class="pend">[evidencia]</span></td></tr>
+  <tr><td>Teclado / foco</td><td>Tab, Shift+Tab, Enter, Escape; foco al <code>h1</code> al cambiar de ruta</td><td class="ok">Correcto</td><td>El modal es un <code>&lt;dialog&gt;</code> nativo (Escape y retorno de foco)</td></tr>
+  <tr><td>Labels / nombres accesibles</td><td>Todos los controles del explorador tienen <code>label</code>; botones de tarjeta con texto oculto con el título del curso</td><td class="ok">Correcto</td><td>—</td></tr>
+  <tr><td>Alt y motion reducido</td><td>Imágenes decorativas con <code>alt=""</code>; <code>useReducedMotion</code> y media query</td><td class="ok">Correcto</td><td>Con «reducir movimiento» el contenido aparece sin animación</td></tr>
+</table>
+
+<h3>4.4 Interacciones y animaciones</h3>
+<table>
+  <tr><th>Interacción</th><th>Disparador</th><th>Comportamiento</th><th>Evidencia</th></tr>
+  <tr><td>Entrada de tarjetas</td><td>Scroll (entra en pantalla)</td><td>Aparición escalonada con Motion; una sola vez. Con movimiento reducido se muestra directamente.</td><td><code>ExperienceCard.tsx</code>, <code>animaciones/tarjeta.ts</code></td></tr>
+  <tr><td>Favorito</td><td>Clic / tap</td><td>Pulso de la estrella; el estado lo comunican el texto y <code>aria-pressed</code>, no la animación.</td><td><code>BotonFavorito.tsx</code></td></tr>
+  <tr><td>Carrusel</td><td>Botones, flechas del teclado, Home/End</td><td>Desplazamiento por CSS con <code>--indice</code>; diapositivas ocultas con <code>inert</code>.</td><td><code>Carrusel.tsx</code></td></tr>
+</table>
+<p><b>Decisión de UX basada en evaluación:</b> la medición de Lighthouse mostró que la animación de entrada desde <code>opacity: 0</code> retrasaba el LCP casi 2 s aunque el texto ya estaba pintado. Se conservó el desplazamiento y se quitó la opacidad: la página se percibe igual de animada y el contenido es visible desde la primera pintura (sección 6). <span class="pend">[Opcional: añadir una observación con usuarios reales si la hicieron]</span></p>
+
+<h2>5. Integración de datos y comunicación</h2>
+<table>
+  <tr><th>Flujo</th><th>Tecnología / mecanismo</th><th>Estados y errores</th><th>Evidencia</th></tr>
+  <tr><td>API / datos</td><td>TanStack Query en el cliente (catálogo paginado); <code>fetch</code> con revalidación en el servidor (destacada)</td><td>Carga con esqueleto, error con mensaje simple y botón «Reintentar», vacío, éxito; la destacada muestra un mensaje de respaldo si la API falla</td><td><code>src/features/catalog/</code>, <code>CatalogoExperiencias.tsx</code></td></tr>
+  <tr><td>Estado compartido</td><td>Zustand con <code>persist</code> (solo el tema) y selectores</td><td>Lo leído de <code>localStorage</code> se valida antes de usarlo; notificaciones deduplicadas y limitadas a 50</td><td><code>src/store/appStore.ts</code>, <code>appStore.test.ts</code></td></tr>
+  <tr><td>Tiempo real</td><td>WebSocket (<code>ws</code>) con salas; reconexión con espera exponencial</td><td>Cada evento se valida (<code>esEventoDeNotificacion</code>); estados conectando / conectado / desconectado / sin configurar visibles en la campana</td><td><code>server/</code>, <code>useExperienceSocket.ts</code></td></tr>
+</table>
+<p>Validación de entradas: el formulario del asesor usa la Constraint Validation API (<code>required</code>, <code>minLength</code>, <code>pattern</code>) con mensajes en español y foco en el primer error; la búsqueda limita la longitud a 60 caracteres.</p>
+
+<h2>6. Optimización y métricas</h2>
+<h3>6.1 Auditoría Lighthouse / Web Vitals</h3>
+<table>
+  <tr><th style="width:35%">Dato</th><th>Registro</th></tr>
+  <tr><td>URL auditada</td><td><code>http://localhost:3000/</code> y <code>/about</code> (build de producción). <span class="pend">[Opcional: repetir en la URL publicada]</span></td></tr>
+  <tr><td>Fecha</td><td>05/12/2026</td></tr>
+  <tr><td>Dispositivo / modo</td><td>Mobile (Moto G Power simulado, Slow 4G, CPU 4×), navegación, 3 corridas por página</td></tr>
+  <tr><td>Herramienta / versión</td><td>Lighthouse 13.7.0 con Chrome 158 (<code>npm run medir</code>)</td></tr>
+  <tr><td>Versión / commit</td><td>Antes <code>4b46a27</code> · Mejora 1 <code>7c16cbe</code> · Mejora 2 <code>e83ab02</code></td></tr>
+</table>
+<table>
+  <tr><th>Métrica (Inicio, promedio)</th><th>Antes</th><th>Después</th><th>Hallazgo / interpretación</th></tr>
+  <tr><td>Performance</td><td>94,7</td><td>100</td><td>Las dos mejoras eliminan el bloqueo de fuentes y el retraso del LCP.</td></tr>
+  <tr><td>Accessibility</td><td colspan="2">No medido en esta auditoría</td><td>Se midió solo Performance; la accesibilidad se auditó con axe-core (sección 4.3). <span class="pend">[Completar si se mide en producción]</span></td></tr>
+  <tr><td>Best Practices</td><td colspan="2">No medido</td><td><span class="pend">[Completar si se mide en producción]</span></td></tr>
+  <tr><td>SEO</td><td colspan="2">No medido</td><td>Cada ruta declara título y descripción con la Metadata API.</td></tr>
+  <tr><td>LCP / INP / CLS</td><td>2879 ms / — / 0</td><td>757 ms / — / 0</td><td>INP no existe en una prueba de navegación sin interacción; se registró TBT (66 → 27 ms) como indicador diagnóstico.</td></tr>
+</table>
+<div class="par">
+<figure><img src="../evidencias-semana-12/10-lighthouse-inicio-antes.png" alt="Lighthouse Inicio antes" style="max-height:70mm"><figcaption><b>Figura 5. Lighthouse Inicio, antes</b></figcaption></figure>
+<figure><img src="../evidencias-semana-12/11-lighthouse-inicio-despues.png" alt="Lighthouse Inicio después" style="max-height:70mm"><figcaption><b>Figura 6. Lighthouse Inicio, después</b></figcaption></figure>
+</div>
+<p>Informes completos: <code>docs/lighthouse-semana-12/</code> (3 HTML por página y escenario, y <code>resumen.json</code>). Limitaciones: laboratorio con red y dispositivo simulados; no son datos de campo.</p>
+
+<h3>6.2 Mejoras de rendimiento</h3>
+<table>
+  <tr><th>Oportunidad</th><th>Cambio</th><th>Impacto medido</th><th>Evidencia / commit</th></tr>
+  <tr><td>Hoja de Google Fonts que bloqueaba el renderizado (~786 ms)</td><td>Fuentes Geist con <code>next/font</code>, servidas desde el mismo dominio</td><td>FCP 1390 → 756 ms (−46 %); LCP solo −6 %</td><td><code>7c16cbe</code></td></tr>
+  <tr><td>Animación de entrada desde <code>opacity: 0</code> que retrasaba el LCP</td><td>Conservar solo el desplazamiento (<code>transform</code>)</td><td>LCP 2712 → 757 ms; Performance 96 → 100; CLS 0</td><td><code>e83ab02</code></td></tr>
+  <tr><td>Imagen de tarjeta con <code>&lt;img&gt;</code> (aviso de ESLint)</td><td><code>next/image</code> con tamaño reservado y <code>sizes</code>; lazy loading por defecto</td><td>Sin medición propia: el aviso desaparece y se evita CLS al cargar la imagen</td><td>Rama <code>entrega-final</code></td></tr>
+</table>
+
+<h2>7. Repositorio, despliegue y CI/CD</h2>
+<table>
+  <tr><th style="width:30%">Elemento</th><th>Información / enlace</th></tr>
+  <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
+  <tr><td>Rama / commit entregado</td><td><code>main</code> + <span class="pend">[SHA tras fusionar entrega-final]</span></td></tr>
+  <tr><td>URL producción</td><td><span class="pend">[URL pública]</span></td></tr>
+  <tr><td>Preview (si aplica)</td><td><span class="pend">[URL de preview de Vercel]</span></td></tr>
+  <tr><td>Hosting</td><td>Vercel <span class="pend">[confirmar]</span></td></tr>
+  <tr><td>Build / ejecución</td><td><code>npm ci</code> · <code>npm run build</code> · <code>npm start</code></td></tr>
+  <tr><td>Variables de entorno</td><td><code>NEXT_PUBLIC_WS_URL</code>, <code>NEXT_PUBLIC_API_URL</code> (públicas, sin secretos)</td></tr>
+  <tr><td>README</td><td><code>README.md</code></td></tr>
+</table>
+
+<h3>7.1 Pipeline CI/CD</h3>
+<p>Workflow <code>.github/workflows/ci.yml</code>: se dispara en cada push, en cada pull request a <code>main</code> y a mano. Usa Node.js 22, caché de npm, permisos de solo lectura y cancela ejecuciones anteriores de la misma rama. Tiene dos jobs en paralelo: <b>Frontend</b> y <b>Servidor WebSocket</b>. El despliegue lo hace Vercel al recibir el push, no la CI.</p>
+<table>
+  <tr><th>Paso</th><th>Configuración / comando</th><th>Estado</th><th>Evidencia</th></tr>
+  <tr><td>Trigger</td><td><code>push</code>, <code>pull_request</code> a <code>main</code>, <code>workflow_dispatch</code></td><td><span class="pend">[Ejecutado]</span></td><td><span class="pend">[Link a Actions]</span></td></tr>
+  <tr><td>Instalación</td><td><code>npm ci</code> (frontend y <code>server/</code>)</td><td>Local: <span class="ok">OK</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Lint</td><td><code>npm run lint</code></td><td>Local: <span class="ok">0 errores, 0 avisos</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Tipos</td><td><code>npm run typecheck</code></td><td>Local: <span class="ok">0 errores</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Tests</td><td><code>npm test</code> y <code>cd server &amp;&amp; npm test</code></td><td>Local: <span class="ok">33/33 y 12/12</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Build</td><td><code>npm run build</code></td><td>Local: <span class="ok">OK, 25 páginas</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Deploy / preview</td><td>Vercel al hacer push</td><td><span class="pend">[Resultado]</span></td><td><span class="pend">[URL/log]</span></td></tr>
+</table>
+
+<h3>7.2 Seguridad básica</h3>
+<ul>
+  <li><span class="ok">✔</span> No se versionan secretos: <code>.env</code> y <code>.env.*</code> están en <code>.gitignore</code>; solo se sube <code>.env.example</code> con valores ficticios.</li>
+  <li><span class="ok">✔</span> El workflow usa <code>permissions: contents: read</code>.</li>
+  <li><span class="pend">[Verificar]</span> La aplicación publicada utiliza HTTPS (Vercel lo da por defecto).</li>
+  <li><span class="ok">✔</span> No se exponen datos personales: cursos, instructores y fechas son de muestra. Las variables <code>NEXT_PUBLIC_*</code> solo contienen direcciones públicas.</li>
+  <li><span class="ok">✔</span> Build, lint y tipos se comprueban antes de publicar (CI). <code>npm audit</code> informa 2 vulnerabilidades en dependencias de desarrollo <span class="pend">[revisar y declarar]</span>.</li>
+</ul>
+
+<h2>8. Pruebas y validación</h2>
+<p>Ambiente: Windows 11, Node.js 22.24, Chrome 158, build de producción local (<code>npm start</code>).</p>
+<table>
+  <tr><th>ID</th><th>Tipo / escenario</th><th>Pasos / comando</th><th>Esperado</th><th>Obtenido</th><th>Estado / evidencia</th></tr>
+  <tr><td>T-01</td><td>Unitarias (filtros, orden, asesor, catálogo, store, adaptador)</td><td><code>npm test</code></td><td>Todas pasan</td><td>33/33 en 5 archivos</td><td class="ok">Pasa</td></tr>
+  <tr><td>T-02</td><td>Integración: servidor WebSocket (salas, validación, desconexión)</td><td><code>cd server &amp;&amp; npm test</code></td><td>Todas pasan</td><td>12/12</td><td class="ok">Pasa</td></tr>
+  <tr><td>T-03</td><td>E2E manual: F-01 y F-02 en la build local</td><td>Explorador → orden «Más cortos primero» → detalle → favorito → recargar; <code>/explorador-cursos/no-existe</code></td><td>Orden correcto, favorito persistente, 404</td><td>Git (8 h) primero; «Quitar de favoritos» tras recargar; HTTP 404</td><td class="ok">Pasa</td></tr>
+  <tr><td>T-04</td><td>Responsive / accesibilidad</td><td>Viewport 375 px en detalle y explorador; árbol de accesibilidad</td><td>Sin scroll horizontal; controles con nombre</td><td><code>scrollWidth</code> = 375; todos los controles etiquetados</td><td class="ok">Pasa</td></tr>
+  <tr><td>T-05</td><td>Build / CI</td><td><code>npm run lint &amp;&amp; npm run typecheck &amp;&amp; npm run build</code></td><td>Sin errores</td><td>Sin errores; 16 páginas de detalle generadas</td><td>Local <span class="ok">Pasa</span> · CI <span class="pend">[link]</span></td></tr>
+</table>
+
+<h3>8.1 Incidencias y correcciones</h3>
+<table>
+  <tr><th>Incidencia</th><th>Causa</th><th>Solución</th><th>Estado</th><th>Evidencia</th></tr>
+  <tr><td>Las pruebas del store fallaban con <code>document is not defined</code></td><td>La suscripción que aplica el tema a <code>&lt;html&gt;</code> no comprobaba si había navegador</td><td>Guardar con <code>EN_NAVEGADOR</code>; la prueba lo detectó antes de producción</td><td class="ok">Resuelto</td><td><code>src/store/appStore.ts</code></td></tr>
+  <tr><td>Textos de los selectores encima de la flecha en escritorio</td><td>El quinto control (orden) estrechó las columnas</td><td>Búsqueda en su propia fila y <code>padding-right</code> en los selectores</td><td class="ok">Resuelto</td><td>Fig. 3</td></tr>
+  <tr><td>Error en consola «Falta configurar NEXT_PUBLIC_WS_URL»</td><td>Se registraba como error un estado previsto (sin servidor de avisos)</td><td>Se cambió a mensaje informativo</td><td class="ok">Resuelto</td><td><code>useExperienceSocket.ts</code></td></tr>
+  <tr><td>«Cursos» no se marcaba en el menú dentro del detalle</td><td>Comparación exacta de la ruta</td><td><code>aria-current="true"</code> para las subrutas de la sección</td><td class="ok">Resuelto</td><td><code>Encabezado.tsx</code></td></tr>
+</table>
+
+<h2>9. Dificultades, aprendizaje y limitaciones</h2>
+<table>
+  <tr><th>Reto</th><th>Diagnóstico</th><th>Solución / decisión</th><th>Aprendizaje</th></tr>
+  <tr><td>Errores de hidratación al leer favoritos y tema</td><td>El servidor no tiene <code>localStorage</code>: el HTML del servidor y el primer render del cliente no coincidían</td><td><code>useSyncExternalStore</code> con instantánea de servidor «sin favoritos» y script de tema en el <code>&lt;head&gt;</code></td><td>Todo lo que depende del navegador debe tener un valor de servidor coherente</td></tr>
+  <tr><td>LCP alto con el contenido ya visible</td><td>La animación desde <code>opacity: 0</code> retrasaba el registro del LCP</td><td>Animar solo <code>transform</code></td><td>Medir varias veces y leer los casos atípicos; el framework no garantiza rendimiento</td></tr>
+  <tr><td>Tiempo real en un hosting sin servidor</td><td>Vercel no mantiene WebSocket persistentes</td><td>Servidor separado y variable <code>NEXT_PUBLIC_WS_URL</code>; la app degrada con aviso</td><td>Diseñar cada integración para que su ausencia no rompa la aplicación</td></tr>
+</table>
+<p>Riesgos conocidos: dependencia de JSONPlaceholder (API pública de pruebas); 2 vulnerabilidades reportadas por <code>npm audit</code> en dependencias de desarrollo <span class="pend">[revisar]</span>.</p>
+
+<h2>10. Aportes individuales y coordinación</h2>
+<table>
+  <tr><th>Integrante</th><th>Responsabilidad</th><th>Aportes verificables (PR/commits/tareas)</th><th>Sección sustentada</th></tr>
+  <tr><td>Jhordi Chauca</td><td>Next.js, rendimiento y documentación</td><td>Semanas 2–4 (<code>f22f5c9</code>, <code>f83494a</code>, <code>ea1871a</code>), laboratorio semana 9, migración a Next.js (<code>38a5ddb</code>), Lighthouse y mejoras (<code>4b46a27</code>, <code>7c16cbe</code>, <code>e83ab02</code>)</td><td><span class="pend">[Sección]</span></td></tr>
+  <tr><td>José Antonio Tesen</td><td>Diseño, tiempo real y datos</td><td>Rediseño v3 (<code>b5d25a9</code>, PR #1), WebSocket (<code>21fa9e2</code>, PR #2), TanStack Query y Zustand (<code>24b1d27</code>, PR #3)</td><td><span class="pend">[Sección]</span></td></tr>
+  <tr><td><span class="pend">[azrahel98]</span></td><td>React y laboratorio de efectos</td><td>Migración a React + Vite (<code>93dd62e</code>), monitor de estudio y búsqueda sin tildes (<code>7e044bb</code>)</td><td><span class="pend">[Sección]</span></td></tr>
+  <tr><td><span class="pend">[Nombre]</span></td><td><span class="pend">[Rol]</span></td><td>Entrega final: ruta de detalle, orden, TypeScript completo, Vitest y GitHub Actions (rama <code>entrega-final</code>) <span class="pend">[asignar]</span></td><td><span class="pend">[Sección]</span></td></tr>
+</table>
+<p><i>La distribución de roles no limita que cada integrante conozca arquitectura, flujos y decisiones principales.</i></p>
+
+<h2>11. Conclusiones y recomendaciones</h2>
+<ol>
+  <li><b>Funcionalidad:</b> los flujos principales (explorar, filtrar, ordenar, ver detalle, guardar favoritos, pedir una ruta y consultar el catálogo remoto) funcionan con estados de carga, error, vacío y éxito.</li>
+  <li><b>Arquitectura:</b> separar Server y Client Components, y datos remotos (TanStack Query) de estado del cliente (Zustand), dejó cada pieza con una responsabilidad clara.</li>
+  <li><b>Calidad:</b> todo <code>src</code> está en TypeScript estricto y la lógica pura tiene pruebas; las pruebas encontraron un fallo real del store antes de publicar.</li>
+  <li><b>Rendimiento:</b> dos cambios pequeños y medidos llevaron el LCP móvil de 2,9 s a 0,76 s; medir antes de optimizar evitó tocar lo que no era el cuello de botella.</li>
+  <li><b>Automatización:</b> la CI comprueba lint, tipos, pruebas y build en cada push, lo que protege <code>main</code>.</li>
+</ol>
+<table>
+  <tr><th>Recomendación</th><th>Prioridad</th><th>Responsable / continuidad</th></tr>
+  <tr><td>Desplegar el servidor WebSocket con <code>wss://</code> y configurarlo en producción</td><td>Alta</td><td><span class="pend">[Completar]</span></td></tr>
+  <tr><td>Añadir pruebas E2E (Playwright) de los flujos F-01 a F-03 en la CI</td><td>Media</td><td><span class="pend">[Completar]</span></td></tr>
+  <tr><td>Medir Lighthouse completo (4 categorías) sobre la URL publicada y revisar <code>npm audit</code></td><td>Media</td><td><span class="pend">[Completar]</span></td></tr>
+</table>
+
+<h2>12. Referencias y recursos</h2>
+<ul>
+  <li>Next.js 15 — documentación oficial (App Router, <code>generateStaticParams</code>, <code>next/font</code>, <code>next/image</code>): https://nextjs.org/docs</li>
+  <li>React 19: https://react.dev · TypeScript 5.9: https://www.typescriptlang.org/docs/</li>
+  <li>TanStack Query 5: https://tanstack.com/query · Zustand 5: https://zustand.docs.pmnd.rs</li>
+  <li>Motion: https://motion.dev · ws (WebSocket para Node.js): https://github.com/websockets/ws</li>
+  <li>Vitest 3: https://vitest.dev · GitHub Actions: https://docs.github.com/actions</li>
+  <li>Lighthouse 13 y Web Vitals: https://developer.chrome.com/docs/lighthouse · https://web.dev/articles/vitals</li>
+  <li>JSONPlaceholder (API de prueba): https://jsonplaceholder.typicode.com</li>
+  <li>Fuente Geist (SIL Open Font License), servida con <code>next/font</code>.</li>
+</ul>
+
+<h2>13. Evidencias y enlaces de entrega</h2>
+<table>
+  <tr><th>Evidencia</th><th>Enlace / ubicación</th><th>Permisos verificados</th></tr>
+  <tr><td>Repositorio y commit</td><td>https://github.com/jtesen00/DesarrolloWebFullStack · <span class="pend">[SHA]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>Aplicación publicada</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>Preview</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No/N.A.]</span></td></tr>
+  <tr><td>Lighthouse</td><td><code>docs/lighthouse-semana-12/</code>, <code>docs/LABORATORIO-SEMANA-12.md</code></td><td>Sí (en el repositorio)</td></tr>
+  <tr><td>Workflow CI/CD</td><td>https://github.com/jtesen00/DesarrolloWebFullStack/actions/workflows/ci.yml</td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>Pruebas</td><td><code>src/**/*.test.ts</code>, <code>server/pruebas.js</code>, <code>docs/evidencias-entrega-final/</code></td><td>Sí (en el repositorio)</td></tr>
+  <tr><td>Video sustentación</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>README</td><td><code>README.md</code></td><td>Sí</td></tr>
+</table>
+</section>
+
+</body>
+</html>

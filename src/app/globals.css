@@ -1121,7 +1121,7 @@ video:focus-visible {
   border-radius: 0;
 }
 
-.filtros__campo select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+.filtros__campo select { appearance: none; padding-right: var(--espacio-7); text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
 
 /* Filtro activo: se marca con el peso, el color y una barra, no solo con color. */
 .filtros__campo--activo > label { color: var(--color-acento-texto); }
@@ -1130,11 +1130,44 @@ video:focus-visible {
 
 .filtros__limpiar { align-self: end; }
 
+/* La búsqueda ocupa su propia fila y los cuatro selectores la siguiente:
+   así ningún texto choca con la flecha del selector. */
+.filtros__campo:first-child { grid-column: 1 / -1; }
 @media (min-width: 48em) {
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 62em) {
-  .filtros { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); align-items: end; }
+  .filtros { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+}
+
+/* Página de detalle de un curso (/explorador-cursos/[id]). */
+.detalle-curso { display: grid; gap: var(--espacio-5); }
+.detalle-curso__portada {
+  display: grid;
+  place-items: center;
+  min-height: var(--portada-tarjeta);
+  background-color: var(--color-suave);
+  overflow: hidden;
+}
+.detalle-curso__portada img { width: 100%; height: auto; display: block; }
+.detalle-curso__portada svg { width: var(--espacio-7); height: var(--espacio-7); }
+.detalle-curso__ficha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  padding: var(--espacio-5);
+  background-color: var(--color-superficie);
+}
+.detalle-curso__datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-4); margin: 0; }
+.detalle-curso__datos dt { color: var(--color-texto-suave); }
+.detalle-curso__datos dd { margin: 0; font-weight: var(--peso-firme); }
+.detalle-curso__seccion { margin-top: var(--espacio-6); }
+.detalle-curso__seccion > h2 { font-size: var(--texto-600); margin-bottom: var(--espacio-4); }
+.detalle-curso__temario { display: grid; gap: var(--espacio-2); padding-left: 1.25rem; max-width: 42rem; }
+.detalle-curso__relacionados { display: flex; flex-wrap: wrap; gap: var(--espacio-3); list-style: none; padding: 0; margin: 0; }
+.detalle-curso__volver { margin-block: var(--espacio-6); }
+@media (min-width: 62em) {
+  .detalle-curso { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 }
 
 .resultados-barra {
@@ -1576,8 +1609,8 @@ a.boton:active { transform: translateY(1px); }
 }
 
 .navegacion__lista a:hover::after,
-.navegacion__lista a[aria-current="page"]::after { transform: scaleX(1); }
-.navegacion__lista a[aria-current="page"] { color: var(--color-acento-texto); }
+.navegacion__lista a[aria-current]::after { transform: scaleX(1); }
+.navegacion__lista a[aria-current] { color: var(--color-acento-texto); }
 
 .curso-mosaico { transition: background-color var(--transicion), transform 250ms ease-out, box-shadow 250ms ease-out; }
 .curso-mosaico:hover { transform: translateY(-0.25rem); box-shadow: var(--sombra-panel); z-index: 1; }

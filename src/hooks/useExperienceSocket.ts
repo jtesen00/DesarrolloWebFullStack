@@ -57,7 +57,8 @@ export function useExperienceSocket(): void {
   useEffect(() => {
     const { setConexion } = useAppStore.getState();
     if (!url) {
-      console.error("Falta configurar NEXT_PUBLIC_WS_URL en .env.local");
+      // Estado previsto (sitio sin servidor de avisos): se informa, no es un error.
+      console.info("Avisos en vivo desactivados: NEXT_PUBLIC_WS_URL no está configurada.");
       setConexion({ estado: "sin-configurar" });
       return;
     }

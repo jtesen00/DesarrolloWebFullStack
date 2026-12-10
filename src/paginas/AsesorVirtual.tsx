@@ -1,87 +1,46 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import CabeceraPagina from "../componentes/CabeceraPagina";
 import BloqueLateral from "../componentes/BloqueLateral";
 import Saludo from "../componentes/Saludo";
-import { CURSOS } from "../datos/cursos";
+import {
+  CAMPOS_PREGUNTAS,
+  RESPUESTAS_VACIAS,
+  calcularRuta,
+  construirAviso,
+  preguntasSinResponder,
+  validarNombre,
+  type CampoPregunta,
+  type Respuestas,
+  type Ruta,
+} from "../features/asesor/logica";
 
-/* Título de un curso del catálogo a partir de su id: así la recomendación
-   nunca queda desfasada si el catálogo cambia el nombre de un curso. */
-const tituloDe = (id) => CURSOS.find((curso) => curso.id === id).titulo;
+/* La validación y el cálculo de la ruta viven en src/features/asesor/logica.ts
+   (funciones puras con pruebas); este componente solo guarda el estado y pinta. */
 
-/* Catálogo de recomendaciones según área e inicio o experiencia. */
-const CURSOS_ASESOR = {
-  "desarrollo-web": { inicial: tituloDe("frontend"), avanzado: tituloDe("react") },
-  "datos-ia": { inicial: tituloDe("datos"), avanzado: tituloDe("python") },
-  diseno: { inicial: tituloDe("ux-ui"), avanzado: tituloDe("usabilidad") },
-  negocios: { inicial: tituloDe("marketing"), avanzado: tituloDe("finanzas") },
-};
-
-/* Ritmo estimado de dedicación semanal. */
-const RITMO_ASESOR = {
-  poco: "unas 8 semanas, dedicándole menos de 3 horas por semana",
-  medio: "unas 5 semanas, dedicándole de 3 a 6 horas por semana",
-  mucho: "unas 3 semanas, dedicándole más de 6 horas por semana",
-};
-
-/* Lista ordenada de los nombres de los seis grupos de preguntas. */
-const CAMPOS_PREGUNTAS = ["p1", "p2", "p3", "p4", "p5", "objetivo"];
-
-/* Traduce el estado de validez del campo de nombre a un mensaje en español. */
-function validarNombre(input) {
-  if (!input) return "";
-  const estado = input.validity;
-  if (estado.valueMissing) return "Escribe tu nombre para personalizar la ruta.";
-  if (estado.tooShort) return "El nombre debe tener al menos " + input.minLength + " letras.";
-  if (estado.patternMismatch) return "Empieza con una letra y usa solo letras, espacios, apóstrofo o guion.";
-  return "";
-}
-
-/* Genera el texto resumen de campos pendientes bajo el botón de envío. */
-function construirAviso(faltantes, nombreValido) {
-  const pendientes = [];
-  if (faltantes.length === 1) pendientes.push("la pregunta " + faltantes[0]);
-  if (faltantes.length > 1) pendientes.push("las preguntas " + faltantes.join(", "));
-  if (!nombreValido) pendientes.push("tu nombre");
-
-  if (pendientes.length === 0) {
-    return {
-      texto: "Todo completo. Pulsa «Ver mi ruta completa».",
-      esError: false,
-    };
-  }
-  return {
-    texto: "Te falta completar " + pendientes.join(" y ") + ".",
-    esError: true,
-  };
+function esCampoPregunta(nombre: string): nombre is CampoPregunta {
+  return (CAMPOS_PREGUNTAS as readonly string[]).includes(nombre);
 }
 
 export default function AsesorVirtual() {
-  const [respuestas, setRespuestas] = useState({
-    p1: "",
-    p2: "",
-    p3: "",
-    p4: "",
-    p5: "",
-    objetivo: "",
-  });
+  const [respuestas, setRespuestas] = useState<Respuestas>(RESPUESTAS_VACIAS);
   const [nombre, setNombre] = useState("");
   const [intentoEnvio, setIntentoEnvio] = useState(false);
-  const [preguntasFaltantes, setPreguntasFaltantes] = useState([]);
+  const [preguntasFaltantes, setPreguntasFaltantes] = useState<number[]>([]);
   const [errorNombre, setErrorNombre] = useState("");
   const [aviso, setAviso] = useState("");
   const [avisoError, setAvisoError] = useState(false);
-  const [rutaCalculada, setRutaCalculada] = useState(null);
+  const [rutaCalculada, setRutaCalculada] = useState<Ruta | null>(null);
 
-  const refFormulario = useRef(null);
-  const refNombre = useRef(null);
+  const refFormulario = useRef<HTMLFormElement>(null);
+  const refNombre = useRef<HTMLInputElement>(null);
 
-  function alCambiarRadio(evento) {
+  function alCambiarRadio(evento: ChangeEvent<HTMLInputElement>) {
     const { name, value } = evento.target;
-    const nuevasRespuestas = { ...respuestas, [name]: value };
-    setRespuestas(nuevasRespuestas);
+    if (!esCampoPregunta(name)) return;
+    setRespuestas({ ...respuestas, [name]: value });
 
     // Se retira la advertencia visual del grupo en cuanto se responde.
     const numeroPregunta = CAMPOS_PREGUNTAS.indexOf(name) + 1;
@@ -90,40 +49,32 @@ export default function AsesorVirtual() {
 
     // Actualiza en tiempo real los mensajes solo si ya se intentó enviar.
     if (intentoEnvio) {
-      const errorNom = validarNombre(refNombre.current);
-      const nombreValido = errorNom === "";
+      const nombreValido = validarNombre(refNombre.current) === "";
       const resultadoAviso = construirAviso(nuevasFaltantes, nombreValido);
       setAviso(resultadoAviso.texto);
       setAvisoError(resultadoAviso.esError);
     }
   }
 
-  function alCambiarNombre(evento) {
-    const nuevoNombre = evento.target.value;
-    setNombre(nuevoNombre);
+  function alCambiarNombre(evento: ChangeEvent<HTMLInputElement>) {
+    setNombre(evento.target.value);
 
     // Con cada tecla se actualiza el error del nombre tras el primer envío.
     if (intentoEnvio) {
       const errorNom = validarNombre(evento.target);
       setErrorNombre(errorNom);
-      const nombreValido = errorNom === "";
-      const resultadoAviso = construirAviso(preguntasFaltantes, nombreValido);
+      const resultadoAviso = construirAviso(preguntasFaltantes, errorNom === "");
       setAviso(resultadoAviso.texto);
       setAvisoError(resultadoAviso.esError);
     }
   }
 
-  function alEnviar(evento) {
+  function alEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     setIntentoEnvio(true);
 
     // Revisar qué preguntas faltan responder de las seis.
-    const faltantes = [];
-    CAMPOS_PREGUNTAS.forEach((campo, indice) => {
-      if (!respuestas[campo]) {
-        faltantes.push(indice + 1);
-      }
-    });
+    const faltantes = preguntasSinResponder(respuestas);
     setPreguntasFaltantes(faltantes);
 
     // Validar el campo de texto con la Constraint Validation API.
@@ -139,23 +90,14 @@ export default function AsesorVirtual() {
       setRutaCalculada(null);
 
       // :invalid es marcado por el navegador según required, minlength y pattern.
-      refFormulario.current?.querySelector(":invalid")?.focus();
+      refFormulario.current?.querySelector<HTMLElement>(":invalid")?.focus();
       return;
     }
 
     // Validación exitosa: calcular y exhibir la ruta.
     setAviso("Listo: cruzamos tus seis respuestas.");
     setAvisoError(false);
-
-    const area = CURSOS_ASESOR[respuestas.p1];
-    const curso = respuestas.p3 === "experiencia" ? area.avanzado : area.inicial;
-    const ritmo = RITMO_ASESOR[respuestas.p2];
-
-    setRutaCalculada({
-      nombre: nombre.trim(),
-      curso,
-      ritmo,
-    });
+    setRutaCalculada(calcularRuta(respuestas, nombre));
   }
 
   return (

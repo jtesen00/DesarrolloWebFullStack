@@ -1,8 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { PROXIMOS_INICIOS } from "../datos/cursos";
 
-const UNIDADES = [
+type Inicio = (typeof PROXIMOS_INICIOS)[number];
+
+interface Unidad {
+  nombre: string;
+  ms: number;
+}
+
+interface Parte extends Unidad {
+  valor: number;
+}
+
+const UNIDADES: Unidad[] = [
   { nombre: "días", ms: 86_400_000 },
   { nombre: "horas", ms: 3_600_000 },
   { nombre: "min", ms: 60_000 },
@@ -10,7 +22,7 @@ const UNIDADES = [
 ];
 
 // Reparte los milisegundos restantes en días, horas, minutos y segundos.
-function desglosar(restante) {
+function desglosar(restante: number): Parte[] {
   let resto = restante;
   return UNIDADES.map((unidad) => {
     const valor = Math.floor(resto / unidad.ms);
@@ -25,8 +37,12 @@ function desglosar(restante) {
    así que la hora no puede formar parte del primer render (React vería dos
    HTML distintos al hidratar). Hasta que el efecto lee la hora, el reloj
    muestra guiones; el espacio es el mismo, así que nada se desplaza. */
-export default function CuentaRegresiva({ inicios }) {
-  const [ahora, setAhora] = useState(null);
+interface CuentaRegresivaProps {
+  inicios: readonly Inicio[];
+}
+
+export default function CuentaRegresiva({ inicios }: CuentaRegresivaProps) {
+  const [ahora, setAhora] = useState<number | null>(null);
 
   const proximo = ahora === null
     ? inicios[0]
@@ -62,7 +78,7 @@ export default function CuentaRegresiva({ inicios }) {
       <div className="cuenta__reloj" aria-hidden="true">
         {(partes ?? UNIDADES).map((parte) => (
           <span className="cuenta__parte" key={parte.nombre}>
-            <span className="cuenta__valor">{partes ? String(parte.valor).padStart(2, "0") : "--"}</span>
+            <span className="cuenta__valor">{"valor" in parte ? String(parte.valor).padStart(2, "0") : "--"}</span>
             <span className="cuenta__unidad">{parte.nombre}</span>
           </span>
         ))}

@@ -10,8 +10,13 @@ const DURACION = 1100;
    recibe siempre el valor final en un texto oculto visualmente, sin oír
    decenas de cambios. Sin movimiento o sin IntersectionObserver, la cifra
    se muestra completa desde el principio. */
-export default function CifraAnimada({ valor, sufijo = "" }) {
-  const referencia = useRef(null);
+interface CifraAnimadaProps {
+  valor: number;
+  sufijo?: string;
+}
+
+export default function CifraAnimada({ valor, sufijo = "" }: CifraAnimadaProps) {
+  const referencia = useRef<HTMLSpanElement>(null);
   const [mostrado, setMostrado] = useState(valor);
 
   useEffect(() => {
@@ -26,7 +31,7 @@ export default function CifraAnimada({ valor, sufijo = "" }) {
         if (!entrada.isIntersecting) return;
         observador.disconnect();
         const inicio = performance.now();
-        const paso = (ahora) => {
+        const paso = (ahora: number) => {
           const avance = Math.min((ahora - inicio) / DURACION, 1);
           const suavizado = 1 - Math.pow(1 - avance, 3);
           setMostrado(Math.round(valor * suavizado));

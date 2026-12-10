@@ -1,58 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import CabeceraPagina from "../componentes/CabeceraPagina";
 import { ExperienceCard } from "../componentes/ExperienceCard";
 import Boton from "../componentes/Boton";
 import { CURSOS } from "../datos/cursos";
+import {
+  ETIQUETAS_ORDEN,
+  FILTROS_INICIALES,
+  cursosVisibles,
+  normalizar,
+  textoResultados,
+  type FiltroCategoria,
+  type FiltroDuracion,
+  type FiltroNivel,
+  type Filtros,
+  type Orden,
+} from "../features/cursos/filtros";
 import { useCargaSimulada } from "../hooks/useCargaSimulada";
 import { useFavoritos } from "../hooks/useFavoritos";
-import type { Experience, ExperienceCategory, ExperienceLevel } from "../types/experience";
 
-type RangoDuracion = "corta" | "media" | "larga";
-type FiltroCategoria = ExperienceCategory | "todas";
-type FiltroNivel = ExperienceLevel | "todos";
-type FiltroDuracion = RangoDuracion | "cualquiera";
-
-interface Filtros {
-  categoria: FiltroCategoria;
-  nivel: FiltroNivel;
-  duracion: FiltroDuracion;
-  busqueda: string;
-}
-
-/* Tramos de duración unificados para mantener la misma regla que en vanilla JS. */
-const RANGOS: Record<RangoDuracion, (horas: number) => boolean> = {
-  corta: (horas) => horas < 10,
-  media: (horas) => horas >= 10 && horas <= 30,
-  larga: (horas) => horas > 30,
-};
-
-/* Pasa a minúsculas y quita las tildes para que "diseno" encuentre "Diseño". */
-function normalizar(texto: string): string {
-  return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-}
-
-/* Evalúa si un curso cumple simultáneamente con todos los filtros activos. */
-function coincide(curso: Experience, filtros: Filtros): boolean {
-  if (filtros.categoria !== "todas" && curso.categoria !== filtros.categoria) {
-    return false;
-  }
-  if (filtros.nivel !== "todos" && curso.nivel !== filtros.nivel) {
-    return false;
-  }
-  if (filtros.duracion !== "cualquiera") {
-    if (!RANGOS[filtros.duracion](curso.horas)) return false;
-  }
-  if (filtros.busqueda !== "") {
-    const titulo = normalizar(curso.titulo);
-    if (!titulo.includes(filtros.busqueda)) return false;
-  }
-  return true;
-}
-
-/* Abre el temario de un curso y lo centra en pantalla. */
+/* Enlaces antiguos con ?curso=id: abre el temario de ese curso y lo centra. */
 function abrirCurso(id: string): void {
   const tarjeta = document.getElementById(id);
   if (!tarjeta) return;
@@ -61,17 +30,13 @@ function abrirCurso(id: string): void {
 }
 
 export default function ExploradorCursos() {
-  const [categoria, setCategoria] = useState<FiltroCategoria>("todas");
-  const [nivel, setNivel] = useState<FiltroNivel>("todos");
-  const [duracion, setDuracion] = useState<FiltroDuracion>("cualquiera");
+  const [categoria, setCategoria] = useState<FiltroCategoria>(FILTROS_INICIALES.categoria);
+  const [nivel, setNivel] = useState<FiltroNivel>(FILTROS_INICIALES.nivel);
+  const [duracion, setDuracion] = useState<FiltroDuracion>(FILTROS_INICIALES.duracion);
   const [busqueda, setBusqueda] = useState<string>("");
+  const [orden, setOrden] = useState<Orden>("recomendados");
 
-  // Los enlaces de la portada llegan con ?curso=id: al cargar la lista se
-  // abre y se muestra ese curso.
-  const parametros = useSearchParams();
-  const cursoPedido = parametros.get("curso");
-  const router = useRouter();
-  const pathname = usePathname();
+  const cursoPedido = useSearchParams().get("curso");
 
   // useRef guarda el <input> para devolverle el foco al limpiar: sin él, el foco se perdería
   // porque el botón "Limpiar filtros" desaparece al volver todo a su valor inicial.
@@ -82,20 +47,15 @@ export default function ExploradorCursos() {
 
   const { esFavorito, alternarFavorito } = useFavoritos();
 
-  const filtros: Filtros = {
-    categoria,
-    nivel,
-    duracion,
-    busqueda: normalizar(busqueda.trim()),
-  };
+  const filtros: Filtros = { categoria, nivel, duracion, busqueda: normalizar(busqueda.trim()) };
 
   const hayFiltros =
     categoria !== "todas" || nivel !== "todos" || duracion !== "cualquiera" || busqueda.trim() !== "";
 
   function limpiarFiltros() {
-    setCategoria("todas");
-    setNivel("todos");
-    setDuracion("cualquiera");
+    setCategoria(FILTROS_INICIALES.categoria);
+    setNivel(FILTROS_INICIALES.nivel);
+    setDuracion(FILTROS_INICIALES.duracion);
     setBusqueda("");
     inputBusqueda.current?.focus();
   }
@@ -105,34 +65,15 @@ export default function ExploradorCursos() {
     abrirCurso(cursoPedido);
   }, [cargando, cursoPedido]);
 
-  // Deja el curso en la URL para compartirlo y abre su temario aunque ya
-  // estuviera seleccionado (en ese caso el efecto de arriba no se repite).
-  function verExperiencia(id: string) {
-    router.replace(`${pathname}?curso=${encodeURIComponent(id)}`, { scroll: false });
-    abrirCurso(id);
-  }
-
-  // Se calculan los cursos visibles derivando el estado sin duplicar datos.
-  const cursosFiltrados = cursos.filter((curso) => coincide(curso, filtros));
-
-  let textoResultados = "";
-  if (cargando) {
-    textoResultados = "Cargando cursos…";
-  } else if (cursosFiltrados.length === 0) {
-    textoResultados = "Ningún curso coincide con estos filtros. Prueba a quitar alguno.";
-  } else if (cursosFiltrados.length === 1) {
-    textoResultados = `Mostrando 1 de ${cursos.length} cursos`;
-  } else {
-    textoResultados = `Mostrando ${cursosFiltrados.length} de ${cursos.length} cursos`;
-  }
-
-  const esVacio = !cargando && cursosFiltrados.length === 0;
+  // Los cursos visibles se derivan del estado: no se guarda una segunda lista.
+  const visibles = cursosVisibles(cursos, filtros, orden);
+  const esVacio = !cargando && visibles.length === 0;
 
   return (
     <main id="contenido" className="contenedor">
       <CabeceraPagina titulo="Explorador interactivo de cursos" miga="Explorador de cursos">
-        Filtra por categoría, nivel y duración, o busca por nombre: la lista se actualiza mientras
-        eliges, sin recargar la página. También puedes abrir el temario completo de cada curso.
+        Filtra por categoría, nivel y duración, busca por nombre u ordena la lista: se actualiza
+        mientras eliges, sin recargar la página. Cada curso tiene su propia página de detalle.
       </CabeceraPagina>
 
       <div className="filtros">
@@ -143,6 +84,7 @@ export default function ExploradorCursos() {
             type="search"
             id="busqueda-curso"
             placeholder="Por ejemplo: React"
+            maxLength={60}
             value={busqueda}
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
@@ -190,6 +132,15 @@ export default function ExploradorCursos() {
             <option value="larga">Más de 30 horas</option>
           </select>
         </div>
+
+        <div className={`filtros__campo${orden !== "recomendados" ? " filtros__campo--activo" : ""}`}>
+          <label htmlFor="orden-cursos">Ordenar por</label>
+          <select id="orden-cursos" value={orden} onChange={(evento) => setOrden(evento.target.value as Orden)}>
+            {(Object.keys(ETIQUETAS_ORDEN) as Orden[]).map((valor) => (
+              <option key={valor} value={valor}>{ETIQUETAS_ORDEN[valor]}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="resultados-barra">
@@ -198,7 +149,7 @@ export default function ExploradorCursos() {
           id="aviso-resultados"
           role="status"
         >
-          {textoResultados}
+          {textoResultados(cargando, visibles.length, cursos.length)}
         </p>
         {hayFiltros && (
           <Boton variante="secundario" onClick={limpiarFiltros}>Limpiar filtros</Boton>
@@ -214,12 +165,12 @@ export default function ExploradorCursos() {
                 <span className="curso__esqueleto"></span>
               </div>
             ))
-          : cursosFiltrados.map((curso, posicion) => (
+          : visibles.map((curso, posicion) => (
               <ExperienceCard
                 key={curso.id}
                 item={curso}
                 posicion={posicion}
-                onSelect={verExperiencia}
+                hrefDetalle={`/explorador-cursos/${curso.id}`}
                 esFavorito={esFavorito(curso.id)}
                 onAlternarFavorito={alternarFavorito}
               />

@@ -115,8 +115,9 @@ function aplicarTema(theme: Theme): void {
 }
 
 if (EN_NAVEGADOR) aplicarTema(useAppStore.getState().theme);
+/* Fuera del navegador (prerender, pruebas) no hay <html> que actualizar. */
 useAppStore.subscribe((estado, anterior) => {
-  if (estado.theme !== anterior.theme) aplicarTema(estado.theme);
+  if (EN_NAVEGADOR && estado.theme !== anterior.theme) aplicarTema(estado.theme);
 });
 
 /* Selectores reutilizables. Devuelven valores simples para que el componente
