@@ -249,7 +249,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <table>
   <tr><th style="width:30%">Elemento</th><th>Información / enlace</th></tr>
   <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
-  <tr><td>Rama / commit entregado</td><td><code>main</code> + <span class="pend">[SHA tras fusionar entrega-final]</span></td></tr>
+  <tr><td>Rama / commit entregado</td><td><code>main</code> + <code>d644bc9</code> (CI en verde, ejecución n.º 3)</td></tr>
   <tr><td>URL producción</td><td><span class="pend">[URL pública]</span></td></tr>
   <tr><td>Preview (si aplica)</td><td><span class="pend">[URL de preview de Vercel]</span></td></tr>
   <tr><td>Hosting</td><td>Vercel <span class="pend">[confirmar]</span></td></tr>
@@ -262,12 +262,12 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <p>Workflow <code>.github/workflows/ci.yml</code>: se dispara en cada push, en cada pull request a <code>main</code> y a mano. Usa Node.js 22, caché de npm, permisos de solo lectura y cancela ejecuciones anteriores de la misma rama. Tiene dos jobs en paralelo: <b>Frontend</b> y <b>Servidor WebSocket</b>. El despliegue lo hace Vercel al recibir el push, no la CI.</p>
 <table>
   <tr><th>Paso</th><th>Configuración / comando</th><th>Estado</th><th>Evidencia</th></tr>
-  <tr><td>Trigger</td><td><code>push</code>, <code>pull_request</code> a <code>main</code>, <code>workflow_dispatch</code></td><td><span class="pend">[Ejecutado]</span></td><td><span class="pend">[Link a Actions]</span></td></tr>
-  <tr><td>Instalación</td><td><code>npm ci</code> (frontend y <code>server/</code>)</td><td>Local: <span class="ok">OK</span></td><td><span class="pend">[Log]</span></td></tr>
-  <tr><td>Lint</td><td><code>npm run lint</code></td><td>Local: <span class="ok">0 errores, 0 avisos</span></td><td><span class="pend">[Log]</span></td></tr>
-  <tr><td>Tipos</td><td><code>npm run typecheck</code></td><td>Local: <span class="ok">0 errores</span></td><td><span class="pend">[Log]</span></td></tr>
-  <tr><td>Tests</td><td><code>npm test</code> y <code>cd server &amp;&amp; npm test</code></td><td>Local: <span class="ok">33/33 y 12/12</span></td><td><span class="pend">[Log]</span></td></tr>
-  <tr><td>Build</td><td><code>npm run build</code></td><td>Local: <span class="ok">OK, 25 páginas</span></td><td><span class="pend">[Log]</span></td></tr>
+  <tr><td>Trigger</td><td><code>push</code>, <code>pull_request</code> a <code>main</code>, <code>workflow_dispatch</code></td><td><span class="ok">Ejecutado</span> en el push a <code>main</code></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556">Ejecución n.º 3</a></td></tr>
+  <tr><td>Instalación</td><td><code>npm ci</code> (frontend y <code>server/</code>)</td><td>Local y CI: <span class="ok">OK</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233">Frontend</a> · <a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386295766">Servidor</a></td></tr>
+  <tr><td>Lint</td><td><code>npm run lint</code></td><td>Local y CI: <span class="ok">0 errores, 0 avisos</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:5:1">Paso Lint</a></td></tr>
+  <tr><td>Tipos</td><td><code>npm run typecheck</code></td><td>Local y CI: <span class="ok">0 errores</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:6:1">Paso Tipos</a></td></tr>
+  <tr><td>Tests</td><td><code>npm test</code> y <code>cd server &amp;&amp; npm test</code></td><td>Local y CI: <span class="ok">33/33 y 12/12</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:7:1">Vitest</a> · <a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386295766#step:5:1">Servidor</a></td></tr>
+  <tr><td>Build</td><td><code>npm run build</code></td><td>Local y CI: <span class="ok">OK, 25 páginas</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:8:1">Paso Build</a></td></tr>
   <tr><td>Deploy / preview</td><td>Vercel al hacer push</td><td><span class="pend">[Resultado]</span></td><td><span class="pend">[URL/log]</span></td></tr>
 </table>
 
@@ -288,7 +288,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>T-02</td><td>Integración: servidor WebSocket (salas, validación, desconexión)</td><td><code>cd server &amp;&amp; npm test</code></td><td>Todas pasan</td><td>12/12</td><td class="ok">Pasa</td></tr>
   <tr><td>T-03</td><td>E2E manual: F-01 y F-02 en la build local</td><td>Explorador → orden «Más cortos primero» → detalle → favorito → recargar; <code>/explorador-cursos/no-existe</code></td><td>Orden correcto, favorito persistente, 404</td><td>Git (8 h) primero; «Quitar de favoritos» tras recargar; HTTP 404</td><td class="ok">Pasa</td></tr>
   <tr><td>T-04</td><td>Responsive / accesibilidad</td><td>Viewport 375 px en detalle y explorador; árbol de accesibilidad</td><td>Sin scroll horizontal; controles con nombre</td><td><code>scrollWidth</code> = 375; todos los controles etiquetados</td><td class="ok">Pasa</td></tr>
-  <tr><td>T-05</td><td>Build / CI</td><td><code>npm run lint &amp;&amp; npm run typecheck &amp;&amp; npm run build</code></td><td>Sin errores</td><td>Sin errores; 16 páginas de detalle generadas</td><td>Local <span class="ok">Pasa</span> · CI <span class="pend">[link]</span></td></tr>
+  <tr><td>T-05</td><td>Build / CI</td><td><code>npm run lint &amp;&amp; npm run typecheck &amp;&amp; npm run build</code></td><td>Sin errores</td><td>Sin errores; 16 páginas de detalle generadas</td><td>Local <span class="ok">Pasa</span> · CI <span class="ok">Pasa</span> (<a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556">ejecución n.º 3</a>)</td></tr>
 </table>
 
 <h3>8.1 Incidencias y correcciones</h3>
@@ -351,11 +351,11 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <h2>13. Evidencias y enlaces de entrega</h2>
 <table>
   <tr><th>Evidencia</th><th>Enlace / ubicación</th><th>Permisos verificados</th></tr>
-  <tr><td>Repositorio y commit</td><td>https://github.com/jtesen00/DesarrolloWebFullStack · <span class="pend">[SHA]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>Repositorio y commit</td><td>https://github.com/jtesen00/DesarrolloWebFullStack · <code>d644bc9</code> (rama <code>main</code>)</td><td>Sí (público)</td></tr>
   <tr><td>Aplicación publicada</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
   <tr><td>Preview</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No/N.A.]</span></td></tr>
   <tr><td>Lighthouse</td><td><code>docs/lighthouse-semana-12/</code>, <code>docs/LABORATORIO-SEMANA-12.md</code></td><td>Sí (en el repositorio)</td></tr>
-  <tr><td>Workflow CI/CD</td><td>https://github.com/jtesen00/DesarrolloWebFullStack/actions/workflows/ci.yml</td><td><span class="pend">[Sí/No]</span></td></tr>
+  <tr><td>Workflow CI/CD</td><td>https://github.com/jtesen00/DesarrolloWebFullStack/actions/workflows/ci.yml · última ejecución en verde: https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556</td><td>Sí (público)</td></tr>
   <tr><td>Pruebas</td><td><code>src/**/*.test.ts</code>, <code>server/pruebas.js</code>, <code>docs/evidencias-entrega-final/</code></td><td>Sí (en el repositorio)</td></tr>
   <tr><td>Video sustentación</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
   <tr><td>README</td><td><code>README.md</code></td><td>Sí</td></tr>
