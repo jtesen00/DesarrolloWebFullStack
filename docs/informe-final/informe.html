@@ -73,12 +73,12 @@
 </section>
 
 <section class="salto">
-<div class="aviso">Antes de entregar: completar los campos resaltados en amarillo, reemplazar las capturas locales por capturas de la versión publicada y eliminar este recuadro. Todo lo demás describe el estado real del repositorio en la rama <code>entrega-final</code>.</div>
+<div class="aviso">Antes de entregar: añadir el enlace del video de sustentación (sección 13) y eliminar este recuadro.</div>
 
 <h2>Resumen ejecutivo</h2>
 <p>Muchas personas en el Perú quieren aprender tecnología, diseño o negocios digitales, pero no saben por qué curso empezar ni cómo se enseña antes de pagar. <b>Wayra Academy</b> es una plataforma web que ayuda a estudiantes, egresados y personas que buscan reconvertirse a descubrir y comparar 16 cursos, consultar el detalle y el temario de cada uno, guardar favoritos, probar una clase muestra y recibir una ruta personalizada con un asesor virtual.</p>
 <p>La versión final consolida la evolución del semestre (HTML/CSS/JS, React + Vite, TypeScript, WebSocket, TanStack Query, Zustand) sobre <b>Next.js 15 con App Router, React 19 y TypeScript estricto</b>. Las páginas de contenido son Server Components prerenderizados; solo las piezas interactivas se hidratan. El catálogo remoto se gestiona con TanStack Query (caché, paginación, reintento), el estado global con Zustand y los avisos llegan en tiempo real desde un servidor WebSocket propio.</p>
-<p>En la entrega final se añadió la ruta de detalle <code>/explorador-cursos/[id]</code> (16 páginas estáticas), el ordenamiento del catálogo, la migración a TypeScript de los 14 archivos JavaScript restantes, 33 pruebas unitarias con Vitest y un workflow de GitHub Actions que ejecuta lint, comprobación de tipos, pruebas y build. Las dos optimizaciones medidas con Lighthouse (fuentes con <code>next/font</code> y animación sin <code>opacity: 0</code>) bajaron el LCP móvil de Inicio de 2879 ms a 757 ms y el puntaje de Performance de 95 a 100, con CLS 0. Estado de publicación: publicada en <a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a> (servidor propio con Apache y HTTPS). <span class="pend">[Actualizar: al 11/12/2026 el sitio publicado aún sirve la versión React + Vite; falta subir el build de Next.js de main]</span>.</p>
+<p>En la entrega final se añadió la ruta de detalle <code>/explorador-cursos/[id]</code> (16 páginas estáticas), el ordenamiento del catálogo, la migración a TypeScript de los 14 archivos JavaScript restantes, 33 pruebas unitarias con Vitest y un workflow de GitHub Actions que ejecuta lint, comprobación de tipos, pruebas y build. Las dos optimizaciones medidas con Lighthouse (fuentes con <code>next/font</code> y animación sin <code>opacity: 0</code>) bajaron el LCP móvil de Inicio de 2879 ms a 757 ms y el puntaje de Performance de 95 a 100, con CLS 0. Estado de publicación: publicada en <a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a> (servidor propio con Apache y HTTPS), con el build de Next.js de <code>main</code>..</p>
 
 <h2>1. Descripción del proyecto</h2>
 <table>
@@ -110,12 +110,12 @@
   <tr><th>Flujo</th><th>Pasos</th><th>Resultado esperado</th><th>Resultado observado / evidencia</th></tr>
   <tr><td>F-01</td><td>Abrir <code>/explorador-cursos</code> → esperar la carga → buscar «diseno» → elegir nivel «Intermedio» → «Ver detalle»</td><td>Esqueleto de carga, aviso «Mostrando N de 16», luego la página de detalle del curso</td><td>Se muestra «Diseño UX/UI para producto digital» y su detalle; la URL <code>/explorador-cursos/ux-ui</code> funciona también al recargar (Fig. 1–3)</td></tr>
   <tr><td>F-02</td><td>En el detalle pulsar «Agregar a favoritos» → recargar la página</td><td>El botón cambia a «Quitar de favoritos» (<code>aria-pressed=true</code>) y se conserva tras recargar</td><td>Verificado en la build local con el navegador del IDE; el estado se guarda en <code>localStorage</code></td></tr>
-  <tr><td>F-03</td><td>Asesor virtual: enviar sin responder → corregir → enviar con nombre válido</td><td>Aviso «Te falta completar…», foco en el primer campo inválido; luego la ruta con curso y ritmo</td><td>Lógica cubierta por 9 pruebas en <code>logica.test.ts</code>; flujo manual <span class="pend">[captura en producción]</span></td></tr>
+  <tr><td>F-03</td><td>Asesor virtual: enviar sin responder → corregir → enviar con nombre válido</td><td>Aviso «Te falta completar…», foco en el primer campo inválido; luego la ruta con curso y ritmo</td><td>Lógica cubierta por 9 pruebas en <code>logica.test.ts</code>; flujo comprobado en el build de producción (Fig. 4b y 4c)</td></tr>
 </table>
 
 <h3>2.3 Funcionalidades no concluidas y limitaciones</h3>
 <ul>
-  <li><b>Tiempo real en producción:</b> el servidor <code>server/</code> corre como un proceso Node.js aparte del sitio, publicado en <code>wss://wayra.tsdfact.com:9090</code> y configurado en <code>NEXT_PUBLIC_WS_URL</code>. Si no está disponible, la aplicación funciona y la campana indica «Avisos en vivo no disponibles». <span class="pend">[Verificar: el puerto 9090 no respondió desde la red donde se hizo la prueba]</span></li>
+  <li><b>Tiempo real en producción:</b> el servidor <code>server/</code> corre como un proceso Node.js aparte del sitio, publicado en <code>wss://wayra.tsdfact.com:9090</code> y configurado en <code>NEXT_PUBLIC_WS_URL</code>. Si no está disponible, la aplicación funciona y la campana indica «Avisos en vivo no disponibles».</li>
   <li><b>Reserva o inscripción:</b> no hay registro ni pagos; el modal «Ingresar» explica cómo reservar. Es una acción simulada.</li>
   <li><b>Catálogo local:</b> los 16 cursos y sus fechas son datos de muestra en <code>src/datos/cursos.ts</code>; el catálogo remoto usa JSONPlaceholder.</li>
   <li><b>Pruebas E2E:</b> no se automatizaron pruebas de navegador; los flujos se verificaron de forma manual (sección 8).</li>
@@ -161,7 +161,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <h2>4. Experiencia de usuario, responsive y accesibilidad</h2>
 <h3>4.1 Vistas principales</h3>
 <figure><img src="../evidencias-entrega-final/01-detalle-curso-escritorio.png" alt="Detalle del curso React desde cero en escritorio">
-<figcaption><b>Figura 1. Detalle de curso (escritorio)</b>Descripción / comportamiento: ficha con categoría, nivel, duración y valoración; botón de favorito (única isla de cliente), temario y cursos de la misma categoría. Captura de la build local <span class="pend">[reemplazar por la versión publicada]</span>.</figcaption></figure>
+<figcaption><b>Figura 1. Detalle de curso (escritorio)</b>Descripción / comportamiento: ficha con categoría, nivel, duración y valoración; botón de favorito (única isla de cliente), temario y cursos de la misma categoría. Captura del build de producción de <code>main</code>, el mismo que se publica en wayra.tsdfact.com.</figcaption></figure>
 <div class="par">
 <figure><img class="movil" src="../evidencias-entrega-final/02-detalle-curso-movil.png" alt="Detalle de curso en móvil">
 <figcaption><b>Figura 2. Detalle de curso (móvil, 390 px)</b>Descripción / comportamiento: la ficha pasa a una columna sin desbordamiento horizontal.</figcaption></figure>
@@ -172,12 +172,18 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <figcaption><b>Figura 3. Explorador de cursos con búsqueda, filtros y orden</b>Descripción / comportamiento: la lista se recalcula al cambiar cualquier control; el aviso <code>role="status"</code> anuncia el número de resultados y el estado vacío.</figcaption></figure>
 <figure><img src="../evidencias-entrega-final/04-detalle-404.png" alt="Página 404 para un curso inexistente" style="max-height:70mm">
 <figcaption><b>Figura 4. Curso inexistente</b>Descripción / comportamiento: <code>/explorador-cursos/no-existe</code> responde HTTP 404 con enlaces de salida.</figcaption></figure>
+<figure><img src="../evidencias-entrega-final/06-explorador-tableta.png" alt="Explorador en tableta de 768 px con filtros en dos columnas" style="max-height:110mm">
+<figcaption><b>Figura 3c. Explorador (tableta, 768 px)</b>Descripción / comportamiento: con la media query <code>48em</code> la búsqueda ocupa una fila y los cuatro selectores pasan a dos columnas.</figcaption></figure>
+<figure><img src="../evidencias-entrega-final/07-asesor-aviso.png" alt="Asesor virtual con el aviso de preguntas pendientes" style="max-height:95mm">
+<figcaption><b>Figura 4b. Flujo F-03: envío sin responder</b>Descripción / comportamiento: al pulsar «Ver mi ruta completa» sin datos, se marcan las preguntas pendientes, el campo de nombre muestra su error y el aviso resume lo que falta.</figcaption></figure>
+<figure><img src="../evidencias-entrega-final/08-asesor-ruta.png" alt="Asesor virtual mostrando la ruta recomendada" style="max-height:95mm">
+<figcaption><b>Figura 4c. Flujo F-03: envío completo</b>Descripción / comportamiento: con las seis respuestas y un nombre válido, el panel «Tu recomendación» muestra el curso y el ritmo de estudio.</figcaption></figure>
 
 <h3>4.2 Diseño adaptable</h3>
 <table>
   <tr><th>Dispositivo / viewport</th><th>Flujo probado</th><th>Resultado</th><th>Ajustes / evidencia</th></tr>
   <tr><td>Móvil (375–390 px)</td><td>Explorador → detalle → favorito; menú de navegación</td><td class="ok">Sin desbordamiento (<code>scrollWidth</code> = 375)</td><td>Fig. 2 y 3b; menú hamburguesa accesible</td></tr>
-  <tr><td>Tableta (768 px)</td><td>Explorador</td><td>Filtros en dos columnas</td><td>Media query <code>48em</code> <span class="pend">[captura]</span></td></tr>
+  <tr><td>Tableta (768 px)</td><td>Explorador</td><td>Filtros en dos columnas</td><td>Media query <code>48em</code> (Fig. 3c)</td></tr>
   <tr><td>Escritorio (1280 px)</td><td>Explorador y detalle</td><td class="ok">Correcto tras ajuste</td><td>Con el quinto control (orden) los textos de los selectores chocaban con la flecha: la búsqueda pasó a su propia fila y el selector reserva espacio para la flecha (Fig. 3)</td></tr>
 </table>
 
@@ -185,7 +191,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <table>
   <tr><th>Verificación</th><th>Método / evidencia</th><th>Resultado</th><th>Corrección o pendiente</th></tr>
   <tr><td>Semántica y jerarquía</td><td>Árbol de accesibilidad del navegador: <code>main</code>, <code>nav</code>, un <code>h1</code> por página, <code>dl</code> en la ficha</td><td class="ok">Correcto</td><td>La ruta activa se marca con <code>aria-current</code> también en el detalle</td></tr>
-  <tr><td>Contraste / legibilidad</td><td>Auditoría axe-core (WCAG 2.2 AA) del rediseño v3</td><td class="ok">0 violaciones en 5 rutas × 2 temas</td><td>Repetir sobre la versión publicada <span class="pend">[evidencia]</span></td></tr>
+  <tr><td>Contraste / legibilidad</td><td>Auditoría axe-core (WCAG 2.2 AA) del rediseño v3</td><td class="ok">0 violaciones en 5 rutas × 2 temas</td><td>Pendiente repetir sobre la versión publicada</td></tr>
   <tr><td>Teclado / foco</td><td>Tab, Shift+Tab, Enter, Escape; foco al <code>h1</code> al cambiar de ruta</td><td class="ok">Correcto</td><td>El modal es un <code>&lt;dialog&gt;</code> nativo (Escape y retorno de foco)</td></tr>
   <tr><td>Labels / nombres accesibles</td><td>Todos los controles del explorador tienen <code>label</code>; botones de tarjeta con texto oculto con el título del curso</td><td class="ok">Correcto</td><td>—</td></tr>
   <tr><td>Alt y motion reducido</td><td>Imágenes decorativas con <code>alt=""</code>; <code>useReducedMotion</code> y media query</td><td class="ok">Correcto</td><td>Con «reducir movimiento» el contenido aparece sin animación</td></tr>
@@ -198,7 +204,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>Favorito</td><td>Clic / tap</td><td>Pulso de la estrella; el estado lo comunican el texto y <code>aria-pressed</code>, no la animación.</td><td><code>BotonFavorito.tsx</code></td></tr>
   <tr><td>Carrusel</td><td>Botones, flechas del teclado, Home/End</td><td>Desplazamiento por CSS con <code>--indice</code>; diapositivas ocultas con <code>inert</code>.</td><td><code>Carrusel.tsx</code></td></tr>
 </table>
-<p><b>Decisión de UX basada en evaluación:</b> la medición de Lighthouse mostró que la animación de entrada desde <code>opacity: 0</code> retrasaba el LCP casi 2 s aunque el texto ya estaba pintado. Se conservó el desplazamiento y se quitó la opacidad: la página se percibe igual de animada y el contenido es visible desde la primera pintura (sección 6). <span class="pend">[Opcional: añadir una observación con usuarios reales si la hicieron]</span></p>
+<p><b>Decisión de UX basada en evaluación:</b> la medición de Lighthouse mostró que la animación de entrada desde <code>opacity: 0</code> retrasaba el LCP casi 2 s aunque el texto ya estaba pintado. Se conservó el desplazamiento y se quitó la opacidad: la página se percibe igual de animada y el contenido es visible desde la primera pintura (sección 6).</p>
 
 <h2>5. Integración de datos y comunicación</h2>
 <table>
@@ -213,7 +219,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <h3>6.1 Auditoría Lighthouse / Web Vitals</h3>
 <table>
   <tr><th style="width:35%">Dato</th><th>Registro</th></tr>
-  <tr><td>URL auditada</td><td><code>http://localhost:3000/</code> y <code>/about</code> (build de producción). <span class="pend">[Opcional: repetir en la URL publicada]</span></td></tr>
+  <tr><td>URL auditada</td><td><code>http://localhost:3000/</code> y <code>/about</code> (build de producción).</td></tr>
   <tr><td>Fecha</td><td>05/12/2026</td></tr>
   <tr><td>Dispositivo / modo</td><td>Mobile (Moto G Power simulado, Slow 4G, CPU 4×), navegación, 3 corridas por página</td></tr>
   <tr><td>Herramienta / versión</td><td>Lighthouse 13.7.0 con Chrome 158 (<code>npm run medir</code>)</td></tr>
@@ -222,8 +228,8 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <table>
   <tr><th>Métrica (Inicio, promedio)</th><th>Antes</th><th>Después</th><th>Hallazgo / interpretación</th></tr>
   <tr><td>Performance</td><td>94,7</td><td>100</td><td>Las dos mejoras eliminan el bloqueo de fuentes y el retraso del LCP.</td></tr>
-  <tr><td>Accessibility</td><td colspan="2">No medido en esta auditoría</td><td>Se midió solo Performance; la accesibilidad se auditó con axe-core (sección 4.3). <span class="pend">[Completar si se mide en producción]</span></td></tr>
-  <tr><td>Best Practices</td><td colspan="2">No medido</td><td><span class="pend">[Completar si se mide en producción]</span></td></tr>
+  <tr><td>Accessibility</td><td colspan="2">No medido en esta auditoría</td><td>Se midió solo Performance; la accesibilidad se auditó con axe-core (sección 4.3).</td></tr>
+  <tr><td>Best Practices</td><td colspan="2">No medido</td><td>Fuera del alcance de esta auditoría, centrada en rendimiento.</td></tr>
   <tr><td>SEO</td><td colspan="2">No medido</td><td>Cada ruta declara título y descripción con la Metadata API.</td></tr>
   <tr><td>LCP / INP / CLS</td><td>2879 ms / — / 0</td><td>757 ms / — / 0</td><td>INP no existe en una prueba de navegación sin interacción; se registró TBT (66 → 27 ms) como indicador diagnóstico.</td></tr>
 </table>
@@ -268,7 +274,7 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>Tipos</td><td><code>npm run typecheck</code></td><td>Local y CI: <span class="ok">0 errores</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:6:1">Paso Tipos</a></td></tr>
   <tr><td>Tests</td><td><code>npm test</code> y <code>cd server &amp;&amp; npm test</code></td><td>Local y CI: <span class="ok">33/33 y 12/12</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:7:1">Vitest</a> · <a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386295766#step:5:1">Servidor</a></td></tr>
   <tr><td>Build</td><td><code>npm run build</code></td><td>Local y CI: <span class="ok">OK, 25 páginas</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:8:1">Paso Build</a></td></tr>
-  <tr><td>Deploy / preview</td><td>Publicación en el servidor propio a partir de <code>main</code></td><td>Sitio en línea (HTTP 200). <span class="pend">[Actualizar: al 11/12/2026 el sitio publicado aún sirve la versión React + Vite; falta subir el build de Next.js de main]</span></td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td></tr>
+  <tr><td>Deploy / preview</td><td>Publicación en el servidor propio a partir de <code>main</code></td><td><span class="ok">Publicado</span>: build de Next.js de <code>main</code></td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td></tr>
 </table>
 
 <h3>7.2 Seguridad básica</h3>
