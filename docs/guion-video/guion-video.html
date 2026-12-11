@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<title>Guión del video de sustentación — Wayra Academy</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; margin: 0; }
+  h1 { font-size: 17pt; color: #1f5f8b; margin: 0 0 2pt; }
+  .sub { color: #444; margin: 0 0 10pt; }
+  h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #1f5f8b; color: #1f5f8b; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; color: #1f5f8b; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 0.75pt solid #9aa5b8; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #fff200; color: #c00000; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 8.8pt; background: #f1f3f8; padding: 0 2pt; }
+  .bloque { border: 0.75pt solid #c9d1e0; border-left: 4pt solid #1f5f8b; padding: 6pt 10pt 4pt; margin: 8pt 0 12pt; break-inside: avoid; }
+  .bloque .cab { display: flex; justify-content: space-between; font-weight: 700; color: #1f5f8b; margin-bottom: 4pt; }
+  .pantalla { background: #f4f6fb; padding: 4pt 8pt; margin: 4pt 0; font-size: 9.6pt; }
+  .pantalla b { color: #1f5f8b; }
+  .dice { margin: 4pt 0; }
+  .dice p { margin: 3pt 0; }
+  .dice p::before { content: "🎙 "; }
+  ul { margin: 2pt 0 6pt; padding-left: 16pt; }
+  li { margin: 1pt 0; }
+  .nota { font-size: 9.3pt; color: #444; }
+  .aviso { border: 1pt solid #e0a800; background: #fff8e1; padding: 6pt 10pt; margin: 8pt 0; }
+</style>
+</head>
+<body>
+
+<h1>Guión del video de sustentación</h1>
+<p class="sub">Wayra Academy · Proyecto Integrador – Entrega Final · Desarrollo Web Full Stack FrontEnd · Ciclo 5 – Sección 8 – 202602</p>
+
+<p>Duración objetivo: <b>unos 10 minutos</b> (la guía pide entre 8 y 12). Hablan los cinco integrantes y cada uno explica la parte de la que es responsable en el informe. El guión cubre los siete puntos de la sección 11 de la guía.</p>
+
+<table>
+  <tr><th>#</th><th>Bloque</th><th>Quién</th><th>Tiempo</th><th>Punto de la guía que cubre</th></tr>
+  <tr><td>1</td><td>Presentación, problema y propuesta de valor</td><td>Chauca</td><td>0:00 – 1:20</td><td>Problema, público objetivo y propuesta de valor</td></tr>
+  <tr><td>2</td><td>Demostración del catálogo en la versión publicada</td><td>Patiño</td><td>1:20 – 3:20</td><td>Navegación y funcionalidades principales en la versión publicada</td></tr>
+  <tr><td>3</td><td>Arquitectura, datos, estado y tiempo real</td><td>Tesen</td><td>3:20 – 5:30</td><td>Interacción, datos y estado; tiempo real; arquitectura y decisiones</td></tr>
+  <tr><td>4</td><td>Asesor virtual, accesibilidad, responsive y pruebas</td><td>Malpartida</td><td>5:30 – 7:20</td><td>Interacción con validación; UX, accesibilidad y pruebas</td></tr>
+  <tr><td>5</td><td>Rendimiento y pipeline de GitHub Actions</td><td>Chercca</td><td>7:20 – 9:10</td><td>Comparar rendimiento y explicar optimizaciones; mostrar workflow</td></tr>
+  <tr><td>6</td><td>Despliegue y cierre</td><td>Chauca</td><td>9:10 – 10:30</td><td>Mostrar despliegue sin revelar secretos; logros, limitaciones y mejoras</td></tr>
+</table>
+
+<h2>Antes de grabar</h2>
+<ul>
+  <li><b>La versión nueva tiene que estar publicada</b> en <code>https://wayra.tsdfact.com/</code>. Comprueben que <code>/explorador-cursos/react</code> abre la ficha del curso: si sale la lista de antes, el sitio aún tiene la versión vieja.</li>
+  <li><b>El servidor WebSocket tiene que responder</b> en <code>wss://wayra.tsdfact.com:9090</code>. En una terminal, dentro de <code>server/</code>, prueben <code>node enviar-aviso.js wss://wayra.tsdfact.com:9090</code>: debe responder «Aviso enviado a la sala «general»».</li>
+  <li>Abrir las pestañas que se van a usar: el sitio publicado, el repositorio en GitHub, la pestaña <i>Actions</i> con la última ejecución en verde y el informe en PDF (sección 6, figuras de Lighthouse).</li>
+  <li>Abrir el sitio en una <b>ventana de incógnito</b>, para que no haya favoritos guardados de antes.</li>
+  <li><b>Seguridad (sección 8 de la guía):</b> no mostrar archivos <code>.env.local</code>, contraseñas, el panel del servidor ni la sesión de GitHub con datos personales. Cerrar el correo y silenciar las notificaciones del sistema.</li>
+  <li>Herramienta sugerida: una llamada de Google Meet, Teams o Zoom grabada, con cámara encendida de quien habla y pantalla compartida. Cada integrante comparte su pantalla en su bloque.</li>
+  <li>Hacer un ensayo con cronómetro. Si un bloque se pasa, recortar la explicación, no la demostración.</li>
+</ul>
+
+<h2>Guión por bloques</h2>
+
+<div class="bloque">
+  <div class="cab"><span>1. Presentación, problema y propuesta de valor</span><span>Chauca · 0:00 – 1:20</span></div>
+  <div class="pantalla"><b>En pantalla:</b> página de inicio del sitio publicado. Al final, desplazarse despacio por la portada.</div>
+  <div class="dice">
+    <p>Hola, somos el equipo Wayra Academy, de la sección 8 del ciclo 5. Somos Jhordi Chauca, Jorge Patiño, José Tesen, Yvette Malpartida y Raúl Chercca, y les presentamos nuestro proyecto integrador.</p>
+    <p>El problema que atacamos es este: mucha gente en el Perú quiere aprender tecnología, diseño o negocios digitales, pero no sabe por qué curso empezar ni cómo se enseña antes de pagar.</p>
+    <p>Nuestro público son estudiantes, egresados y personas que quieren reconvertirse. La mayoría entra desde el celular y con internet móvil lento, por eso cuidamos tanto el rendimiento.</p>
+    <p>Wayra Academy es una plataforma donde puedes comparar 16 cursos, ver el detalle y el temario de cada uno, guardar favoritos, probar una clase gratis y recibir una ruta personalizada con un asesor virtual. Además, avisa en tiempo real cuando hay nuevas fechas.</p>
+    <p>Todo esto está publicado en wayra.tsdfact.com. Le paso la palabra a Jorge, que nos va a mostrar el catálogo.</p>
+  </div>
+</div>
+
+<div class="bloque">
+  <div class="cab"><span>2. Demostración del catálogo</span><span>Patiño · 1:20 – 3:20</span></div>
+  <div class="pantalla"><b>En pantalla (sitio publicado):</b>
+    (1) Menú → <i>Cursos</i>. (2) Escribir <code>diseno</code> sin tilde en el buscador. (3) Borrar la búsqueda y combinar filtros: Categoría «Desarrollo web», Nivel «Principiante». (4) Ordenar por «Más cortos primero». (5) Poner un filtro sin resultados para mostrar el estado vacío y quitarlo. (6) «Ver detalle» de <i>React desde cero</i>. (7) «Agregar a favoritos» y recargar con F5. (8) Escribir en la barra <code>/explorador-cursos/no-existe</code>.</div>
+  <div class="dice">
+    <p>Este es el explorador de cursos. La búsqueda no distingue tildes: si escribo «diseno» sin tilde, igual encuentra los cursos de Diseño.</p>
+    <p>Puedo combinar filtros por categoría, nivel y duración, y ordenar la lista: por ejemplo, los más cortos primero. La lista se recalcula al instante, sin recargar la página, y arriba se anuncia cuántos resultados hay; ese aviso también lo leen los lectores de pantalla.</p>
+    <p>Si ningún curso cumple los filtros, la página lo dice y no se queda en blanco.</p>
+    <p>Cada curso tiene su propia página de detalle con la ficha, el temario y cursos de la misma categoría. Estas 16 páginas se generan en el build, por eso abren rápido y se pueden compartir o recargar directamente.</p>
+    <p>Lo agrego a favoritos, recargo la página… y sigue marcado: los favoritos se guardan en el navegador.</p>
+    <p>Y si alguien entra a un curso que no existe, el servidor responde con un 404 y ofrece volver al inicio o al catálogo. Ahora José nos explica cómo está construido por dentro.</p>
+  </div>
+</div>
+
+<div class="bloque">
+  <div class="cab"><span>3. Arquitectura, datos, estado y tiempo real</span><span>Tesen · 3:20 – 5:30</span></div>
+  <div class="pantalla"><b>En pantalla:</b>
+    (1) El diagrama de la sección 3.1 del informe o la carpeta <code>src/</code> en GitHub. (2) Menú → <i>Experiencias</i>: mostrar la carga, cambiar de página con «Siguiente» y volver. (3) Botón de modo oscuro, recargar y comprobar que se mantiene. (4) <b>Tiempo real:</b> con el sitio visible, otra persona (o una terminal en <code>server/</code>) ejecuta <code>node enviar-aviso.js wss://wayra.tsdfact.com:9090</code>; abrir la campana y mostrar el aviso.</div>
+  <div class="dice">
+    <p>El proyecto empezó en HTML, CSS y JavaScript, pasó a React con Vite y hoy está en Next.js 15 con App Router, React 19 y TypeScript estricto en todo el código.</p>
+    <p>Separamos Server y Client Components. Las páginas de contenido, como el inicio o el detalle de un curso, se generan en el servidor y llegan como HTML; solo las partes interactivas, como el botón de favorito o el explorador, cargan JavaScript en el navegador.</p>
+    <p>Para los datos remotos usamos TanStack Query. Esta página de experiencias trae el catálogo desde una API: tiene estado de carga, de error con reintento y de lista vacía, guarda en caché lo que ya trajo y la paginación no parpadea.</p>
+    <p>El estado que se comparte entre pantallas lo maneja Zustand: el tema, que se guarda al recargar, los avisos y el estado de la conexión. Separar datos del servidor y estado del cliente dejó cada pieza con una sola responsabilidad.</p>
+    <p>Para el tiempo real tenemos nuestro propio servidor WebSocket en Node. Valida cada mensaje antes de reenviarlo y reparte los avisos por salas. Ahora mismo se envía un aviso… y aparece en la campana sin recargar la página.</p>
+    <p>Si el servidor de avisos no está disponible, la aplicación sigue funcionando y la campana lo indica. Yvette nos muestra el asesor virtual y cómo comprobamos la calidad.</p>
+  </div>
+</div>
+
+<div class="bloque">
+  <div class="cab"><span>4. Asesor virtual, accesibilidad, responsive y pruebas</span><span>Malpartida · 5:30 – 7:20</span></div>
+  <div class="pantalla"><b>En pantalla:</b>
+    (1) Menú → <i>Asesor virtual</i>. (2) Pulsar «Ver mi ruta completa» sin responder nada. (3) Responder las seis preguntas con el teclado (Tab y flechas), escribir un nombre y enviar. (4) F12 → modo dispositivo: 375 px y 768 px en el explorador. (5) En GitHub o en una terminal: <code>npm test</code> (33 pruebas) o la tabla de la sección 8 del informe.</div>
+  <div class="dice">
+    <p>Este es el asesor virtual, la funcionalidad que nos diferencia. Si intento enviar sin responder, no deja: marca las preguntas que faltan, muestra el error del nombre y pone el foco en el primer campo pendiente.</p>
+    <p>Todo el formulario se puede usar solo con teclado. Respondo las seis preguntas, escribo mi nombre y el asesor me propone un curso y un ritmo de estudio.</p>
+    <p>En accesibilidad, todos los controles tienen etiqueta, los avisos importantes se anuncian a lectores de pantalla y respetamos la preferencia de reducir animaciones. En la auditoría con axe-core no hubo violaciones.</p>
+    <p>El diseño se adapta: en el celular los filtros se apilan en una columna, en tablet pasan a dos columnas y no hay desplazamiento horizontal.</p>
+    <p>Y para no depender solo de pruebas manuales, escribimos 33 pruebas unitarias con Vitest: filtros, orden, la lógica del asesor, el catálogo y el store. Una de ellas encontró un error real en el store antes de publicar. El servidor de avisos tiene además 12 pruebas propias. Raúl nos cuenta cómo medimos el rendimiento.</p>
+  </div>
+</div>
+
+<div class="bloque">
+  <div class="cab"><span>5. Rendimiento y pipeline</span><span>Chercca · 7:20 – 9:10</span></div>
+  <div class="pantalla"><b>En pantalla:</b>
+    (1) Informe, sección 6: figuras 5 y 6 (Lighthouse de Inicio, antes y después). (2) GitHub → pestaña <i>Actions</i> → última ejecución en verde → abrir el job <i>Frontend</i> y mostrar los pasos. (3) Abrir <code>.github/workflows/ci.yml</code> en GitHub.</div>
+  <div class="dice">
+    <p>Medimos con Lighthouse en modo móvil, con red lenta simulada, tres corridas por página y el build de producción, para que la comparación fuera justa.</p>
+    <p>Encontramos dos problemas. Primero, las fuentes se descargaban de Google Fonts y bloqueaban el pintado: las pasamos a next/font, que las sirve desde nuestro propio dominio. Segundo, la animación de entrada empezaba con opacidad cero, y eso retrasaba el elemento más grande de la pantalla casi dos segundos.</p>
+    <p>Con esos dos cambios, el LCP de la página de inicio bajó de 2,9 segundos a 0,76, el puntaje de rendimiento pasó de 95 a 100 y el desplazamiento de diseño se mantuvo en cero. La lección fue medir antes de optimizar.</p>
+    <p>Para que nada roto llegue a la rama principal tenemos un workflow de GitHub Actions. Se ejecuta en cada push y en cada pull request, y tiene dos trabajos: el del frontend instala, revisa el lint, los tipos, corre las pruebas y hace el build; el del servidor corre sus pruebas. Aquí se ve la última ejecución, todo en verde.</p>
+    <p>El workflow solo tiene permisos de lectura y no usa ningún secreto. Jhordi cierra con el despliegue.</p>
+  </div>
+</div>
+
+<div class="bloque">
+  <div class="cab"><span>6. Despliegue y cierre</span><span>Chauca · 9:10 – 10:30</span></div>
+  <div class="pantalla"><b>En pantalla:</b>
+    (1) El candado del navegador en <code>https://wayra.tsdfact.com/</code>. (2) En GitHub: <code>.env.example</code> y <code>.gitignore</code>. (3) El README con la URL publicada. <b>No abrir</b> el panel del servidor ni archivos <code>.env</code> reales.</div>
+  <div class="dice">
+    <p>La aplicación está publicada en nuestro propio servidor, con HTTPS obligatorio. El sitio en Next.js y el servidor de avisos corren por separado, porque el WebSocket necesita un proceso que se quede siempre encendido.</p>
+    <p>La configuración va en variables de entorno. En el repositorio solo está este archivo de ejemplo con valores ficticios; los archivos reales están en el .gitignore. Las variables que usamos son públicas: la dirección del servidor de avisos y la de la API, ninguna clave.</p>
+    <p>Para cerrar. Logramos los flujos completos: explorar, filtrar, ver el detalle, guardar favoritos, pedir una ruta al asesor y recibir avisos en vivo. Todo con TypeScript, pruebas automáticas y un pipeline que protege la rama principal.</p>
+    <p>Como limitaciones, el servidor de avisos no autentica a los usuarios y el catálogo remoto usa una API pública de prueba.</p>
+    <p>Como mejoras futuras, proponemos agregar pruebas de extremo a extremo con Playwright en el pipeline, autenticación en el servidor de avisos y actualizar a Next.js 16. Gracias por su atención.</p>
+  </div>
+</div>
+
+<h2>Después de grabar</h2>
+<ul>
+  <li>Revisar que la duración final esté entre 8 y 12 minutos y que se escuche a los cinco integrantes.</li>
+  <li>Revisar que no se vea ningún dato sensible: correos personales, contraseñas, archivos <code>.env</code> o paneles de administración.</li>
+  <li>Subir el video (por ejemplo a YouTube como «No listado» o a Google Drive con acceso «Cualquier persona con el enlace») y probar el enlace en una ventana de incógnito.</li>
+  <li>Pasar el enlace para ponerlo en la sección 13 del informe.</li>
+</ul>
+
+<h2>Si algo falla durante la grabación</h2>
+<table>
+  <tr><th>Problema</th><th>Qué hacer</th></tr>
+  <tr><td>El aviso en vivo no llega</td><td>Comprobar que el servidor de avisos esté encendido y que el puerto 9090 esté abierto. Si no se resuelve, grabar ese momento con la app en local (<code>npm run dev</code> y <code>cd server &amp;&amp; npm start</code>) y decirlo en el video: en modo desarrollo aparece el botón «Generar notificación de prueba».</td></tr>
+  <tr><td>La página de experiencias muestra un error</td><td>Es la API pública de prueba. Mostrar que aparece el mensaje de error con el botón para reintentar: también es parte de la demostración.</td></tr>
+  <tr><td>El detalle de curso no existe en el sitio</td><td>El sitio todavía tiene la versión vieja: hay que volver a publicar el build de <code>main</code> antes de grabar.</td></tr>
+</table>
+<p class="nota">Preguntas que el docente puede hacer a cualquiera (la guía dice que todos deben conocer el código): ¿qué es un Server Component?, ¿para qué sirve TanStack Query frente a un <code>useEffect</code>?, ¿por qué Zustand?, ¿cómo se valida un mensaje en el servidor WebSocket?, ¿qué mide el LCP?, ¿qué pasa si el workflow falla?</p>
+
+</body>
+</html>

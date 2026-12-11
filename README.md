@@ -68,6 +68,7 @@ Sin el servidor WebSocket la aplicación funciona igual: la campana de avisos in
 | `npm run test:watch` | Vitest en modo observación |
 | `npm run medir -- <escenario>` | Mide Inicio y About con Lighthouse (3 corridas, Mobile) sobre `npm start` |
 | `cd server && npm test` | Pruebas de aceptación del servidor WebSocket |
+| `cd server && node enviar-aviso.js [url]` | Envía un aviso de prueba a la sala «general» (por ejemplo `wss://wayra.tsdfact.com:9090`) |
 
 ## Variables de entorno
 
