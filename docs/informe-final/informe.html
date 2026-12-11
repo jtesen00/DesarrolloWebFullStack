@@ -56,18 +56,18 @@
     <tr><td>Docente</td><td>Carlos Daniel Rodríguez Vilcarromero</td></tr>
     <tr><td>Sección</td><td>Ciclo 5 – Sección 8 – 202602</td></tr>
     <tr><td>Equipo</td><td>Wayra Academy</td></tr>
-    <tr><td>Fecha de entrega</td><td><span class="pend">[DD/MM/AAAA]</span></td></tr>
+    <tr><td>Fecha de entrega</td><td>11/12/2026</td></tr>
     <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
-    <tr><td>Aplicación publicada</td><td><span class="pend">[URL de Vercel]</span></td></tr>
+    <tr><td>Aplicación publicada</td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td></tr>
   </table>
 
   <table>
     <tr><th>N.º</th><th>Apellidos y nombres</th><th>Código</th><th>Responsabilidad principal</th></tr>
-    <tr><td>1</td><td>Chauca Machuca, Jhordi Fabián</td><td><span class="pend">[Completar]</span></td><td>Líder técnico: Next.js, rendimiento y despliegue</td></tr>
-    <tr><td>2</td><td>Patiño Ramos, Jorge Luis</td><td><span class="pend">[Completar]</span></td><td>Catálogo de cursos: explorador, filtros y detalle</td></tr>
-    <tr><td>3</td><td>Tesen Tantachuco, José Antonio</td><td><span class="pend">[Completar]</span></td><td>Arquitectura de estado, tiempo real y diseño UI</td></tr>
-    <tr><td>4</td><td>Malpartida Sánchez, Yvette Batsheba</td><td><span class="pend">[Completar]</span></td><td>Calidad: pruebas automatizadas y accesibilidad</td></tr>
-    <tr><td>5</td><td>Chercca López, Raúl</td><td><span class="pend">[Completar]</span></td><td>CI/CD, métricas y documentación</td></tr>
+    <tr><td>1</td><td>Chauca Machuca, Jhordi Fabián</td><td>2242890528</td><td>Líder técnico: Next.js, rendimiento y despliegue</td></tr>
+    <tr><td>2</td><td>Patiño Ramos, Jorge Luis</td><td>2241899694</td><td>Catálogo de cursos: explorador, filtros y detalle</td></tr>
+    <tr><td>3</td><td>Tesen Tantachuco, José Antonio</td><td>2242890449</td><td>Arquitectura de estado, tiempo real y diseño UI</td></tr>
+    <tr><td>4</td><td>Malpartida Sánchez, Yvette Batsheba</td><td>2242890448</td><td>Calidad: pruebas automatizadas y accesibilidad</td></tr>
+    <tr><td>5</td><td>Chercca López, Raúl</td><td>2231890865</td><td>CI/CD, métricas y documentación</td></tr>
   </table>
   <p style="text-align:center"><b>Semestre Académico 2026-2</b></p>
 </section>
@@ -78,7 +78,7 @@
 <h2>Resumen ejecutivo</h2>
 <p>Muchas personas en el Perú quieren aprender tecnología, diseño o negocios digitales, pero no saben por qué curso empezar ni cómo se enseña antes de pagar. <b>Wayra Academy</b> es una plataforma web que ayuda a estudiantes, egresados y personas que buscan reconvertirse a descubrir y comparar 16 cursos, consultar el detalle y el temario de cada uno, guardar favoritos, probar una clase muestra y recibir una ruta personalizada con un asesor virtual.</p>
 <p>La versión final consolida la evolución del semestre (HTML/CSS/JS, React + Vite, TypeScript, WebSocket, TanStack Query, Zustand) sobre <b>Next.js 15 con App Router, React 19 y TypeScript estricto</b>. Las páginas de contenido son Server Components prerenderizados; solo las piezas interactivas se hidratan. El catálogo remoto se gestiona con TanStack Query (caché, paginación, reintento), el estado global con Zustand y los avisos llegan en tiempo real desde un servidor WebSocket propio.</p>
-<p>En la entrega final se añadió la ruta de detalle <code>/explorador-cursos/[id]</code> (16 páginas estáticas), el ordenamiento del catálogo, la migración a TypeScript de los 14 archivos JavaScript restantes, 33 pruebas unitarias con Vitest y un workflow de GitHub Actions que ejecuta lint, comprobación de tipos, pruebas y build. Las dos optimizaciones medidas con Lighthouse (fuentes con <code>next/font</code> y animación sin <code>opacity: 0</code>) bajaron el LCP móvil de Inicio de 2879 ms a 757 ms y el puntaje de Performance de 95 a 100, con CLS 0. Estado de publicación: <span class="pend">[completar cuando se despliegue en Vercel]</span>.</p>
+<p>En la entrega final se añadió la ruta de detalle <code>/explorador-cursos/[id]</code> (16 páginas estáticas), el ordenamiento del catálogo, la migración a TypeScript de los 14 archivos JavaScript restantes, 33 pruebas unitarias con Vitest y un workflow de GitHub Actions que ejecuta lint, comprobación de tipos, pruebas y build. Las dos optimizaciones medidas con Lighthouse (fuentes con <code>next/font</code> y animación sin <code>opacity: 0</code>) bajaron el LCP móvil de Inicio de 2879 ms a 757 ms y el puntaje de Performance de 95 a 100, con CLS 0. Estado de publicación: publicada en <a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a> (servidor propio con Apache y HTTPS). <span class="pend">[Actualizar: al 11/12/2026 el sitio publicado aún sirve la versión React + Vite; falta subir el build de Next.js de main]</span>.</p>
 
 <h2>1. Descripción del proyecto</h2>
 <table>
@@ -115,7 +115,7 @@
 
 <h3>2.3 Funcionalidades no concluidas y limitaciones</h3>
 <ul>
-  <li><b>Tiempo real en producción:</b> Vercel no mantiene conexiones WebSocket de larga duración. El servidor <code>server/</code> debe alojarse aparte (Render, Railway u otro) con <code>wss://</code> y configurarse en <code>NEXT_PUBLIC_WS_URL</code>. Sin él, la aplicación funciona y la campana indica «Avisos en vivo no disponibles». <span class="pend">[Indicar si se desplegó y dónde]</span></li>
+  <li><b>Tiempo real en producción:</b> el servidor <code>server/</code> corre como un proceso Node.js aparte del sitio, publicado en <code>wss://wayra.tsdfact.com:9090</code> y configurado en <code>NEXT_PUBLIC_WS_URL</code>. Si no está disponible, la aplicación funciona y la campana indica «Avisos en vivo no disponibles». <span class="pend">[Verificar: el puerto 9090 no respondió desde la red donde se hizo la prueba]</span></li>
   <li><b>Reserva o inscripción:</b> no hay registro ni pagos; el modal «Ingresar» explica cómo reservar. Es una acción simulada.</li>
   <li><b>Catálogo local:</b> los 16 cursos y sus fechas son datos de muestra en <code>src/datos/cursos.ts</code>; el catálogo remoto usa JSONPlaceholder.</li>
   <li><b>Pruebas E2E:</b> no se automatizaron pruebas de navegador; los flujos se verificaron de forma manual (sección 8).</li>
@@ -124,11 +124,11 @@
 <h2>3. Arquitectura y calidad del FrontEnd</h2>
 <h3>3.1 Arquitectura general y organización</h3>
 <p>Next.js 15 con App Router. Cada carpeta de <code>src/app</code> con <code>page.tsx</code> es una ruta; <code>layout.tsx</code> monta encabezado, pie y proveedores una sola vez. Las páginas de contenido (Inicio, About, detalle de curso) son <b>Server Components</b> prerenderizados en el build; las páginas interactivas (explorador, catálogo remoto, asesor) son <b>Client Components</b>, y en páginas de servidor solo se hidratan islas como <code>BotonFavorito</code>.</p>
-<pre>Navegador ──▶ Next.js (Vercel)          ──▶ API JSONPlaceholder (catálogo y destacada)
+<pre>Navegador ──▶ Next.js (wayra.tsdfact.com)──▶ API JSONPlaceholder (catálogo y destacada)
    │           Server Components: /, /about, /explorador-cursos/[id] (SSG ×16)
    │           Client Components: explorador, catálogo (TanStack Query), asesor
    │           Estado global: Zustand (tema persistido, avisos, conexión)
-   └── WebSocket ──▶ server/ (Node.js + ws): salas y notificaciones validadas
+   └── WebSocket ──▶ server/ (Node.js + ws, puerto 9090): salas y notificaciones validadas
 
 src/app/          rutas, layout, 404, error, estilos
 src/componentes/  componentes reutilizables (Boton, ExperienceCard, Carrusel…)
@@ -250,16 +250,16 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><th style="width:30%">Elemento</th><th>Información / enlace</th></tr>
   <tr><td>Repositorio Git</td><td>https://github.com/jtesen00/DesarrolloWebFullStack</td></tr>
   <tr><td>Rama / commit entregado</td><td><code>main</code> + <code>d644bc9</code> (CI en verde, ejecución n.º 3)</td></tr>
-  <tr><td>URL producción</td><td><span class="pend">[URL pública]</span></td></tr>
-  <tr><td>Preview (si aplica)</td><td><span class="pend">[URL de preview de Vercel]</span></td></tr>
-  <tr><td>Hosting</td><td>Vercel <span class="pend">[confirmar]</span></td></tr>
+  <tr><td>URL producción</td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td></tr>
+  <tr><td>Preview (si aplica)</td><td>No aplica (servidor propio, sin previews por rama)</td></tr>
+  <tr><td>Hosting</td><td>Servidor propio con Apache, HTTPS y HSTS; servidor WebSocket en <code>wss://wayra.tsdfact.com:9090</code></td></tr>
   <tr><td>Build / ejecución</td><td><code>npm ci</code> · <code>npm run build</code> · <code>npm start</code></td></tr>
   <tr><td>Variables de entorno</td><td><code>NEXT_PUBLIC_WS_URL</code>, <code>NEXT_PUBLIC_API_URL</code> (públicas, sin secretos)</td></tr>
   <tr><td>README</td><td><code>README.md</code></td></tr>
 </table>
 
 <h3>7.1 Pipeline CI/CD</h3>
-<p>Workflow <code>.github/workflows/ci.yml</code>: se dispara en cada push, en cada pull request a <code>main</code> y a mano. Usa Node.js 22, caché de npm, permisos de solo lectura y cancela ejecuciones anteriores de la misma rama. Tiene dos jobs en paralelo: <b>Frontend</b> y <b>Servidor WebSocket</b>. El despliegue lo hace Vercel al recibir el push, no la CI.</p>
+<p>Workflow <code>.github/workflows/ci.yml</code>: se dispara en cada push, en cada pull request a <code>main</code> y a mano. Usa Node.js 22, caché de npm, permisos de solo lectura y cancela ejecuciones anteriores de la misma rama. Tiene dos jobs en paralelo: <b>Frontend</b> y <b>Servidor WebSocket</b>. El despliegue no lo hace la CI: el build de <code>main</code> se publica en el servidor propio.</p>
 <table>
   <tr><th>Paso</th><th>Configuración / comando</th><th>Estado</th><th>Evidencia</th></tr>
   <tr><td>Trigger</td><td><code>push</code>, <code>pull_request</code> a <code>main</code>, <code>workflow_dispatch</code></td><td><span class="ok">Ejecutado</span> en el push a <code>main</code></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556">Ejecución n.º 3</a></td></tr>
@@ -268,14 +268,14 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><td>Tipos</td><td><code>npm run typecheck</code></td><td>Local y CI: <span class="ok">0 errores</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:6:1">Paso Tipos</a></td></tr>
   <tr><td>Tests</td><td><code>npm test</code> y <code>cd server &amp;&amp; npm test</code></td><td>Local y CI: <span class="ok">33/33 y 12/12</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:7:1">Vitest</a> · <a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386295766#step:5:1">Servidor</a></td></tr>
   <tr><td>Build</td><td><code>npm run build</code></td><td>Local y CI: <span class="ok">OK, 25 páginas</span></td><td><a href="https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556/job/149386296233#step:8:1">Paso Build</a></td></tr>
-  <tr><td>Deploy / preview</td><td>Vercel al hacer push</td><td><span class="pend">[Resultado]</span></td><td><span class="pend">[URL/log]</span></td></tr>
+  <tr><td>Deploy / preview</td><td>Publicación en el servidor propio a partir de <code>main</code></td><td>Sitio en línea (HTTP 200). <span class="pend">[Actualizar: al 11/12/2026 el sitio publicado aún sirve la versión React + Vite; falta subir el build de Next.js de main]</span></td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td></tr>
 </table>
 
 <h3>7.2 Seguridad básica</h3>
 <ul>
   <li><span class="ok">✔</span> No se versionan secretos: <code>.env</code> y <code>.env.*</code> están en <code>.gitignore</code>; solo se sube <code>.env.example</code> con valores ficticios.</li>
   <li><span class="ok">✔</span> El workflow usa <code>permissions: contents: read</code>.</li>
-  <li><span class="pend">[Verificar]</span> La aplicación publicada utiliza HTTPS (Vercel lo da por defecto).</li>
+  <li><span class="ok">✔</span> La aplicación publicada utiliza HTTPS y envía <code>Strict-Transport-Security</code> (HSTS, 2 años, con subdominios); comprobado el 11/12/2026.</li>
   <li><span class="ok">✔</span> No se exponen datos personales: cursos, instructores y fechas son de muestra. Las variables <code>NEXT_PUBLIC_*</code> solo contienen direcciones públicas.</li>
   <li><span class="ok">✔</span> Build, lint y tipos se comprueban antes de publicar (CI). <code>npm audit</code> informa avisos en dependencias que no llegan al navegador: Vitest 3 (solo pruebas) y PostCSS interno de Next.js 15, cuya corrección exige Next 16. Se declaran como riesgo conocido.</li>
 </ul>
@@ -305,20 +305,20 @@ src/paginas/      contenido de las páginas interactivas</pre>
   <tr><th>Reto</th><th>Diagnóstico</th><th>Solución / decisión</th><th>Aprendizaje</th></tr>
   <tr><td>Errores de hidratación al leer favoritos y tema</td><td>El servidor no tiene <code>localStorage</code>: el HTML del servidor y el primer render del cliente no coincidían</td><td><code>useSyncExternalStore</code> con instantánea de servidor «sin favoritos» y script de tema en el <code>&lt;head&gt;</code></td><td>Todo lo que depende del navegador debe tener un valor de servidor coherente</td></tr>
   <tr><td>LCP alto con el contenido ya visible</td><td>La animación desde <code>opacity: 0</code> retrasaba el registro del LCP</td><td>Animar solo <code>transform</code></td><td>Medir varias veces y leer los casos atípicos; el framework no garantiza rendimiento</td></tr>
-  <tr><td>Tiempo real en un hosting sin servidor</td><td>Vercel no mantiene WebSocket persistentes</td><td>Servidor separado y variable <code>NEXT_PUBLIC_WS_URL</code>; la app degrada con aviso</td><td>Diseñar cada integración para que su ausencia no rompa la aplicación</td></tr>
+  <tr><td>Tiempo real en producción</td><td>El WebSocket necesita un proceso Node.js permanente, aparte del sitio</td><td>Servidor separado y variable <code>NEXT_PUBLIC_WS_URL</code>; la app degrada con aviso</td><td>Diseñar cada integración para que su ausencia no rompa la aplicación</td></tr>
 </table>
 <p>Riesgos conocidos: dependencia de JSONPlaceholder (API pública de pruebas); avisos de <code>npm audit</code> en Vitest 3 (dependencia de pruebas) y en el PostCSS interno de Next.js 15; se corrigen al migrar a Vitest 4 y Next 16.</p>
 
 <h2>10. Aportes individuales y coordinación</h2>
 <table>
   <tr><th>Integrante</th><th>Responsabilidad</th><th>Aportes verificables (PR/commits/tareas)</th><th>Sección sustentada</th></tr>
-  <tr><td>Chauca Machuca, Jhordi Fabián</td><td>Líder técnico: Next.js, rendimiento y despliegue</td><td>Semanas 2–4 (<code>f22f5c9</code>, <code>f83494a</code>, <code>ea1871a</code>), laboratorio semana 9 (<code>04ae289</code>), migración a Next.js (<code>38a5ddb</code>), mejoras de rendimiento (<code>7c16cbe</code>, <code>e83ab02</code>), integración de ramas en <code>main</code> y despliegue en Vercel <span class="pend">[completar]</span></td><td>1, 7 y 11</td></tr>
+  <tr><td>Chauca Machuca, Jhordi Fabián</td><td>Líder técnico: Next.js, rendimiento y despliegue</td><td>Semanas 2–4 (<code>f22f5c9</code>, <code>f83494a</code>, <code>ea1871a</code>), laboratorio semana 9 (<code>04ae289</code>), migración a Next.js (<code>38a5ddb</code>), mejoras de rendimiento (<code>7c16cbe</code>, <code>e83ab02</code>), integración de ramas en <code>main</code> y despliegue en <a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td><td>1, 7 y 11</td></tr>
   <tr><td>Patiño Ramos, Jorge Luis</td><td>Catálogo de cursos: explorador, filtros y detalle</td><td>Explorador con búsqueda, filtros y orden (<code>src/features/cursos/filtros.ts</code>, <code>ExploradorCursos.tsx</code>), página de detalle <code>/explorador-cursos/[id]</code> con generación estática y metadatos (<code>ede8a77</code>)</td><td>2 y 5</td></tr>
   <tr><td>Tesen Tantachuco, José Antonio</td><td>Arquitectura de estado, tiempo real y diseño UI</td><td>Rediseño v3 (<code>b5d25a9</code>, PR #1), migración completa a TypeScript estricto, WebSocket (<code>21fa9e2</code>, PR #2), TanStack Query y Zustand (<code>24b1d27</code>, PR #3), revisión y fusión de los PR</td><td>3 y 4.4</td></tr>
   <tr><td>Malpartida Sánchez, Yvette Batsheba</td><td>Calidad: pruebas automatizadas y accesibilidad</td><td>33 pruebas unitarias con Vitest (filtros, asesor, catálogo, store y adaptador de notificaciones), corrección del store detectada por las pruebas, auditoría axe-core y revisión responsive a 375 px (<code>ede8a77</code>)</td><td>4 y 8</td></tr>
-  <tr><td>Chercca López, Raúl</td><td>CI/CD, métricas y documentación</td><td>Flujo de GitHub Actions (lint, tipos, pruebas, build y servidor), auditoría Lighthouse antes/después, README de entrega e informe final (<code>ede8a77</code>, <code>e3523c5</code>, <code>5e3d82d</code>)</td><td>6, 7.1 y 9</td></tr>
+  <tr><td>Chercca López, Raúl</td><td>CI/CD, métricas y documentación</td><td>Migración a React + Vite (<code>93dd62e</code>) y laboratorio del monitor de estudio (<code>7e044bb</code>) con la cuenta <code>azrahel98</code>; flujo de GitHub Actions (lint, tipos, pruebas, build y servidor), auditoría Lighthouse antes/después, README de entrega e informe final (<code>ede8a77</code>, <code>e3523c5</code>, <code>5e3d82d</code>)</td><td>6, 7.1 y 9</td></tr>
 </table>
-<p>Otros aportes del repositorio sin integrante asignado: la cuenta Git <code>azrahel98</code> hizo la migración a React + Vite (<code>93dd62e</code>) y el laboratorio del monitor de estudio (<code>7e044bb</code>) <span class="pend">[indicar a qué integrante corresponde]</span>.</p>
+<p>Los commits de la cuenta Git <code>azrahel98</code> pertenecen a Chercca López, Raúl.</p>
 <p><i>La distribución de roles no limita que cada integrante conozca arquitectura, flujos y decisiones principales.</i></p>
 
 <h2>11. Conclusiones y recomendaciones</h2>
@@ -352,8 +352,8 @@ src/paginas/      contenido de las páginas interactivas</pre>
 <table>
   <tr><th>Evidencia</th><th>Enlace / ubicación</th><th>Permisos verificados</th></tr>
   <tr><td>Repositorio y commit</td><td>https://github.com/jtesen00/DesarrolloWebFullStack · <code>d644bc9</code> (rama <code>main</code>)</td><td>Sí (público)</td></tr>
-  <tr><td>Aplicación publicada</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No]</span></td></tr>
-  <tr><td>Preview</td><td><span class="pend">[URL]</span></td><td><span class="pend">[Sí/No/N.A.]</span></td></tr>
+  <tr><td>Aplicación publicada</td><td><a href="https://wayra.tsdfact.com/">https://wayra.tsdfact.com/</a></td><td>Sí (público, HTTPS)</td></tr>
+  <tr><td>Preview</td><td>No aplica (servidor propio)</td><td>N.A.</td></tr>
   <tr><td>Lighthouse</td><td><code>docs/lighthouse-semana-12/</code>, <code>docs/LABORATORIO-SEMANA-12.md</code></td><td>Sí (en el repositorio)</td></tr>
   <tr><td>Workflow CI/CD</td><td>https://github.com/jtesen00/DesarrolloWebFullStack/actions/workflows/ci.yml · última ejecución en verde: https://github.com/jtesen00/DesarrolloWebFullStack/actions/runs/48611923556</td><td>Sí (público)</td></tr>
   <tr><td>Pruebas</td><td><code>src/**/*.test.ts</code>, <code>server/pruebas.js</code>, <code>docs/evidencias-entrega-final/</code></td><td>Sí (en el repositorio)</td></tr>

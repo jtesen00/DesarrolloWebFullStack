@@ -8,7 +8,8 @@ Proyecto integrador de **Desarrollo Web Full Stack FrontEnd** y **Laboratorio de
 
 | Enlace | URL |
 |---|---|
-| Aplicación publicada | _pendiente: URL de Vercel_ |
+| Aplicación publicada | https://wayra.tsdfact.com/ |
+| Servidor WebSocket | `wss://wayra.tsdfact.com:9090` |
 | Repositorio | https://github.com/jtesen00/DesarrolloWebFullStack |
 | Workflow CI | https://github.com/jtesen00/DesarrolloWebFullStack/actions/workflows/ci.yml |
 | Informe técnico final | [`docs/informe-final/`](docs/informe-final/) |
@@ -77,7 +78,7 @@ Plantilla con valores ficticios en [`.env.example`](.env.example). Se copian a `
 | `NEXT_PUBLIC_WS_URL` | No | Dirección del servidor WebSocket de avisos. En producción debe ser `wss://` | `ws://localhost:3001` |
 | `NEXT_PUBLIC_API_URL` | No | Base de la API del catálogo y de la experiencia destacada | `https://jsonplaceholder.typicode.com` |
 
-En el hosting (Vercel) se configuran en *Project Settings → Environment Variables*.
+Se definen antes de `npm run build` (por ejemplo en `.env.production.local`), porque Next.js incrusta las variables `NEXT_PUBLIC_*` en el build. En producción: `NEXT_PUBLIC_WS_URL=wss://wayra.tsdfact.com:9090`.
 
 ## Guía de uso
 
@@ -132,7 +133,7 @@ El workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) se ejecuta en
 1. **Frontend**: `npm ci` → `npm run lint` → `npm run typecheck` → `npm test` → `npm run build`.
 2. **Servidor WebSocket**: `npm ci` → `npm test` (12 pruebas de aceptación).
 
-El despliegue no lo hace la CI: lo hace el hosting (Vercel) al conectarse con el repositorio, que publica `main` y genera previews de las demás ramas.
+El despliegue no lo hace la CI: el build de `main` se publica en el servidor propio (Apache con HTTPS) en https://wayra.tsdfact.com/, y el servidor WebSocket corre como proceso Node.js aparte en el puerto 9090.
 
 ## Rendimiento
 
